@@ -140,12 +140,16 @@ class Report:
 
 def diagnose(chain: Chain, hop: Hop, result: Result) -> dict:
     """Known cause of a failed hop: first matching known failure, else the probe's own hint and category."""
+    category = result.category if result.category in CATEGORIES else "unknown"
+    if result.evidence.get("unlinked"):
+        # Evidence that is not tied to this run by an id must not be turned into a definite cause.
+        return {"category": category, "cause": redact(result.detail), "matched": None, "linked": False,
+                "fix": result.hint or "collect the evidence of hop '%s' and decide by hand" % hop.key}
     text = result.detail + " " + json.dumps(_clean(result.evidence), default=str, ensure_ascii=False)
     for known in chain.known_failures:
         if re.search(known.pattern, text, re.I | re.S):
             return {"category": known.category, "cause": known.cause, "fix": known.fix, "matched": known.pattern}
-    category = result.category if result.category in CATEGORIES else "unknown"
-    return {"category": category, "cause": result.detail or "no known cause matched",
+    return {"category": category, "cause": redact(result.detail) or "no known cause matched",
             "fix": result.hint or "collect the evidence of hop '%s' and decide by hand" % hop.key, "matched": None}
 
 

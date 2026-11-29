@@ -94,3 +94,19 @@ class ChainVerifyTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class UnlinkedEvidenceTest(unittest.TestCase):
+    def test_evidence_not_tied_to_the_run_gets_no_known_failure_match(self):
+        chain = cv.Chain("demo", [cv.Hop("a", "A", "team", lambda ctx: cv.fail("disk full", category="environment",
+                                                                          unlinked=True))],
+                         [cv.KnownFailure("disk full", "device", "the disk is full", "free space")])
+        report = cv.run_once(chain, {})
+        self.assertIsNone(report.diagnosis["matched"])
+        self.assertFalse(report.diagnosis["linked"])
+        self.assertEqual(report.diagnosis["category"], "environment")
+
+    def test_an_unmatched_cause_is_redacted(self):
+        chain = cv.Chain("demo", [cv.Hop("a", "A", "team", lambda ctx: cv.fail("token=abcdef123456 rejected"))], [])
+        report = cv.run_once(chain, {})
+        self.assertNotIn("abcdef123456", report.diagnosis["cause"])
