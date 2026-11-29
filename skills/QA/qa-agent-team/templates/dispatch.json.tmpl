@@ -1,0 +1,25 @@
+{
+  "max_hops": 6,
+  "max_review_rounds": 3,
+  "events": [
+    {"event": "task_from_owner", "role": "chief-of-staff"},
+    {"event": "code_task", "role": "author"},
+    {"event": "branch_updated", "role": "verifier"},
+    {"event": "pull_request_opened", "role": "reviewer"},
+    {"event": "pull_request_updated", "role": "reviewer"},
+    {"event": "gate_failed", "role": "gate-triage"},
+    {"event": "device_unhealthy", "role": "farm-doctor"},
+    {"event": "queue_timeout", "role": "farm-doctor"},
+    {"event": "nightly", "role": "gardener"},
+    {"event": "review_comment_repeated", "role": "gardener"}
+  ],
+  "risk_tiers": [
+    {"tier": "high", "human_approvals": 2,
+     "paths": ["agents/**", "REVIEW.md", "AGENTS.md", ".github/**", ".circleci/**", "**/lint*", "**/*secret*", "**/*auth*"]},
+    {"tier": "low", "human_approvals": 0, "paths": ["docs/**", "**/*.md", "tests/**"]},
+    {"tier": "medium", "human_approvals": 1, "paths": ["**"]}
+  ],
+  "writes_allowed": ["pull_request", "result_card", "allowlisted_farm_action"],
+  "farm_action_allowlist": ["restart_appium", "restart_emulator", "restart_wda", "rerun_case"],
+  "always_ask_a_person": ["anything outside farm_action_allowlist", "releasing a failed gate", "a change the review did not converge on"]
+}
