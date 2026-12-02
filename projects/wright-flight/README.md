@@ -5,8 +5,11 @@ at 1914 / 1947 / 1969 / 2026 starts a scout biplane, a piston fighter, a jet air
 cruise altitude, then a time-lapse descent into the same three-fault landing game. Scenes are procedural three.js
 (farmland with cloud deck and Earth curvature, or the Moon with a lunar base); the HUD and caution panel are 2D overlays.
 
-The app itself is a folder of static files that is not committed here (its images and music belong to
-its author). Put it at `projects/wright-flight/app/` or point `FLIGHT_DIR` at it.
+The app is the static folder `app/`: open `app/wright-flight.html` in a browser (three.js r160 loads from
+jsDelivr). `personal-layer.html` is the 1903 newspaper page that BEGIN FLIGHT opens at 1903. The console
+images, music and archive photos are the original author's assets.
+
+Online preview (claude.ai artifact): https://claude.ai/artifact/4TbSw2sWRWMXUMSRUUd758
 
 ## BDD cases
 
@@ -16,7 +19,7 @@ the page object.
 
 ```bash
 cd projects/clientx-autopilot/automation/web
-FLIGHT_DIR=/path/to/wright-flight-app npm run test:flight
+npm run test:flight   # FLIGHT_DIR defaults to projects/wright-flight/app
 ```
 
 - `hosted: true` in the page object adds the artifact host's media rule (`media-src data: blob:`), so the
