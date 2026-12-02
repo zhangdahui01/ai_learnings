@@ -1,7 +1,9 @@
 # Wright Flight · 1930s farmland biplane
 
-A flight console (1903 → 2026) with a cockpit landing game over procedurally generated 1930s American
-farmland (three.js, no image assets for the 3D scene).
+A flight console (1903 → 2026). Every era flies: PILOT / 1903 is an open-cockpit 1930s biplane, and BEGIN FLIGHT
+at 1914 / 1947 / 1969 / 2026 starts a scout biplane, a piston fighter, a jet airliner or a lunar lander at that era's
+cruise altitude, then a time-lapse descent into the same three-fault landing game. Scenes are procedural three.js
+(farmland with cloud deck and Earth curvature, or the Moon with a lunar base); the HUD and caution panel are 2D overlays.
 
 The app itself is a folder of static files that is not committed here (its images and music belong to
 its author). Put it at `projects/wright-flight/app/` or point `FLIGHT_DIR` at it.
@@ -29,4 +31,5 @@ FLIGHT_DIR=/path/to/wright-flight-app npm run test:flight
 | flight-sound-on, flight-personal-sound | On the published page music never played ("Audio unavailable"): the host refuses media from its own files. Fixed: load the track as a blob and retry. |
 | flight-sim-ignore-problems, flight-sim-safe-landing | Problem 3 (nose too high) counted as fixed the instant it appeared. Fixed: a problem must last 1 s before it can count as fixed. |
 | flight-sim-no-prefix | Clicking repair buttons 1/2/3 before any problem pre-solved problems 1 and 2. Fixed: buttons only act on a problem that is happening. |
+| flight-begin-other-era, flight-era-cockpits, flight-jet-landing, flight-moon-landing | BEGIN FLIGHT at 1914–2026 only showed a card, nothing to fly. Fixed: each era flies its own aircraft (cases added). |
 | flight-begin-1903 | BEGIN FLIGHT at 1903 showed "content is not available" on the published page (top-level navigation blocked). Fixed: the newspaper page opens in-place. |

@@ -1,12 +1,12 @@
 ---
 id: flight-begin-other-era
-title: 其他年代点「BEGIN FLIGHT」显示起飞确认卡
+title: 其他年代点「BEGIN FLIGHT」进入那个年代的驾驶舱
 service: wright-flight
-journey: console
-tags: @P1 @console
+journey: eras
+tags: @gated @P0 @eras
 ---
 
-# 其他年代点「BEGIN FLIGHT」显示起飞确认卡
+# 其他年代点「BEGIN FLIGHT」进入那个年代的驾驶舱
 
 ## Given
 - 控制台已打开，切到 1947 年
@@ -15,7 +15,9 @@ tags: @P1 @console
 - 玩家点「BEGIN FLIGHT」
 
 ## Then
-- 起飞确认卡显示 1947 和「8,000 m」
+- 进入 1947 年的「Piston fighter」驾驶舱
+- 从 8,000 米左右的高空巡航开始，右上角显示「CRUISE」
+- 页面没有脚本报错
 
 ## Cleanup
-- 玩家点「Return to console」关掉卡片
+- 玩家点「EXIT COCKPIT」回到控制台

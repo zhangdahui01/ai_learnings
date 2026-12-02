@@ -82,6 +82,18 @@ export class Flight {
     finally { await this.page.keyboard.up(key); }
   }
   async press(key: string) { await this.page.keyboard.press(key); }
+  aircraft() { return this.page.locator('#sim-aircraft'); }
+  async exitCockpit() { await (await this.one('exit', 'button', /EXIT COCKPIT/, '#sim-exit')).click(); await expect(this.page.locator('#sim-overlay')).toBeHidden(); }
+  /** The three faults, handled the way the on-screen checklist says. */
+  async clearCrosswind() {
+    await this.waitFor('issue1'); await expect.poll(() => this.state<number>('roll'), { timeout: 60_000 }).toBeGreaterThan(8);
+    await this.press('1'); await this.holdUntil('a', async () => (await this.state('issue1')) === 'solved');
+  }
+  async clearEnginePower() { await this.waitFor('issue2'); await this.press('2'); await this.press('3'); await this.waitFor('issue2', 'solved'); }
+  async clearPitchUp() {
+    await this.waitFor('issue3'); await expect.poll(() => this.state<number>('pitch'), { timeout: 60_000 }).toBeGreaterThan(8);
+    await this.holdUntil('s', async () => (await this.state('issue3')) === 'solved');
+  }
   debrief() { return this.page.locator('#sim-debrief'); }
   pill() { return this.page.locator('#sim-pill'); }
   /** True when the WebGL canvas shows a picture, not a blank or single-colour frame: draws one frame and samples a grid of pixels. */
@@ -89,12 +101,14 @@ export class Flight {
     return this.page.evaluate(() => {
       const ev = (window as any).eval; const r = ev('renderer'); if (!r) return false;
       r.clear(); r.render(ev('worldScene'), ev('worldCam')); r.clearDepth(); r.render(ev('cockpitScene'), ev('cockpitCam'));
-      const gl = r.getContext(), w = gl.drawingBufferWidth, h = gl.drawingBufferHeight, px = new Uint8Array(4), seen = new Set<string>();
+      const gl = r.getContext(), w = gl.drawingBufferWidth, h = gl.drawingBufferHeight, px = new Uint8Array(4), seen = new Set<string>(), lum: number[] = [];
       for (let i = 1; i < 12; i++) for (let j = 1; j < 12; j++) {
         gl.readPixels(Math.floor(w * i / 12), Math.floor(h * j / 12), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
-        seen.add(`${px[0] >> 3},${px[1] >> 3},${px[2] >> 3}`);
+        seen.add(`${px[0] >> 3},${px[1] >> 3},${px[2] >> 3}`); lum.push(px[0] * .3 + px[1] * .59 + px[2] * .11);
       }
-      return seen.size > 25;
+      const mean = lum.reduce((a, b) => a + b, 0) / lum.length, sd = Math.sqrt(lum.reduce((a, b) => a + (b - mean) ** 2, 0) / lum.length);
+      // A failed or empty frame is one flat colour; a real scene (even the mostly-black Moon sky) has many colours and strong contrast.
+      return seen.size >= 10 && sd > 20;
     });
   }
 }
