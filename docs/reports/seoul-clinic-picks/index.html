@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>首尔三家皮肤科诊所对比 · Three Seoul Skin Clinics Compared</title>
+<meta name="description" content="一位韩国同事推荐的三家首尔皮肤科：工厂型、皮肤科专科医、高端诊所。中英双语，含地址、地图、官方价格和适合项目。">
+<style>
+/* VOICE: calm, clinical and trustworthy, like a good clinic brochure
+   IDEA: three clinic "cards" on one tier ladder, cheap → specialist → premium
+   PICTURE: a drawn map of the three clinics along subway lines, then real maps per clinic
+   COLOUR and TYPE: white ground, deep teal ink, one rose accent per tier; system CJK sans
+   LAYOUT: one column, wide tables scroll sideways, stacks on phones */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0f1a1c);--ink:light-dark(#10292e,#e6f0f1);--sub:light-dark(#56707a,#9fb4ba);
+ --line:light-dark(#dde7ea,#24373b);--card:light-dark(#f5f9fa,#152326);
+ --t1:light-dark(#1f8a70,#53c7a6);--t2:light-dark(#2f6db5,#7fb1ec);--t3:light-dark(#b2457a,#ec8fbb);--acc:light-dark(#b2457a,#ec8fbb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Apple SD Gothic Neo","Noto Sans CJK SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+main{max-width:1040px;margin:0 auto;padding:24px max(4vw,16px) 80px}
+a{color:var(--t2)}
+.back{font-size:14px;color:var(--sub)}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0 6px;text-wrap:balance}
+h1 small{display:block;font-size:.5em;font-weight:500;color:var(--sub);margin-top:6px}
+h2{font-size:clamp(22px,3.2vw,28px);line-height:1.2;margin:48px 0 10px;padding-top:20px;border-top:1px solid var(--line)}
+h2 small,h3 small{display:block;font-size:.62em;font-weight:500;color:var(--sub)}
+h3{font-size:19px;margin:24px 0 8px}
+p{margin:.5em 0;max-width:72ch}
+.en{color:var(--sub);font-size:.94em}
+.note{font-size:13px;color:var(--sub)}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+.nav a{font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--ink)}
+.verdict{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
+@media(max-width:760px){.verdict{grid-template-columns:minmax(0,1fr)}}
+.v{border-radius:16px;padding:16px;background:var(--card);border-top:6px solid var(--c)}
+.v .tag{font-size:13px;font-weight:700;color:var(--c)}
+.v h3{margin:4px 0 2px}
+.v .loc{font-size:14px;color:var(--sub)}
+.v .big{font-size:26px;font-weight:700;margin:8px 0 0;white-space:nowrap}
+.v .bl{font-size:13px;color:var(--sub)}
+.pick{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;color:#fff;background:var(--c);border-radius:999px;padding:2px 10px}
+.fig{margin:16px 0;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
+.fig svg{display:block;width:100%;height:auto}
+.cap{font-size:13px;color:var(--sub);padding:8px 14px 12px}
+.clinic{border:1px solid var(--line);border-radius:18px;padding:18px;margin:18px 0;border-left:8px solid var(--c)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px;margin:10px 0;font-size:15px}
+@media(max-width:640px){.facts{grid-template-columns:minmax(0,1fr)}}
+.facts div b{display:inline-block;min-width:6.5em;color:var(--sub);font-weight:600}
+.map{width:100%;height:260px;border:0;border-radius:12px;margin:10px 0;background:var(--card)}
+ul.pc{margin:6px 0;padding-left:1.2em}ul.pc li{margin:3px 0}
+.scroll{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--card);white-space:nowrap}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;font-size:12px;border-radius:6px;padding:1px 7px;background:var(--card);border:1px solid var(--line);white-space:nowrap}
+.warn{border-radius:14px;background:var(--card);padding:14px 16px;margin:14px 0}
+.bars{display:grid;gap:10px;margin:12px 0}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.track{background:var(--card);border-radius:8px;height:26px;position:relative}
+.fill{position:absolute;inset:0 auto 0 0;border-radius:8px;background:var(--c);opacity:.85}
+.track span{position:absolute;left:8px;top:3px;font-size:13px;font-weight:700;color:#fff;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--sub);font-size:12px}.stack td:empty{display:none}.bar{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<main>
+<p class="back"><a href="../../">← AI Learnings Hub</a> · <a href="../seoul-medical-aesthetics/">首尔医美入门调研</a></p>
+<h1>首尔三家皮肤科诊所对比<small>Three Seoul skin clinics compared: budget, specialist and premium</small></h1>
+<p>一位韩国同事按“价格档次”推荐了三家诊所。下面是每家的位置、医生、主打项目和官方价格，方便朋友来首尔时挑选。</p>
+<p class="en">A Korean colleague recommended three clinics, one per price tier. This page covers each clinic's location, doctors, signature treatments and published prices.</p>
+<p class="note">调研日期 Researched: 2026-12-02 · 价格为韩元（₩），粗略换算 ₩10,000 ≈ ¥50 · 信息整理，不构成医疗建议 / Not medical advice</p>
+<div class="nav"><a href="#verdict">结论 Verdict</a><a href="#map">地图 Map</a><a href="#tones">① 톤즈 Tones</a><a href="#cnp">② 차앤박 CNP</a><a href="#goldj">③ 골드제이 Gold J</a><a href="#prices">价格 Prices</a><a href="#tips">预约 Booking</a></div>
+
+<h2 id="verdict">先看结论<small>The short answer</small></h2>
+<div class="verdict">
+ <div class="v" style="--c:var(--t1)"><div class="tag">① 工厂型 · Budget "factory"</div><h3>톤즈의원 잠실점</h3><div class="loc">Tones Clinic Jamsil · 蚕室站 7 号口</div><div class="big">₩145,000</div><div class="bl">丽珠兰 2cc 起 · Rejuran Healer 2cc from</div><p>明码标价、便宜、项目全。适合水光、肉毒、Shurink 这类标准化项目。<br><span class="en">Transparent, cheap, full menu. Best for standard treatments.</span></p></div>
+ <div class="v" style="--c:var(--t2)"><div class="tag">② 皮肤科专科医 · Board-certified</div><h3>도곡양재 차앤박피부과</h3><div class="loc">CNP Dermatology Dogok-Yangjae · 良才站</div><div class="big">₩20,000</div><div class="bl">问诊费 · consultation fee</div><p>4 位皮肤科专科医生，老牌连锁，能看皮肤病。适合有痘痘、色斑等皮肤问题的人。<br><span class="en">Four board-certified dermatologists. Best if she has real skin issues.</span></p></div>
+ <div class="v" style="--c:var(--t3)"><div class="tag">③ 高端 · High-end</div><h3>골드제이의원</h3><div class="loc">Gold J Clinic · 宣陵站 1 号口</div><div class="big">₩55,000</div><div class="bl">问诊费 · consultation fee</div><p>全单人间、院长亲自操作，主打填充和超声刀、热玛吉。有中文官网。<br><span class="en">Private rooms, head doctor treats. Fillers and premium lifting.</span></p><span class="pick">同事首推 · Colleague's top pick</span></div>
+</div>
+<p>同事的原话是：<b>预算够的话推荐第 ③ 家</b>。我的补充：只想做一次丽珠兰或水光体验，① 性价比最高；想做超声刀、热玛吉、填充这类很看手法的项目，再考虑 ③。</p>
+<p class="en">Her advice: go with #3 if your friend can spend more. My addition: for a one-off Rejuran or skin booster, #1 is the best value; pay for #3 when the result depends on the doctor's hands (fillers, Ulthera, Thermage).</p>
+
+<h2 id="map">三家在哪<small>Where they are</small></h2>
+<div class="fig">
+<svg viewBox="0 0 760 330" role="img" aria-label="首尔东南部示意图：宣陵、良才、蚕室三站位置">
+ <defs><linearGradient id="river" x1="0" x2="1"><stop offset="0" stop-color="#9cc9dc"/><stop offset="1" stop-color="#b9dbe8"/></linearGradient></defs>
+ <rect width="760" height="330" fill="var(--card)"/>
+ <path d="M0 70 C150 40 260 90 400 60 S640 30 760 55 L760 95 C640 70 520 105 400 100 S150 85 0 110 Z" fill="url(#river)" opacity=".75"/>
+ <text x="24" y="62" font-size="14" fill="#2b6a84">汉江 Han River</text>
+ <path d="M60 250 Q250 250 380 200 T700 170" fill="none" stroke="#3aa35a" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+ <text x="64" y="276" font-size="13" fill="#2e7f47">2 号线 Line 2</text>
+ <path d="M170 315 L230 180" fill="none" stroke="#e07b2e" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+ <text x="98" y="318" font-size="12" fill="#b0601f">3 号线 / 新盆唐线</text>
+ <g><circle cx="208" cy="226" r="13" fill="var(--t2)"/><text x="208" y="231" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">②</text><text x="230" y="222" font-size="15" fill="var(--ink)" font-weight="700">良才 Yangjae</text><text x="230" y="240" font-size="12" fill="var(--sub)">차앤박 CNP</text></g>
+ <g><circle cx="380" cy="200" r="13" fill="var(--t3)"/><text x="380" y="205" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">③</text><text x="356" y="178" font-size="15" fill="var(--ink)" font-weight="700" text-anchor="middle">宣陵 Seolleung</text><text x="356" y="160" font-size="12" fill="var(--sub)" text-anchor="middle">골드제이 Gold J</text></g>
+ <g><circle cx="620" cy="178" r="13" fill="var(--t1)"/><text x="620" y="183" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">①</text><text x="620" y="155" font-size="15" fill="var(--ink)" font-weight="700" text-anchor="middle">蚕室 Jamsil</text><text x="620" y="208" font-size="12" fill="var(--sub)" text-anchor="middle">톤즈 Tones · 乐天世界塔旁</text></g>
+ <g opacity=".9"><rect x="600" y="98" width="40" height="8" rx="3" fill="var(--sub)"/><path d="M612 98 L620 40 L628 98 Z" fill="var(--sub)"/></g>
+ <text x="740" y="315" font-size="11" fill="var(--sub)" text-anchor="end">示意图，非比例 · schematic, not to scale</text>
+</svg>
+<div class="cap">① 在蚕室，② 和 ③ 都在江南区，地铁 2 号线把 ① 和 ③ 连在一起，单程约 15 分钟。<br>① is in Jamsil; ② and ③ are in Gangnam. Line 2 links ① and ③ in about 15 minutes.</div>
+</div>
+
+<h2 id="tones">① 톤즈의원 잠실점 · Tones Clinic Jamsil<small>工厂型，价格最透明 · The budget "factory" with a fully published price list</small></h2>
+<div class="clinic" style="--c:var(--t1)">
+ <iframe class="map" loading="lazy" title="Tones Clinic Jamsil map" src="https://maps.google.com/maps?q=%EC%84%9C%EC%9A%B8%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%86%A1%ED%8C%8C%EB%8C%80%EB%A1%9C%20558&z=16&hl=zh-CN&output=embed"></iframe>
+ <div class="facts">
+  <div><b>地址 Address</b>首尔松坡区松坡大路 558，World Tower 大楼 6 层<br><span class="en">6F World Tower Bldg, 558 Songpa-daero, Songpa-gu</span></div>
+  <div><b>交通 Subway</b>蚕室站 7 号出口，步行约 4 分钟<br><span class="en">Jamsil Stn (Line 2/8) Exit 7, ~4 min walk</span></div>
+  <div><b>电话 Phone</b>02-6956-0156</div>
+  <div><b>评分 Rating</b>Google 4.8（39 条评价）</div>
+  <div><b>医生 Doctors</b>2 位，其中 1 位专科医；2025 年开业</div>
+  <div><b>预约 Booking</b><a href="https://jamsil.tonesclinic.com">jamsil.tonesclinic.com</a>、Naver</div>
+ </div>
+ <p><b>特点</b>：连锁品牌，官网公开了完整的非保险价目表（2026-05-28 更新，<b>不含 10% 增值税</b>）。诊所自称限制每日接诊人数、使用正品和足量；有停车位。</p>
+ <p class="en"><b>Why go</b>: a chain branch with its full price list online (updated 2026-05-28, prices exclude 10% VAT). Claims genuine products, full doses and a daily patient cap. Parking available.</p>
+ <ul class="pc">
+  <li>✅ 最便宜，价格当场可查 · Cheapest, prices known in advance</li>
+  <li>✅ 项目全：水光、丽珠兰、超声刀、热玛吉、Potenza 都有 · Full menu</li>
+  <li>⚠️ 新开不久，评价数还少 · New, few reviews so far</li>
+  <li>⚠️ 工厂型诊所面诊时间短，记得问清是医生本人操作 · Short consults; confirm the doctor treats you</li>
+ </ul>
+ <h3>官方价格节选<small>Selected official prices (₩, VAT excluded)</small></h3>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>项目 Treatment</th><th>单位 Unit</th><th>原价 List</th><th>最低价 From</th></tr></thead>
+  <tbody>
+   <tr><td>丽珠兰 Rejuran Healer</td><td>2cc</td><td class="n">200,000</td><td class="n">145,000</td></tr>
+   <tr><td>丽珠兰眼周 Rejuran Eye</td><td>1cc</td><td class="n">140,000</td><td class="n">89,000</td></tr>
+   <tr><td>丽珠兰 HB</td><td>1cc</td><td class="n">160,000</td><td class="n">160,000</td></tr>
+   <tr><td>菲洛嘉 Filorga NCTF</td><td>3cc</td><td class="n">150,000</td><td class="n">120,000</td></tr>
+   <tr><td>Juvelook Skin</td><td>1 次 session</td><td class="n">350,000</td><td class="n">290,000</td></tr>
+   <tr><td>外泌体 Exosome</td><td>1 次 session</td><td class="n">300,000</td><td class="n">250,000</td></tr>
+   <tr><td>皱纹肉毒 Wrinkle Botox</td><td>2 个部位 areas</td><td class="n">90,000</td><td class="n">19,000</td></tr>
+   <tr><td>Shurink Universe</td><td>300 发 shots</td><td class="n">130,000</td><td class="n">99,000</td></tr>
+   <tr><td>超声刀 Ulthera Prime</td><td>300 发 shots</td><td class="n">1,350,000</td><td class="n">990,000</td></tr>
+   <tr><td>热玛吉 Thermage FLX</td><td>600 发 shots</td><td class="n">2,500,000</td><td class="n">1,800,000</td></tr>
+   <tr><td>Potenza 黑金微针</td><td>1 次 session</td><td class="n">290,000</td><td class="n">290,000</td></tr>
+   <tr><td>皮秒调肤 Pico toning</td><td>1 次 session</td><td class="n">75,000</td><td class="n">75,000</td></tr>
+   <tr><td>LDM 水滴</td><td>5 分钟 min</td><td class="n">99,000</td><td class="n">99,000</td></tr>
+   <tr><td>基础皮肤管理 Basic skincare</td><td>1 次 session</td><td class="n">45,000</td><td class="n">45,000</td></tr>
+   <tr><td>睡眠麻醉 Sedation</td><td>1 次</td><td class="n">150,000</td><td class="n">150,000</td></tr>
+  </tbody></table></div>
+ <p class="note">来源 Source：<a href="https://jamsil.tonesclinic.com/nonPaid">톤즈의원 잠실점 비급여 진료비용</a>。“最低价”多为活动价，可能有条件。</p>
+</div>
+
+<h2 id="cnp">② 도곡양재 차앤박피부과 · CNP Dermatology Dogok-Yangjae<small>皮肤科专科医，老牌连锁 · Board-certified dermatologists from a 30-year brand</small></h2>
+<div class="clinic" style="--c:var(--t2)">
+ <iframe class="map" loading="lazy" title="CNP Dogok-Yangjae map" src="https://maps.google.com/maps?q=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EA%B0%95%EB%82%A8%EB%8C%80%EB%A1%9C%20248%20%EB%AA%A9%EC%9B%90%EB%B9%8C%EB%94%A9&z=16&hl=zh-CN&output=embed"></iframe>
+ <div class="facts">
+  <div><b>地址 Address</b>首尔江南区江南大路 248，目元大楼 3 层<br><span class="en">3F Mokwon Bldg, 248 Gangnam-daero, Gangnam-gu</span></div>
+  <div><b>交通 Subway</b>良才站（3 号线 / 新盆唐线）<br><span class="en">Yangjae Stn, Line 3 &amp; Shinbundang</span></div>
+  <div><b>电话 Phone</b>02-3463-1140</div>
+  <div><b>评分 Rating</b>Google 5.0（29 条评价）</div>
+  <div><b>医生 Doctors</b>4 位皮肤科专科医，代表院长차미경（车美京）</div>
+  <div><b>时间 Hours</b>周一、五 11–20；周二至四 10–19；周六 9–15；午休 13–14</div>
+ </div>
+ <p><b>特点</b>：차앤박（CNP）是有 30 年历史的皮肤科品牌，也做护肤品。这家分店 2015 年开业，4 位医生都是皮肤科专科医，可以用英语问诊，支持 KakaoTalk、WeChat、LINE、WhatsApp 咨询。</p>
+ <p class="en"><b>Why go</b>: CNP is a 30-year dermatology brand. This branch (since 2015) has four board-certified dermatologists, offers English consultations, and takes enquiries on KakaoTalk, WeChat, LINE and WhatsApp.</p>
+ <ul class="pc">
+  <li>✅ 专科医生，能同时处理痘痘、色斑、皮肤病 · Can treat skin conditions, not just cosmetics</li>
+  <li>✅ 设备齐全：超声刀 Prime、热玛吉 FLX、Shurink、Potenza、多种色斑激光 · Full device line-up</li>
+  <li>⚠️ 官网只公开“起价”，具体项目要咨询后报价 · Only "from" prices are published</li>
+  <li>⚠️ 隔壁江南大路 240 号还有一家“양재 차앤박”，是另一家分店，别走错 · A different CNP branch sits next door at No. 240</li>
+ </ul>
+ <h3>官方起价<small>Official "from" prices (₩)</small></h3>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>项目 Treatment</th><th>单位 Unit</th><th>起价 From</th></tr></thead>
+  <tbody>
+   <tr><td>问诊费 Consultation</td><td>1 次</td><td class="n">20,000</td></tr>
+   <tr><td>肉毒 Botox（Coretox、Xeomin）</td><td>1 个部位 area</td><td class="n">80,000</td></tr>
+   <tr><td>色斑激光 Pigment laser</td><td>1 次 session</td><td class="n">100,000</td></tr>
+   <tr><td>皮肤管理（镇静保湿）Calming care</td><td>1 次 session</td><td class="n">90,000</td></tr>
+   <tr><td>S-DRT Plus（痘坑）</td><td>1 次 session</td><td class="n">150,000</td></tr>
+   <tr><td>修复注射（丽珠兰等）Healer injections</td><td>1 次 session</td><td class="n">300,000</td></tr>
+   <tr><td>毛孔项目 Pore treatment</td><td>1 次 session</td><td class="n">300,000</td></tr>
+   <tr><td>提拉射频 Lifting RF</td><td>1 次 session</td><td class="n">300,000</td></tr>
+   <tr><td>皱纹射频 Wrinkle RF</td><td>1 次 session</td><td class="n">400,000</td></tr>
+  </tbody></table></div>
+ <p class="note">来源 Source：<a href="https://cnpbycha.com">cnpbycha.com</a> 页面底部“비급여 진료비용 안내”。官网注明皮肤美容项目另收 10% 增值税。</p>
+</div>
+
+<h2 id="goldj">③ 골드제이의원 · Gold J Clinic<small>高端单人间，院长亲自操作 · Premium private rooms, head doctor treats</small></h2>
+<div class="clinic" style="--c:var(--t3)">
+ <iframe class="map" loading="lazy" title="Gold J Clinic map" src="https://maps.google.com/maps?q=%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%ED%85%8C%ED%97%A4%EB%9E%80%EB%A1%9C%20408&z=16&hl=zh-CN&output=embed"></iframe>
+ <div class="facts">
+  <div><b>地址 Address</b>首尔江南区德黑兰路 408，大峙大楼 8 层（9 层为提拉中心）<br><span class="en">8F Daechi Bldg, 408 Teheran-ro, Gangnam-gu (lifting centre on 9F)</span></div>
+  <div><b>交通 Subway</b>宣陵站 1 号出口，步行约 1 分钟<br><span class="en">Seolleung Stn (Line 2 / Suin-Bundang) Exit 1</span></div>
+  <div><b>电话 Phone</b>02-501-7715 · goldjclinic.global@gmail.com</div>
+  <div><b>评分 Rating</b>Google 5.0（1,781 条评价）</div>
+  <div><b>医生 Doctors</b>5 位，代表院长이현주（李贤珠），填充方向知名医生</div>
+  <div><b>开业 Since</b>2022 年；已登记可接待外国患者</div>
+ </div>
+ <p><b>特点</b>：所有治疗室都是单人间。招牌项目是院长自创的唇部填充“Touch-up Kiss”、眼下填充“Bright Eyes”，以及超声刀、热玛吉 FLX、Sofwave 等高端提拉。官网有<a href="https://www.goldjclinic.com/zh">中文版</a>，可以先看诊所环境和项目介绍。</p>
+ <p class="en"><b>Why go</b>: every treatment room is private. Signature work is the head doctor's own lip filler ("Touch-up Kiss") and under-eye filler ("Bright Eyes"), plus premium lifting (Ulthera, Thermage FLX, Sofwave). The site has a <a href="https://www.goldjclinic.com/en/">full English version</a>.</p>
+ <ul class="pc">
+  <li>✅ 评价数量和评分都是三家里最高 · Most reviews and highest rating of the three</li>
+  <li>✅ 有中文官网和中文服务，适合不会韩语的朋友 · Chinese website and service</li>
+  <li>⚠️ 官网不公开项目价格，问诊费就要 ₩55,000 · No public prices; consultation alone is ₩55,000</li>
+  <li>⚠️ 网友分享的填充报价偏高，见下表 · Shared filler quotes run high</li>
+ </ul>
+ <h3>已知价格<small>Known prices (₩)</small></h3>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>项目 Item</th><th>价格 Price</th><th>来源 Source</th></tr></thead>
+  <tbody>
+   <tr><td>问诊费 Consultation</td><td class="n">55,000</td><td>官网 Official site</td></tr>
+   <tr><td>MarkView 精密问诊 Detailed analysis</td><td class="n">77,000</td><td>官网 Official site</td></tr>
+   <tr><td>眼下填充 Under-eye filler</td><td class="n">660,000</td><td>网友报价 User-shared quote（成医社 성예사）</td></tr>
+   <tr><td>唇部填充 Lip filler</td><td class="n">770,000</td><td>同上 Same</td></tr>
+   <tr><td>额头填充 Forehead filler</td><td class="n">1,760,000</td><td>同上 Same</td></tr>
+  </tbody></table></div>
+ <p>官网当前活动有：笑气麻醉“水光 + 丽珠兰”组合、周二至周四赠品、午餐时段折扣，以及按累计发数优惠的提拉疗程。具体金额要通过 KakaoTalk 或电话咨询。</p>
+ <p class="en">Current promotions include a skin booster + Rejuran package with laughing-gas sedation, Tue–Thu gifts, lunchtime discounts and lifting loyalty pricing. Ask on KakaoTalk or by phone for amounts.</p>
+ <p class="note">来源 Source：<a href="https://www.goldjclinic.com/zh/promotion">Gold J 官网活动页</a>、<a href="https://english.visitkorea.or.kr">VisitKorea</a>。营业时间以官网为准，不同网站信息不一致。</p>
+</div>
+
+<h2 id="prices">同一项目，三家比一比<small>Same treatment, three clinics</small></h2>
+<p>只有 ① 公开了具体价格，所以下面拿 ① 的官方价，对比江南同类诊所在 UNNI（강남언니）上的活动价，帮你判断贵不贵。</p>
+<p class="en">Only #1 publishes item prices, so this compares #1's official prices with Gangnam event prices on the UNNI app.</p>
+<div class="bars" aria-label="超声刀 300 发价格对比">
+ <h3 style="margin-bottom:0">超声刀 Ulthera Prime 300 发<small>₩, lower is cheaper</small></h3>
+ <div class="bar" style="--c:var(--t1)"><span>① 톤즈 活动价</span><div class="track"><div class="fill" style="width:63.8%"></div><span>990,000（不含税）</span></div></div>
+ <div class="bar" style="--c:var(--t1)"><span>① 톤즈 原价</span><div class="track"><div class="fill" style="width:87%"></div><span>1,350,000（不含税）</span></div></div>
+ <div class="bar" style="--c:var(--sub)"><span>江南某诊所 UNNI 活动价</span><div class="track"><div class="fill" style="width:100%"></div><span>1,551,000（含税）</span></div></div>
+</div>
+<div class="scroll"><table class="stack">
+ <thead><tr><th>项目 Treatment</th><th>① 톤즈 Tones</th><th>② 차앤박 CNP</th><th>③ 골드제이 Gold J</th></tr></thead>
+ <tbody>
+  <tr><td>问诊费 Consultation</td><td>官网未列</td><td class="n">₩20,000</td><td class="n">₩55,000</td></tr>
+  <tr><td>丽珠兰 Rejuran 2cc</td><td class="n">₩145,000–200,000</td><td>修复注射 ₩300,000 起</td><td>有，价格需咨询</td></tr>
+  <tr><td>肉毒 Botox</td><td class="n">₩19,000 起（2 部位）</td><td class="n">₩80,000 起（1 部位）</td><td>有，价格需咨询</td></tr>
+  <tr><td>超声刀 Ulthera 300 发</td><td class="n">₩990,000–1,350,000</td><td>有，价格需咨询</td><td>有（Scan Ulthera），价格需咨询</td></tr>
+  <tr><td>热玛吉 Thermage FLX 600 发</td><td class="n">₩1.8M–2.5M</td><td>有，价格需咨询</td><td>有（Custom FLX），价格需咨询</td></tr>
+ </tbody></table></div>
+<p class="note">UNNI 活动价来源：<a href="https://www.gangnamunni.com/events/99579">江南站一家诊所的超声刀活动</a>（含税，仅作行情参考，不是 ② 或 ③ 的价格）。</p>
+
+<h2 id="tips">预约和避坑<small>Booking tips</small></h2>
+<div class="warn">
+ <ol>
+  <li><b>先发消息问价</b>：三家都可以用 KakaoTalk 咨询，② 还支持 WeChat。把想做的项目和发数、毫升数写清楚。<br><span class="en">Message first. Name the treatment and the dose (shots or cc).</span></li>
+  <li><b>问清含不含税</b>：① 的价目表不含 10% 增值税；外国人医美退税已经在 2025 年底取消。<br><span class="en">Ask if VAT is included. The tourist refund for cosmetic treatments ended in 2025.</span></li>
+  <li><b>当面开盒、要正品探头证明</b>：丽珠兰看包装，超声刀和热玛吉要求出示正品探头。③ 官网说术后会发正品探头证书。<br><span class="en">Ask to see the sealed product and the genuine tip certificate.</span></li>
+  <li><b>确认医生本人操作</b>，尤其是 ① 这类工厂型诊所。<br><span class="en">Confirm the doctor performs the treatment.</span></li>
+  <li><b>别走错门</b>：② 旁边 240 号是另一家 차앤박。<br><span class="en">Don't mix up the two CNP branches on Gangnam-daero.</span></li>
+ </ol>
+</div>
+
+<h2>常用词<small>Useful words</small></h2>
+<div class="scroll"><table class="stack">
+ <thead><tr><th>中文</th><th>English</th><th>한국어</th></tr></thead>
+ <tbody>
+  <tr><td>价格多少？含税吗？</td><td>How much is it? Is VAT included?</td><td>얼마예요? 부가세 포함이에요?</td></tr>
+  <tr><td>是正品吗？</td><td>Is it a genuine product?</td><td>정품인가요?</td></tr>
+  <tr><td>是医生本人操作吗？</td><td>Will the doctor do it personally?</td><td>원장님이 직접 시술하세요?</td></tr>
+  <tr><td>打多少发 / 多少毫升？</td><td>How many shots / how many cc?</td><td>몇 샷이에요? / 몇 cc예요?</td></tr>
+  <tr><td>我想预约</td><td>I'd like to make a reservation.</td><td>예약하고 싶어요.</td></tr>
+ </tbody></table></div>
+
+<h2>资料来源<small>Sources</small></h2>
+<ul class="note">
+ <li><a href="https://jamsil.tonesclinic.com/nonPaid">톤즈의원 잠실점：非保险价目表</a></li>
+ <li><a href="https://cnpbycha.com">도곡양재 차앤박피부과：官网、医生介绍、非保险价目</a></li>
+ <li><a href="https://www.goldjclinic.com/zh">골드제이의원：中文官网、活动页</a></li>
+ <li><a href="https://english.visitkorea.or.kr">VisitKorea：Gold J Clinic 条目</a></li>
+ <li><a href="https://mediwelfare.net">서울메디컬：톤즈의원 医生人数与开业年份</a></li>
+ <li><a href="https://www.gangnamunni.com/events/99579">UNNI：江南超声刀活动价</a></li>
+ <li>Google 地图评分与评价数，查询于 2026-12-02 · Google Maps ratings checked 2026-12-02</li>
+</ul>
+<p class="note">地图由 Google Maps 嵌入；诊所内部照片请看各家官网，本页未转载。<br>Maps are embedded from Google Maps. For clinic photos, see each clinic's website; none are copied here.</p>
+</main>
+</body>
+</html>
