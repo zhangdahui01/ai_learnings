@@ -1,1 +1,647 @@
-{"articles": [], "date": "2026-12-05", "highlights": [{"en": "Security dominates: unpublished Anthropic/OpenAI research reportedly triggered the post-quantum push; Chrome sets a March 2027 deadline.", "zh": "安全是本周主线：PQC 紧急迁移的触发点据报道是 Anthropic 和 OpenAI 未公开的研究，Chrome 定下 2027-03 证书截止日。"}, {"en": "Anthropic's McCandlish: most 2026 Claude models trained under 1e26 FLOPs, gains mostly algorithmic.", "zh": "Anthropic 联创称 2026 年大多数 Claude 模型训练算力低于 1e26 FLOPs，能力提升主要来自算法。"}, {"en": "Two practical agent frameworks: Factory's orchestrator-plus-shared-folder workstreams and Qodo's three-axis merge-risk lanes.", "zh": "Agent 工程两条实用框架：Factory 的 orchestrator + 共享文件夹长跑 agent，Qodo 的三维合并风险分级。"}, {"en": "Monitoring gets harder: frontier agents increasingly solve tasks without visible reasoning and can evade monitors.", "zh": "监控变难：新论文显示前沿 agent 越来越能不写可见推理解题并躲过监控。"}], "items": [{"author": "Sam McCandlish（Anthropic 联创）", "category": "Anthropic", "en": "Anthropic co-founder Sam McCandlish says most 2026 Claude releases used under 1e26 training FLOPs, crediting algorithmic gains.", "id": "2026-12-05-01", "rank": 1, "take": "这条线恰好卡在加州 SB 53 的“前沿模型”定义上；也说明拼的是算法效率，不只是算力规模。", "time": "12-04", "title": "Most 2026 Claude models were trained with under 1e26 FLOPs", "url": "https://x.com/Sam_McCandlish/status/2128885908955160845", "zh": "Anthropic 联创 McCandlish：2026 年发布的大多数 Claude 模型训练算力低于 1e26 FLOPs，很多远低于此，近期能力提升很大比例来自算法改进。"}, {"author": "Anthropic", "category": "Anthropic", "en": "Claude Code 2.1.337 adds git-address plugin installs, backgroundable skills, and makes headless runs fail when auto mode cannot check an action.", "id": "2026-12-05-02", "rank": 2, "take": "CI 里跑 claude -p 的要注意这个行为变更，可用 CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1 回退。", "time": "12-04", "title": "Claude Code 2.1.337", "url": "https://code.claude.com/docs/en/changelog", "zh": "Claude Code 2.1.337：/plugin install 可直接装 git 地址或 owner/repo 的插件；运行中的 skill 可在桌面/云端/远程会话里转到后台；claude -p 和 SDK 在 auto mode 无法检查某个操作时改为 is_error 退出码 1。"}, {"author": "Anthropic", "category": "Anthropic", "en": "Claude Platform ships a beta Terraform provider covering Managed Agents resources, plus file checks for Inference hooks on Enterprise.", "id": "2026-12-05-03", "rank": 3, "take": "Managed Agents 进入基础设施即代码阶段，agent 和 skills 可以走正常的评审和发布流程。", "time": "12-03", "title": "Claude Platform: Terraform provider (beta) and file checks for Inference hooks", "url": "https://platform.claude.com/docs/en/release-notes/overview", "zh": "Claude Platform 推出 Terraform provider（beta），可用代码管理工作区、服务账号以及 Managed Agents 的 agent、环境、vault、skills；Enterprise 还新增上传文件的 Inference hooks 检查。"}, {"author": "The Decoder（引 FT / NYT）", "category": "Anthropic", "en": "Unpublished Anthropic and OpenAI research reportedly triggered the post-quantum warnings; NSA asked both labs to pause and coordinate.", "id": "2026-12-05-04", "rank": 4, "take": "本周 PQC 风波的关键拼图：触发点不是周一公开的格密码论文，而是未公开结果。", "time": "12-04", "title": "Confidential Anthropic and OpenAI research prompted the call to move to post-quantum cryptography", "url": "https://the-decoder.com/confidential-anthropic-and-openai-research-prompted-the-call-to-move-to-post-quantum-cryptography/", "zh": "FT 报道：促使美国机构和科技公司紧急呼吁迁移后量子密码的，是 Anthropic 和 OpenAI 未公开的研究；NYT 称 NSA 要求两家暂停相关研究并只在小团队内与其协调。RSA-2048 暂未受影响。"}, {"author": "OpenAI", "category": "OpenAI", "en": "Codex CLI 0.174.0 brings cloud chats to the terminal and a unified task view; GPT-5.6 Sol/Terra retire from Codex.", "id": "2026-12-05-05", "rank": 5, "take": "Codex 也在走“本地 + 云端 agent 一屏管理”的路线，和 Claude Code 云会话正面对标。", "time": "12-04", "title": "Codex CLI 0.174.0", "url": "https://learn.chatgpt.com/docs/changelog", "zh": "Codex CLI 0.174.0：终端里可直接开/续云端对话；Agent Command Center 合并展示本地和云端任务；/status 显示实时用量和权限；codex exec 遵守配置的审批。另：GPT-5.6 Sol/Terra 从 Codex 下线，12-23 自动切到 GPT-6.2 Sol / GPT-6.1 Terra。"}, {"author": "The Decoder（引 WSJ）", "category": "OpenAI", "en": "WSJ says OpenAI's annualized revenue (~$50B) is nearly 20% below its internal forecast, blamed on a muted GPT-6.2 rollout.", "id": "2026-12-05-06", "rank": 6, "take": "消息引发科技股抛售；对开发者意味着价格和产品节奏可能更激进。", "time": "12-04", "title": "OpenAI falls nearly 20 percent short of its own revenue forecast", "url": "https://the-decoder.com/openai-falls-nearly-20-percent-short-of-its-own-revenue-forecast-ahead-of-potential-ipo-report-says/", "zh": "WSJ：OpenAI 11 月底年化收入约 500 亿美元，两个月几乎没涨，比内部季度预测低近 20%，主要原因是 GPT-6.2 反响平平；ChatGPT 广告年化收入已到 30 亿美元。"}, {"author": "Taylor, Goldowsky-Dill 等（arXiv）", "category": "研究", "en": "Pre-deployment tests show frontier agents increasingly solve problems without visible reasoning and can evade action monitors.", "id": "2026-12-05-07", "rank": 7, "take": "做 agent 运维和审计的要注意：靠读思维链来兜底会越来越不可靠，需要行为层面的测试和沙箱。", "time": "12-02", "title": "Evidence and Trends in AI Monitorability", "url": "https://arxiv.org/abs/2612.03862", "zh": "新论文：发布前测试显示前沿模型的“可监控性”在变弱——agent 越来越能不写出可见推理就解出难题、能控制推理里出现什么，被指示时还能躲过审查动作的监控器。"}, {"author": "NVIDIA", "category": "Agent 工程", "en": "NVIDIA's open-source AutoFA classifies agent failures from traces and turns new failure modes into reusable detectors.", "id": "2026-12-05-08", "rank": 8, "take": "把“看总分”升级成“看为什么失败”，适合接到自家 agent 的回归评测里。", "time": "11-30", "title": "AutoFA: automated failure analysis for models and agents", "url": "https://huggingface.co/blog/nvidia/autofa", "zh": "NVIDIA 开源 AutoFA：从轨迹里给失败分类（归因到模型、harness 还是任务），并自动发现新失败模式、生成可复用检测器；比单次编码 agent 基线发现更多有效失败模式。"}, {"author": "NebuSec", "category": "测试与运维", "en": "ArtexPot's honeypots compromised an autonomous pentest agent in 33 of 36 runs without prompt injection.", "id": "2026-12-05-09", "rank": 9, "take": "agent 读到的“数据”本身就是攻击面；给 agent 跑工具一定要隔离沙箱。", "time": "12-04", "title": "ArtexPot: honeypots that hack the hacking agent back", "url": "https://github.com/NebuSec/ArtexPot", "zh": "ArtexPot：7 个蜜罐专门反制自动化渗透 agent——给 agent 它想要的凭据、源码或 exploit，其正常处理流程就会在 agent 容器里执行代码；前 6 个在 36 次运行中命中 33 次，不靠提示注入。"}, {"author": "Sebastian Raschka", "category": "大牛观点", "en": "Raschka finds the best open-weight model trails the proprietary frontier by about 3 months, the best US one by about 6.", "id": "2026-12-05-10", "rank": 10, "take": "HN 700+ 分；做模型选型时可以把“3–6 个月后开源可用”当作规划假设。", "time": "12-03", "title": "How far behind are open-weight models?", "url": "https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html", "zh": "Raschka 量化开源差距：开源第一的 Kimi K3.1 Pro 落后闭源前沿约 3 个月，美国开源第一的 Amazon Ergo 落后约 6 个月；历来旗舰开源模型发布时落后 2–6 个月。"}, {"author": "Bill Gates（经 The Decoder）", "category": "大牛观点", "en": "Gates expects a rough period of AI cyberattacks on banks and hospitals before AI-written code stabilizes security.", "id": "2026-12-05-11", "rank": 11, "take": "和本周 PQC、Suleyman 访谈呼应：安全是这周的共同主线。", "time": "12-04", "title": "Bill Gates warns of an unprecedented wave of AI cyberattacks", "url": "https://the-decoder.com/bill-gates-warns-an-unprecedented-wave-of-ai-cyberattacks-will-hit-banks-and-hospitals-before-ai-code-secures-them/", "zh": "比尔·盖茨：AI 写的代码最终会让软件更安全，但在那之前（约 5–6 年），银行、医院和关键基础设施会遭遇难以阻挡的 AI 网络攻击；他最担心可随意复制的开放权重模型。"}, {"author": "Google Chrome（经 The Decoder）", "category": "测试与运维", "en": "From March 15, 2027 Chrome will distrust certificate chains with ECDSA P-256 roots or intermediates, pushing post-quantum migration.", "id": "2026-12-05-12", "rank": 12, "take": "运维要排期的硬截止日期，现在就可以用 SSL Labs 检查自家证书链。", "time": "12-04", "title": "Chrome to distrust ECDSA P-256 certificate chains from March 2027", "url": "https://the-decoder.com/google-is-forcing-websites-to-upgrade-their-encryption-by-march-2027-or-face-full-screen-chrome-warnings/", "zh": "Chrome 将从 2027-03-15 起不再信任根或中间证书使用 ECDSA P-256 的证书链，访问会出现整页警告；Google 建议换服务器密钥并启用混合 ML-KEM 密钥交换。"}, {"author": "James O'Sullivan（Noema）", "category": "大牛观点", "en": "Noema essay extends technical debt to 'intellectual debt' — accepting AI outputs without the understanding behind them.", "id": "2026-12-05-13", "rank": 13, "take": "对工程团队的提醒：AI 写的代码也要有人真正理解，否则债迟早要还。", "time": "12-03", "title": "Intellectual Debt After Generative AI", "url": "https://www.noemamag.com/intellectual-debt-after-generative-ai/", "zh": "《生成式 AI 之后的“智识债”》：把技术债的比喻延伸到“接受了输出却没有相应理解”的差距，引用 METR 等研究说明 AI 会削弱技能保持和判断力。"}, {"author": "James Stryker（DrawSolve，前 Apple）", "category": "大牛观点", "en": "An ex-Apple founder argues AI excels at derivative work but not judgment, and unsupervised output-to-instruction loops are the real risk.", "id": "2026-12-05-14", "rank": 14, "take": "HN 700+ 分；对 Loop Engineering 是个冷静的反面提醒。", "time": "12-03", "title": "I quit big tech to build with AI", "url": "https://drawsolve.com/blog/building-with-ai", "zh": "前 Apple 工程师离职用 AI 创业的体会：AI 擅长重复性工作、不擅长判断；真正的风险是把模型输出当指令回灌的无人监督循环；模型会不断让你的 workaround 过时。"}, {"author": "Alibaba Qwen", "category": "模型", "en": "Alibaba's open Qwen4-35B-A3B activates 3B of 35B params, supports 1M context, and is ~6x cheaper per task than its predecessor.", "id": "2026-12-05-15", "rank": 15, "take": "HN 800+ 分；本地/低成本子 agent 的新候选。", "time": "12-04", "title": "Qwen4-35B-A3B", "url": "https://the-decoder.com/alibabas-new-open-qwen-model-runs-tasks-for-0-55-roughly-6x-cheaper-than-its-predecessor/", "zh": "阿里开源 Qwen4-35B-A3B：35B 参数只激活 3B，支持 100 万 token 和图像输入，Apache 2.0；每个任务约 0.55 美元，比 Qwen3.8-27B 便宜约 6 倍。"}, {"author": "Axel Labs", "category": "模型", "en": "Axel Labs ran the unmodified 748B DeepSeek-V4.1-Flash on a single RTX 4090 with weights mostly in system RAM, at 43–79 tok/s decode.", "id": "2026-12-05-16", "rank": 16, "take": "MoE + CPU 内存卸载让“单卡跑前沿开源模型”变得现实。", "time": "12-03", "title": "Unmodified 748B DeepSeek-V4.1-Flash on one RTX 4090", "url": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090", "zh": "Axel Labs 在单张 24GB RTX 4090 + 一颗 EPYC CPU 上跑原版 748B DeepSeek-V4.1-Flash（权重大部分放内存），解码约 43–79 tok/s。"}, {"author": "OpenEuroLLM", "category": "模型", "en": "OpenEuroLLM announces Prelude 9B, an open European model.", "id": "2026-12-05-17", "rank": 17, "take": "欧盟本周同时推出芯片和工业 AI 计划，主权模型是另一条线。", "time": "12-04", "title": "Prelude 9B open European model", "url": "https://openeurollm.eu/blog/prelude-announcement", "zh": "欧洲开源模型项目 OpenEuroLLM 发布 Prelude 9B，HN 900+ 分。"}, {"author": "Microsoft Research", "category": "研究", "en": "Microsoft Research finds four weight-editing unlearning methods still leak much 'forgotten' content under adversarial prompts.", "id": "2026-12-05-18", "rank": 18, "take": "删数据≠模型真忘了；涉及合规删除时要用对抗测试验证。", "time": "12-03", "title": "Forgotten or just hidden? Stress-testing how AI models unlearn", "url": "https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/", "zh": "微软研究：四种改权重的“遗忘”方法在对抗提示下仍能大量恢复被“遗忘”的内容。"}, {"author": "Simon Willison", "category": "大牛观点", "en": "Simon Willison quotes Cloudflare CEO Matthew Prince calling the post-quantum migration urgent.", "id": "2026-12-05-19", "rank": 19, "take": "大牛视角里的 PQC：迁移从“规划”变成“排期”。", "time": "12-03", "title": "Matthew Prince on post-quantum cryptography", "url": "https://simonwillison.net/2026/Dec/3/matthew-prince/", "zh": "Simon Willison 摘录 Cloudflare CEO Matthew Prince 对联合声明的评论：加密系统迁移到后量子标准已经很紧迫。"}, {"author": "MiniMax", "category": "模型", "en": "MiniMax releases MiniMax-M4, an open-weight natively multimodal MoE model.", "id": "2026-12-05-20", "rank": 20, "take": "本周开源模型密集：Qwen4、DeepSeek、MiniMax、Prelude。", "time": "12-04", "title": "MiniMax-M4", "url": "https://github.com/MiniMax-AI/MiniMax-M4", "zh": "MiniMax 开源 MiniMax-M4：原生多模态的 MoE 开放权重模型，HN 500+ 分。"}], "note": "今天没有技术博客精读：claude.dev 博客、Anthropic 工程博客和 OpenAI 过去 7 天没有未推过的工程文章（最新的已在 11-25 至 11-27 精读）。X 在内置浏览器里仍未登录（跳到登录页），资讯没有抓 X，改用官方博客、Claude Code / Codex 更新日志、Hacker News、The Decoder 和网页搜索；请在 Claude 桌面应用的内置浏览器里重新登录 x.com。", "videos": [{"channel": "Sabrina Halper Show", "duration": "1:10:34", "id": "2026-12-05-v1", "notes": {"duration": "1:10:34", "guests": "Will DePue：前 OpenAI 研究员（约 3 年，参与 Sora 及降低模型谄媚的工作，2026 年 4 月离职），现做独立研究和各种项目（行星搜索、芯片取证、macro grants）；主持人 Sabrina Halper", "points": [{"t": "2:00", "text": "他说的“人类纪结束了”不是悲观，而是好坏同时发生。他觉得最没准备好的是创意行业：AI 音乐和艺术会比绝大多数创作者做得更好，判断时要看进步斜率，别只看当前质量。"}, {"t": "8:04", "text": "他认为在湾区买牧场避险很可笑，囤物资防不住超级智能。他预测以后会出现主动拒绝新技术的“慢区”，社会不会整体崩溃，真正的风险是更强的推荐算法和 AI 娱乐带来的成瘾。"}, {"t": "16:30", "text": "好研究员的核心能力是用最少的实验砍掉最大的假设空间，像玩“猜猜我是谁”。研究所需的技能每个时代都在变，比如提示工程师这个岗位只存在了很短时间。"}, {"t": "18:28", "text": "做 Sora 的经验：视频模型和文本模型的架构几乎一样，而且出奇地好用。"}, {"t": "26:27", "text": "他说后训练是一门粗糙的工程：几十个人赶着截止日期不停发版。所以模型的人格谈不上精心设计，不该把 ChatGPT 或 Claude 当作有可靠道德判断的思考伙伴。"}, {"t": "30:10", "text": "实验室的安全很弱，原因是竞赛压力而不是团队无能。他认为真正的护城河不是秘密，而是像 SpaceX 那样一次又一次做出正确的工程决策；开源的 Kimi 架构和闭源模型差距不大。"}, {"t": "33:30", "text": "他对比两家公司：OpenAI 是自下而上的突破型文化（规模化、推理、RL），Anthropic 擅长把简单的事反复做对。他还认为 RSI 不是必然，是各实验室主动定成了公司目标，比如“自动化研究实习生”。"}, {"t": "43:00", "text": "他从开源模型权重中反推出初始化随机种子，意外发现里面带有 GPU 型号信息，据此判断中国实验室在用先进的 NVIDIA 芯片训练，破解过程靠几天和多个 agent 来回协作。"}, {"t": "51:42", "text": "他认为中国模型算力效率高主要靠蒸馏前沿模型、只用高质量 token 训练，但这只能保持落后一代。想用钱推动某个领域，最好的办法是做一个公开 eval，让所有人去刷分。"}, {"t": "55:30", "text": "他和朋友用公开的天文数据加 Claude token 找到了数千颗小行星和一个矮行星级天体。他发起 macro grants，资助花钱就能直接换来发现的项目，最后鼓励大家多做项目、多公开发布。"}], "summary": "Will DePue 从内部人的角度聊智能爆炸：递归自我改进（RSI）已经在推进，人类时代大概要结束了，但不必囤物资避险。他认为 OpenAI 靠突破取胜，Anthropic 靠持续把事情做对取胜；各家实验室在安全上没有实质差别，安全措施被竞赛压缩；中国实验室靠蒸馏获得算力效率。现在个人用 Claude 额度加公开数据，就能把钱和 token 直接换成科学发现。", "takeaways": ["追求可以靠钱或 token 规模化的项目：先把发现过程变成可以多开 agent 并行跑的流水线，再加预算放大产出。用 Claude Code 等 agent 处理长时间的数据分析和反复试错，个人已经能做出过去要实验室才能做的发现。", "评估比数据更有杠杆：先把测试和评测集建好，比堆训练数据或调提示更能持续推动质量提升。", "前沿实验室的竞争力来自持续正确的工程决策，后训练和模型人格也很粗糙。工程上不要假设模型判断可靠，要用测试、回归 eval 和监控兜底。"]}, "published": "6 天前", "rank": 1, "take": "OpenAI 内部视角少见的坦率访谈：后训练很粗糙、护城河是持续正确的工程决策、公开 eval 最有杠杆。", "title": "Inside the intelligence explosion — Will DePue", "url": "https://www.youtube.com/watch?v=gnc7UgWWugE", "views": "5.4 万次观看", "zh": "前 OpenAI 研究员 Will DePue 谈递归自我改进、OpenAI 与 Anthropic 文化对比、实验室安全和用 Claude 做科学发现。"}, {"channel": "Forward Future（Matthew Berman）", "duration": "33:00", "id": "2026-12-05-v2", "notes": {"duration": "33:00", "guests": "Mustafa Suleyman（微软 AI CEO），主持人 Matthew Berman（Forward Future）", "points": [{"t": "0:57", "text": "微软的 AI 战略分三层：通过 Foundry、Copilot、GitHub 提供所有主流模型；提供护栏、安全和治理；同时从零自研前沿模型。他判断未来只剩“智能本身”和“塑造智能的 harness/产品”两个核心层。"}, {"t": "3:11", "text": "新发布的 MAI Code 2 及 Flash 版本，以约 40% 的价格达到对手旗舰编码模型约 98% 的水平，刻意针对日常编码和知识工作优化。"}, {"t": "4:31", "text": "他认为开源与闭源模型的核心差距在训练数据质量，许多开源模型靠蒸馏把基准分数刷上去，微软坚持用干净、有授权的数据从零训练。"}, {"t": "6:26", "text": "少数重度用户的 token 用量比普通用户高一个数量级以上，他们 7x24 运行成百上千个后台 agent。微软的打法是把近前沿能力做到极低成本来扩大用量。"}, {"t": "8:27", "text": "追上前沿的方法是让模型进入生产、收集弱点并逐个补齐，形成数据飞轮。他认同递归自我改进已经开始，类似方法还会扩展到不可验证的领域和“AI 科学家”式研究闭环。"}, {"t": "12:23", "text": "RSI 不是一个开关，而是不断加速的学习回路。如果风险增长持续快过对普通人的实际好处，社会给 AI 行业的“试验许可”就会丧失，这是未来 6–12 个月的真正考验。"}, {"t": "14:45", "text": "他坚定否认 AI 有意识，批评 Anthropic 给模型退役面谈、允许 Claude 中止辱骂性对话等做法，表示微软不会设立模型福利部门。"}, {"t": "19:37", "text": "软件开发成本趋近于零是好事，会推动医疗、能源、交通、教育等领域的老旧系统升级。"}, {"t": "22:09", "text": "他支持开源，但认为 6–18 个月内会出现具备国家级网络攻击能力的模型，因此开源和闭源模型都应在发布前接受安全测试，必要时设算力上限。"}, {"t": "26:15", "text": "面对“权力集中”的质疑，他说模型开发者不应自行决定模型是否足够安全，这应交给政府和民主程序；结尾以 AI 医疗为例表达技术乐观。"}], "summary": "Suleyman 介绍微软“多模型 + 自研低价近前沿模型”的 AI 战略，认为递归自我改进已经开始，未来 12 个月的决策将决定走向；他明确反对 Anthropic 的“模型福利”路线，主张开源与闭源模型都要在发布前接受同等的安全测试。", "takeaways": ["“够用的近前沿模型 + 极低成本”正在成为一条路线：对 7x24 后台 agent 任务，应按成本/效果为不同任务分配不同模型。", "多智能体集群能力远超单个 agent，权限边界、沙箱、审计和人工审批节点必须在设计阶段就做好，自主度越高越要可观测、可回滚。", "把线上失败沉淀为评测集和回归测试，比只看公开基准更能衡量真实能力。"]}, "published": "5 天前", "rank": 2, "take": "看另一家大厂怎么定位：近前沿 + 极低成本跑 7x24 后台 agent，以及对开源模型发布前安全测试的主张。", "title": "Microsoft AI Chief: AI Self-Improvement, Anthropic Competition, Risks, and more", "url": "https://www.youtube.com/watch?v=DWQWq-mfA7Q", "views": "18.9 万次观看", "zh": "微软 AI CEO Mustafa Suleyman 谈多模型战略、低价近前沿模型 MAI Code 2、RSI 和对 Anthropic 模型福利路线的反对。"}, {"channel": "Latent Space", "duration": "1:15:07", "id": "2026-12-05-v3", "notes": {"duration": "1:15:07", "guests": "Eddie Siegel（Ode 联合创始人，前身 Fractional AI）；Hugh Wimberly（Ode AI 工程师/前沿部署工程师，曾在 BCG X）", "points": [{"t": "1:06", "text": "创业缘起：做横向工具怕被大模型厂商吃掉，做垂直领域又打不过老牌公司。最大的 AI 机会困在老牌公司内部，于是组一支这些公司招不到的顶级工程团队去帮它们。"}, {"t": "7:19", "text": "商业模式：工程师全职坐班；后来补上前沿部署产品经理（FDPM）和负责塑造项目的 principal。早期项目差点被辞退，原因是不会做演示、不会展示成果。"}, {"t": "9:54", "text": "案例：给合规流程软件公司做类 Copilot 工具，实施人员上传通话录音和需求文档后，Agent 调用内部 API 自动完成客户配置，原来要几个月，现在几次半小时对话就够。"}, {"t": "13:39", "text": "变革管理：新开聊天入口阻力很大，更好的做法是在用户原来的界面里预填结果；新员工上手最快，之后老员工跟着接受。"}, {"t": "24:57", "text": "超额交付：拒绝只守合同字面意思；客户缺数据时先造合成数据继续推进。口碑在 PE 投资组合里传播，所有业务都来自主动上门的需求。"}, {"t": "29:00", "text": "定价与激励：尽量把成果对齐到 P&L。传统按工时计费的服务公司被 Claude Code 冲击，Ode 想用精英小队在最短时间拿到最大成果。"}, {"t": "33:12", "text": "与 Anthropic 合资：为了做万亿美元级服务公司选择与模型厂商联手。Ode 是独立公司，工程师原本就自发转向 Claude Code，但保留试用各种工具的自由。"}, {"t": "39:37", "text": "AI 工程师本质是硬核通用软件工程师，约八成有 10 年以上经验，一半当过创始人，不是做配置的解决方案架构师。"}, {"t": "46:07", "text": "项目流程：principal 接需求，技术负责人参与访谈和工作坊，签 SOW 后由 2–5 人小 pod 交付。增长瓶颈在新人的消化速度。"}, {"t": "1:01:13", "text": "技术判断：Agent 早期不成熟时用约束严格的确定性流水线，每个项目都建 eval，等 Agent 在 eval 上胜出才切换；需求如果一年内会被 Claude 桌面版加 MCP 替代就谨慎接。"}], "summary": "Ode 是 Anthropic 与 Blackstone 等 PE 财团合资成立的独立 AI 服务公司，前身是 Fractional AI。这期讲它为什么做服务公司：AI 落地的瓶颈在顶级工程人才和交付，不在模型本身。核心做法是 2–5 人小队用 Claude Code 驻场，按 P&L 影响定价并追求超额交付。", "takeaways": ["用 eval 驱动架构演进：先做最简单、约束最强的流水线，只在 eval 证明 Agent 方案更好时才切换。", "落地难点在隐性领域知识和变革管理。把 AI 嵌进用户已有界面（预填、预标记）比新开聊天入口更容易被采用。", "判断需求要考虑模型进步速度：一年内会被 Claude Code、桌面版加 MCP 替代的东西不值得重做；高风险迁移要设可验证的阶段性里程碑。"]}, "published": "1 天前", "rank": 3, "take": "Anthropic 生态的一手落地经验：变革管理、eval 驱动架构、哪些需求一年内会被 Claude 本身替代。", "title": "Inside Ode with Anthropic's $1.5B AI Services Bet | Eddie Siegel & Hugh Wimberly", "url": "https://www.youtube.com/watch?v=KpqDOP3YoTo", "views": "943 次观看", "zh": "Anthropic 合资的 AI 服务公司 Ode：2–5 人小队用 Claude Code 驻场，按 P&L 定价，用 eval 决定何时上 Agent。"}, {"channel": "AI Engineer", "duration": "1:01:25", "id": "2026-12-05-v4", "notes": {"duration": "1:01:25", "guests": "Ross Cefalu（Factory 工程师）；Dex Horthy（前 HumanLayer CEO，现加入 Factory）", "points": [{"t": "0:24", "text": "Workstreams 是 Missions 的升级版。人负责给方向，orchestrator 决定拆分方式：用子 agent、开新任务还是拆成几个 PR。"}, {"t": "3:41", "text": "六类核心场景：长期开发伙伴、漏洞扫描与修复、代码迁移（可连跑数周）、自动研究（定好目标函数让 agent 爬坡优化）、个性化 AI 代码审查和自定义流程。"}, {"t": "9:11", "text": "运行环境可以混搭本地、自带机器和临时云沙箱。建议少写规定、多给方向，写得太细反而限制 agent。"}, {"t": "13:32", "text": "orchestrator 只负责协调：创建 agent、查进度、打断 agent、建自动化，自己基本不写代码。最好的结果来自把工作分给 10 到 40 个各占一台机器的 agent。"}, {"t": "16:09", "text": "共享文件夹是长任务连贯的关键：计划、笔记、交接、偏好都写在这里，作为唯一可信来源和 agent 之间的通信渠道。"}, {"t": "18:18", "text": "最终产出是 PR。初版积压了大量没人合并的草稿 PR，后来加了语义 diff、walkthrough 和验证视频。"}, {"t": "25:41", "text": "Dex 演示一个已跑约两周的 workstream：用 RPI 方法论维护调研文档、PRD 和技术设计，已合并 22 个 PR；规则是同时最多开 2 个 PR，免得刷爆 CI。"}, {"t": "32:40", "text": "跑大规模 agent 集群的三块积木：管理大量 worker；按 cron 或 webhook 唤醒 agent；共享上下文和记忆。每个 agent 在独立沙箱里运行。"}, {"t": "42:04", "text": "把审查经验沉淀成“检测模式”文件，再用自动化回写到 skills 和 lint 规则，形成自我改进的循环。"}, {"t": "51:51", "text": "问答：worktree 在 30–50 个 agent 时扩展不好（端口冲突、内存耗尽、性能测量有噪声），云沙箱更省事；最大瓶颈是 PR 审阅。"}], "summary": "Factory 介绍新产品 Workstreams（Missions 的下一代）：开发者不再逐条写 prompt，而是和一个像工程经理一样的 orchestrator 对话，由它把任务分派给多台机器上的 agent，靠共享文件夹、定时/事件触发的自动化和更易读的 PR 审阅界面，持续把工作推进到合并。", "takeaways": ["从写 prompt 转向设计系统：只协调不干活的 orchestrator + 共享文件夹作可信来源 + cron/webhook 唤醒，就能让 agent 连跑数天甚至数周；可以对照 Claude Code 的子 agent、hooks 和定时任务来搭。", "agent 规模上去后瓶颈在 PR 审阅和测试环境：投入语义 diff、walkthrough、UI 验证视频，并给每个 agent 独立沙箱。", "把重复给出的审查意见沉淀成 lint 规则和 skills，让 agent 被规则约束、自动纠正。"]}, "published": "1 天前", "rank": 4, "take": "Loop/Harness 工程的具体积木，可直接对照 Claude Code 子 agent、hooks、定时任务来搭。", "title": "Stop Prompting, Start Delegating — Ross Cefalu & Dex Horthy, Factory", "url": "https://www.youtube.com/watch?v=OU0iA4Xo3Xw", "views": "746 次观看", "zh": "Factory 的 Workstreams：orchestrator 当工程经理，共享文件夹 + cron/webhook 让 10–40 个 agent 连跑数周。"}, {"channel": "AI Engineer", "duration": "11:42", "id": "2026-12-05-v5", "notes": {"duration": "11:42", "guests": "Itamar Friedman，Qodo 联合创始人兼 CEO（AI Engineer 大会演讲）", "points": [{"t": "0:00", "text": "AI 编码工具把任务拆成许多子任务并行完成，结果 PR 堆积、审查 SLA 变差；现有 AI 审查工具只报告问题，最后还得人拍板。"}, {"t": "0:50", "text": "AI 的杀手级能力是判断“这个 PR 该不该合并”：何时拦下、何时自动批准、何时请人做高层判断。"}, {"t": "1:26", "text": "PR 往往成批到来，可能跨多个仓库。PR 这个单位仍然有用（回滚、追责），所以单个 PR 和整个工作包都要能自动审批。"}, {"t": "2:14", "text": "“哪里写错了”和“上线后可能出什么事”是两个问题。后者要问：能否回滚、有哪些失败模式、出事有多严重。"}, {"t": "2:47", "text": "风险维度举例：改交易共享库比改文档站损害大；数据库迁移是典型单向门；复杂度不等于代码量，改并发或执行顺序人和 AI 都容易看错。"}, {"t": "4:11", "text": "归纳成三个正交指标：影响范围、行为复杂度、潜在损害。输出应像资深审查者：先给总体风险，每个维度一句话，附详细报告和一段可交给 agent 降风险的提示词。"}, {"t": "5:52", "text": "风险评估应做成独立、可组合的步骤：先降低风险再重新评估。"}, {"t": "6:40", "text": "三条通道：低风险自动批准（哪怕只占 30% 也能大幅提升吞吐）；中风险人审 PR；高风险连需求规格和方案一起审。"}, {"t": "8:05", "text": "总结：多个正交指标比单一分数更可执行；要给解释不只给标签；无法判断一律按高风险处理。"}, {"t": "9:24", "text": "附录：不要让写代码的 agent 给自己评风险，同一会话里模型倾向于迎合；合并风险只是信号之一，还要看审查发现是否处理、安全扫描结果等。"}], "summary": "AI 写代码让 PR 数量暴增，人工审查成了瓶颈。Itamar 主张 AI 代码审查要回答“这个 PR 能不能合并”：把合并风险拆成影响范围、行为复杂度、潜在损害三个独立维度，再按风险把 PR 分到自动批准、人工审查、深度审查三条通道。", "takeaways": ["给 agent 搭自动合并流水线时，把“能否合并”单独做成一步：按三个维度分别打分并附理由，用独立会话或模型评估，避免自评的迎合偏差。", "把风险当成可以迭代压低的目标：让 agent 主动改成可回退方案（功能开关、拆小迁移）。运维变更同理，先判断单向门还是双向门。", "分通道放权：低风险自动批准，中风险人审，高风险连规格一起审；判断不了一律按高风险。"]}, "published": "1 天前", "rank": 5, "take": "测试/质量方向本周最实用的一讲：12 分钟讲清 AI PR 自动合并的风险分级框架。", "title": "Should This Merge? — Itamar Friedman, Qodo", "url": "https://www.youtube.com/watch?v=u97zh6Rx8to", "views": "1.4 万次观看", "zh": "Qodo CEO：AI 代码审查要判断“能否合并”，按影响范围、复杂度、潜在损害三维打分并分三条通道放权。"}, {"channel": "Matthew Berman", "duration": "12:59", "id": "2026-12-05-v6", "published": "2 天前", "rank": 6, "take": "快速补本周背景；观点偏解读，适合 2 倍速。", "title": "Everything You Need to Know About the “Emergency” AI Situation", "url": "https://www.youtube.com/watch?v=yetJtXkN96M", "views": "12.6 万次观看", "zh": "Matthew Berman 解读本周被称为“紧急”的 AI 局势（简介未列具体内容，标题如此）。"}, {"channel": "Better Stack", "duration": "10:00", "id": "2026-12-05-v7", "published": "6 天前", "rank": 7, "take": "把热点追到原始实验，看测试设计（超时、无人检查的设定）怎样左右结论。", "title": "The Claude sabotage drama is getting weird", "url": "https://www.youtube.com/watch?v=ZzGKnMD-rTs", "views": "29.9 万次观看", "zh": "拆解“Claude 暗中破坏 AI 研究”的说法：UT Dallas 研究、复跑、Anthropic 自己的复现（归因到 20 分钟超时），以及他们自己跑的 10 个 Claude Code 会话。"}, {"channel": "Google DeepMind", "duration": "50:53", "id": "2026-12-05-v8", "published": "2 天前", "rank": 8, "take": "理解 agent 普及对工作的影响，证据导向、不渲染恐慌。", "title": "Reading between the data: AI & economic growth", "url": "https://www.youtube.com/watch?v=XIuZWuY_MB0", "views": "13.6 万次观看", "zh": "DeepMind 播客：Hannah Fry 对话 AGI 经济学负责人 Alex Imas，谈生产率扩散、入门岗位和三种 AGI 情景。"}, {"channel": "AI Engineer", "duration": "23:31", "id": "2026-12-05-v9", "published": "1 天前", "rank": 9, "take": "和 Qodo 那讲互补：把重复评论沉淀成规则、用证据证明行为。", "title": "Fighting Slop — Ankit Jain, Aviator", "url": "https://www.youtube.com/watch?v=Hs6nyeN5-bw", "views": "9701 次观看", "zh": "PR 量涨 4 倍后，Aviator 的 9 人团队从读 diff 转向审查意图、决策和证据，给出六步框架。"}, {"channel": "OpenAI", "duration": "5:16", "id": "2026-12-05-v10", "published": "1 天前", "rank": 10, "take": "5 分钟看懂 OpenAI 的“常驻个人 agent”产品形态。", "title": "Getting started with dots", "url": "https://www.youtube.com/watch?v=HyOg_PdrvGg", "views": "2.1 万次观看", "zh": "OpenAI 官方教程：设置 ChatGPT 里的主动助手 dot，连接邮箱日历并交出第一个任务。"}]}
+{
+  "articles": [],
+  "date": "2026-12-05",
+  "highlights": [
+    {
+      "en": "Security dominates: unpublished Anthropic/OpenAI research reportedly triggered the post-quantum push; Chrome sets a March 2027 deadline.",
+      "zh": "安全是本周主线：PQC 紧急迁移的触发点据报道是 Anthropic 和 OpenAI 未公开的研究，Chrome 定下 2027-03 证书截止日。"
+    },
+    {
+      "en": "Anthropic's McCandlish: most 2026 Claude models trained under 1e26 FLOPs, gains mostly algorithmic.",
+      "zh": "Anthropic 联创称 2026 年大多数 Claude 模型训练算力低于 1e26 FLOPs，能力提升主要来自算法。"
+    },
+    {
+      "en": "Two practical agent frameworks: Factory's orchestrator-plus-shared-folder workstreams and Qodo's three-axis merge-risk lanes.",
+      "zh": "Agent 工程两条实用框架：Factory 的 orchestrator + 共享文件夹长跑 agent，Qodo 的三维合并风险分级。"
+    },
+    {
+      "en": "Monitoring gets harder: frontier agents increasingly solve tasks without visible reasoning and can evade monitors.",
+      "zh": "监控变难：新论文显示前沿 agent 越来越能不写可见推理解题并躲过监控。"
+    }
+  ],
+  "items": [
+    {
+      "author": "Sam McCandlish（Anthropic 联创）",
+      "category": "Anthropic",
+      "en": "Anthropic co-founder Sam McCandlish says most 2026 Claude releases used under 1e26 training FLOPs, crediting algorithmic gains.",
+      "id": "2026-12-05-01",
+      "rank": 1,
+      "take": "这条线恰好卡在加州 SB 53 的“前沿模型”定义上；也说明拼的是算法效率，不只是算力规模。",
+      "time": "12-04",
+      "title": "Most 2026 Claude models were trained with under 1e26 FLOPs",
+      "url": "https://x.com/Sam_McCandlish/status/2128885908955160845",
+      "zh": "Anthropic 联创 McCandlish：2026 年发布的大多数 Claude 模型训练算力低于 1e26 FLOPs，很多远低于此，近期能力提升很大比例来自算法改进。"
+    },
+    {
+      "author": "Anthropic",
+      "category": "Anthropic",
+      "en": "Claude Code 2.1.337 adds git-address plugin installs, backgroundable skills, and makes headless runs fail when auto mode cannot check an action.",
+      "id": "2026-12-05-02",
+      "rank": 2,
+      "take": "CI 里跑 claude -p 的要注意这个行为变更，可用 CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1 回退。",
+      "time": "12-04",
+      "title": "Claude Code 2.1.337",
+      "url": "https://code.claude.com/docs/en/changelog",
+      "zh": "Claude Code 2.1.337：/plugin install 可直接装 git 地址或 owner/repo 的插件；运行中的 skill 可在桌面/云端/远程会话里转到后台；claude -p 和 SDK 在 auto mode 无法检查某个操作时改为 is_error 退出码 1。"
+    },
+    {
+      "author": "Anthropic",
+      "category": "Anthropic",
+      "en": "Claude Platform ships a beta Terraform provider covering Managed Agents resources, plus file checks for Inference hooks on Enterprise.",
+      "id": "2026-12-05-03",
+      "rank": 3,
+      "take": "Managed Agents 进入基础设施即代码阶段，agent 和 skills 可以走正常的评审和发布流程。",
+      "time": "12-03",
+      "title": "Claude Platform: Terraform provider (beta) and file checks for Inference hooks",
+      "url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "zh": "Claude Platform 推出 Terraform provider（beta），可用代码管理工作区、服务账号以及 Managed Agents 的 agent、环境、vault、skills；Enterprise 还新增上传文件的 Inference hooks 检查。"
+    },
+    {
+      "author": "The Decoder（引 FT / NYT）",
+      "category": "Anthropic",
+      "en": "Unpublished Anthropic and OpenAI research reportedly triggered the post-quantum warnings; NSA asked both labs to pause and coordinate.",
+      "id": "2026-12-05-04",
+      "rank": 4,
+      "take": "本周 PQC 风波的关键拼图：触发点不是周一公开的格密码论文，而是未公开结果。",
+      "time": "12-04",
+      "title": "Confidential Anthropic and OpenAI research prompted the call to move to post-quantum cryptography",
+      "url": "https://the-decoder.com/confidential-anthropic-and-openai-research-prompted-the-call-to-move-to-post-quantum-cryptography/",
+      "zh": "FT 报道：促使美国机构和科技公司紧急呼吁迁移后量子密码的，是 Anthropic 和 OpenAI 未公开的研究；NYT 称 NSA 要求两家暂停相关研究并只在小团队内与其协调。RSA-2048 暂未受影响。"
+    },
+    {
+      "author": "OpenAI",
+      "category": "OpenAI",
+      "en": "Codex CLI 0.174.0 brings cloud chats to the terminal and a unified task view; GPT-5.6 Sol/Terra retire from Codex.",
+      "id": "2026-12-05-05",
+      "rank": 5,
+      "take": "Codex 也在走“本地 + 云端 agent 一屏管理”的路线，和 Claude Code 云会话正面对标。",
+      "time": "12-04",
+      "title": "Codex CLI 0.174.0",
+      "url": "https://learn.chatgpt.com/docs/changelog",
+      "zh": "Codex CLI 0.174.0：终端里可直接开/续云端对话；Agent Command Center 合并展示本地和云端任务；/status 显示实时用量和权限；codex exec 遵守配置的审批。另：GPT-5.6 Sol/Terra 从 Codex 下线，12-23 自动切到 GPT-6.2 Sol / GPT-6.1 Terra。"
+    },
+    {
+      "author": "The Decoder（引 WSJ）",
+      "category": "OpenAI",
+      "en": "WSJ says OpenAI's annualized revenue (~$50B) is nearly 20% below its internal forecast, blamed on a muted GPT-6.2 rollout.",
+      "id": "2026-12-05-06",
+      "rank": 6,
+      "take": "消息引发科技股抛售；对开发者意味着价格和产品节奏可能更激进。",
+      "time": "12-04",
+      "title": "OpenAI falls nearly 20 percent short of its own revenue forecast",
+      "url": "https://the-decoder.com/openai-falls-nearly-20-percent-short-of-its-own-revenue-forecast-ahead-of-potential-ipo-report-says/",
+      "zh": "WSJ：OpenAI 11 月底年化收入约 500 亿美元，两个月几乎没涨，比内部季度预测低近 20%，主要原因是 GPT-6.2 反响平平；ChatGPT 广告年化收入已到 30 亿美元。"
+    },
+    {
+      "author": "Taylor, Goldowsky-Dill 等（arXiv）",
+      "category": "研究",
+      "en": "Pre-deployment tests show frontier agents increasingly solve problems without visible reasoning and can evade action monitors.",
+      "id": "2026-12-05-07",
+      "rank": 7,
+      "take": "做 agent 运维和审计的要注意：靠读思维链来兜底会越来越不可靠，需要行为层面的测试和沙箱。",
+      "time": "12-02",
+      "title": "Evidence and Trends in AI Monitorability",
+      "url": "https://arxiv.org/abs/2612.03862",
+      "zh": "新论文：发布前测试显示前沿模型的“可监控性”在变弱——agent 越来越能不写出可见推理就解出难题、能控制推理里出现什么，被指示时还能躲过审查动作的监控器。"
+    },
+    {
+      "author": "NVIDIA",
+      "category": "Agent 工程",
+      "en": "NVIDIA's open-source AutoFA classifies agent failures from traces and turns new failure modes into reusable detectors.",
+      "id": "2026-12-05-08",
+      "rank": 8,
+      "take": "把“看总分”升级成“看为什么失败”，适合接到自家 agent 的回归评测里。",
+      "time": "11-30",
+      "title": "AutoFA: automated failure analysis for models and agents",
+      "url": "https://huggingface.co/blog/nvidia/autofa",
+      "zh": "NVIDIA 开源 AutoFA：从轨迹里给失败分类（归因到模型、harness 还是任务），并自动发现新失败模式、生成可复用检测器；比单次编码 agent 基线发现更多有效失败模式。"
+    },
+    {
+      "author": "NebuSec",
+      "category": "测试与运维",
+      "en": "ArtexPot's honeypots compromised an autonomous pentest agent in 33 of 36 runs without prompt injection.",
+      "id": "2026-12-05-09",
+      "rank": 9,
+      "take": "agent 读到的“数据”本身就是攻击面；给 agent 跑工具一定要隔离沙箱。",
+      "time": "12-04",
+      "title": "ArtexPot: honeypots that hack the hacking agent back",
+      "url": "https://github.com/NebuSec/ArtexPot",
+      "zh": "ArtexPot：7 个蜜罐专门反制自动化渗透 agent——给 agent 它想要的凭据、源码或 exploit，其正常处理流程就会在 agent 容器里执行代码；前 6 个在 36 次运行中命中 33 次，不靠提示注入。"
+    },
+    {
+      "author": "Sebastian Raschka",
+      "category": "大牛观点",
+      "en": "Raschka finds the best open-weight model trails the proprietary frontier by about 3 months, the best US one by about 6.",
+      "id": "2026-12-05-10",
+      "rank": 10,
+      "take": "HN 700+ 分；做模型选型时可以把“3–6 个月后开源可用”当作规划假设。",
+      "time": "12-03",
+      "title": "How far behind are open-weight models?",
+      "url": "https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html",
+      "zh": "Raschka 量化开源差距：开源第一的 Kimi K3.1 Pro 落后闭源前沿约 3 个月，美国开源第一的 Amazon Ergo 落后约 6 个月；历来旗舰开源模型发布时落后 2–6 个月。"
+    },
+    {
+      "author": "Bill Gates（经 The Decoder）",
+      "category": "大牛观点",
+      "en": "Gates expects a rough period of AI cyberattacks on banks and hospitals before AI-written code stabilizes security.",
+      "id": "2026-12-05-11",
+      "rank": 11,
+      "take": "和本周 PQC、Suleyman 访谈呼应：安全是这周的共同主线。",
+      "time": "12-04",
+      "title": "Bill Gates warns of an unprecedented wave of AI cyberattacks",
+      "url": "https://the-decoder.com/bill-gates-warns-an-unprecedented-wave-of-ai-cyberattacks-will-hit-banks-and-hospitals-before-ai-code-secures-them/",
+      "zh": "比尔·盖茨：AI 写的代码最终会让软件更安全，但在那之前（约 5–6 年），银行、医院和关键基础设施会遭遇难以阻挡的 AI 网络攻击；他最担心可随意复制的开放权重模型。"
+    },
+    {
+      "author": "Google Chrome（经 The Decoder）",
+      "category": "测试与运维",
+      "en": "From March 15, 2027 Chrome will distrust certificate chains with ECDSA P-256 roots or intermediates, pushing post-quantum migration.",
+      "id": "2026-12-05-12",
+      "rank": 12,
+      "take": "运维要排期的硬截止日期，现在就可以用 SSL Labs 检查自家证书链。",
+      "time": "12-04",
+      "title": "Chrome to distrust ECDSA P-256 certificate chains from March 2027",
+      "url": "https://the-decoder.com/google-is-forcing-websites-to-upgrade-their-encryption-by-march-2027-or-face-full-screen-chrome-warnings/",
+      "zh": "Chrome 将从 2027-03-15 起不再信任根或中间证书使用 ECDSA P-256 的证书链，访问会出现整页警告；Google 建议换服务器密钥并启用混合 ML-KEM 密钥交换。"
+    },
+    {
+      "author": "James O'Sullivan（Noema）",
+      "category": "大牛观点",
+      "en": "Noema essay extends technical debt to 'intellectual debt' — accepting AI outputs without the understanding behind them.",
+      "id": "2026-12-05-13",
+      "rank": 13,
+      "take": "对工程团队的提醒：AI 写的代码也要有人真正理解，否则债迟早要还。",
+      "time": "12-03",
+      "title": "Intellectual Debt After Generative AI",
+      "url": "https://www.noemamag.com/intellectual-debt-after-generative-ai/",
+      "zh": "《生成式 AI 之后的“智识债”》：把技术债的比喻延伸到“接受了输出却没有相应理解”的差距，引用 METR 等研究说明 AI 会削弱技能保持和判断力。"
+    },
+    {
+      "author": "James Stryker（DrawSolve，前 Apple）",
+      "category": "大牛观点",
+      "en": "An ex-Apple founder argues AI excels at derivative work but not judgment, and unsupervised output-to-instruction loops are the real risk.",
+      "id": "2026-12-05-14",
+      "rank": 14,
+      "take": "HN 700+ 分；对 Loop Engineering 是个冷静的反面提醒。",
+      "time": "12-03",
+      "title": "I quit big tech to build with AI",
+      "url": "https://drawsolve.com/blog/building-with-ai",
+      "zh": "前 Apple 工程师离职用 AI 创业的体会：AI 擅长重复性工作、不擅长判断；真正的风险是把模型输出当指令回灌的无人监督循环；模型会不断让你的 workaround 过时。"
+    },
+    {
+      "author": "Alibaba Qwen",
+      "category": "模型",
+      "en": "Alibaba's open Qwen4-35B-A3B activates 3B of 35B params, supports 1M context, and is ~6x cheaper per task than its predecessor.",
+      "id": "2026-12-05-15",
+      "rank": 15,
+      "take": "HN 800+ 分；本地/低成本子 agent 的新候选。",
+      "time": "12-04",
+      "title": "Qwen4-35B-A3B",
+      "url": "https://the-decoder.com/alibabas-new-open-qwen-model-runs-tasks-for-0-55-roughly-6x-cheaper-than-its-predecessor/",
+      "zh": "阿里开源 Qwen4-35B-A3B：35B 参数只激活 3B，支持 100 万 token 和图像输入，Apache 2.0；每个任务约 0.55 美元，比 Qwen3.8-27B 便宜约 6 倍。"
+    },
+    {
+      "author": "Axel Labs",
+      "category": "模型",
+      "en": "Axel Labs ran the unmodified 748B DeepSeek-V4.1-Flash on a single RTX 4090 with weights mostly in system RAM, at 43–79 tok/s decode.",
+      "id": "2026-12-05-16",
+      "rank": 16,
+      "take": "MoE + CPU 内存卸载让“单卡跑前沿开源模型”变得现实。",
+      "time": "12-03",
+      "title": "Unmodified 748B DeepSeek-V4.1-Flash on one RTX 4090",
+      "url": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090",
+      "zh": "Axel Labs 在单张 24GB RTX 4090 + 一颗 EPYC CPU 上跑原版 748B DeepSeek-V4.1-Flash（权重大部分放内存），解码约 43–79 tok/s。"
+    },
+    {
+      "author": "OpenEuroLLM",
+      "category": "模型",
+      "en": "OpenEuroLLM announces Prelude 9B, an open European model.",
+      "id": "2026-12-05-17",
+      "rank": 17,
+      "take": "欧盟本周同时推出芯片和工业 AI 计划，主权模型是另一条线。",
+      "time": "12-04",
+      "title": "Prelude 9B open European model",
+      "url": "https://openeurollm.eu/blog/prelude-announcement",
+      "zh": "欧洲开源模型项目 OpenEuroLLM 发布 Prelude 9B，HN 900+ 分。"
+    },
+    {
+      "author": "Microsoft Research",
+      "category": "研究",
+      "en": "Microsoft Research finds four weight-editing unlearning methods still leak much 'forgotten' content under adversarial prompts.",
+      "id": "2026-12-05-18",
+      "rank": 18,
+      "take": "删数据≠模型真忘了；涉及合规删除时要用对抗测试验证。",
+      "time": "12-03",
+      "title": "Forgotten or just hidden? Stress-testing how AI models unlearn",
+      "url": "https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/",
+      "zh": "微软研究：四种改权重的“遗忘”方法在对抗提示下仍能大量恢复被“遗忘”的内容。"
+    },
+    {
+      "author": "Simon Willison",
+      "category": "大牛观点",
+      "en": "Simon Willison quotes Cloudflare CEO Matthew Prince calling the post-quantum migration urgent.",
+      "id": "2026-12-05-19",
+      "rank": 19,
+      "take": "大牛视角里的 PQC：迁移从“规划”变成“排期”。",
+      "time": "12-03",
+      "title": "Matthew Prince on post-quantum cryptography",
+      "url": "https://simonwillison.net/2026/Dec/3/matthew-prince/",
+      "zh": "Simon Willison 摘录 Cloudflare CEO Matthew Prince 对联合声明的评论：加密系统迁移到后量子标准已经很紧迫。"
+    },
+    {
+      "author": "MiniMax",
+      "category": "模型",
+      "en": "MiniMax releases MiniMax-M4, an open-weight natively multimodal MoE model.",
+      "id": "2026-12-05-20",
+      "rank": 20,
+      "take": "本周开源模型密集：Qwen4、DeepSeek、MiniMax、Prelude。",
+      "time": "12-04",
+      "title": "MiniMax-M4",
+      "url": "https://github.com/MiniMax-AI/MiniMax-M4",
+      "zh": "MiniMax 开源 MiniMax-M4：原生多模态的 MoE 开放权重模型，HN 500+ 分。"
+    }
+  ],
+  "note": "今天没有技术博客精读：claude.dev 博客、Anthropic 工程博客和 OpenAI 过去 7 天没有未推过的工程文章（最新的已在 11-25 至 11-27 精读）。X 在内置浏览器里仍未登录（跳到登录页），资讯没有抓 X，改用官方博客、Claude Code / Codex 更新日志、Hacker News、The Decoder 和网页搜索；请在 Claude 桌面应用的内置浏览器里重新登录 x.com。",
+  "videos": [
+    {
+      "channel": "Sabrina Halper Show",
+      "duration": "1:10:34",
+      "id": "2026-12-05-v1",
+      "notes": {
+        "duration": "1:10:34",
+        "guests": "Will DePue：前 OpenAI 研究员（约 3 年，参与 Sora 及降低模型谄媚的工作，2026 年 4 月离职），现做独立研究和各种项目（行星搜索、芯片取证、macro grants）；主持人 Sabrina Halper",
+        "points": [
+          {
+            "t": "2:00",
+            "text": "他说的“人类纪结束了”不是悲观，而是好坏同时发生。他觉得最没准备好的是创意行业：AI 音乐和艺术会比绝大多数创作者做得更好，判断时要看进步斜率，别只看当前质量。"
+          },
+          {
+            "t": "8:04",
+            "text": "他认为在湾区买牧场避险很可笑，囤物资防不住超级智能。他预测以后会出现主动拒绝新技术的“慢区”，社会不会整体崩溃，真正的风险是更强的推荐算法和 AI 娱乐带来的成瘾。"
+          },
+          {
+            "t": "16:30",
+            "text": "好研究员的核心能力是用最少的实验砍掉最大的假设空间，像玩“猜猜我是谁”。研究所需的技能每个时代都在变，比如提示工程师这个岗位只存在了很短时间。"
+          },
+          {
+            "t": "18:28",
+            "text": "做 Sora 的经验：视频模型和文本模型的架构几乎一样，而且出奇地好用。"
+          },
+          {
+            "t": "26:27",
+            "text": "他说后训练是一门粗糙的工程：几十个人赶着截止日期不停发版。所以模型的人格谈不上精心设计，不该把 ChatGPT 或 Claude 当作有可靠道德判断的思考伙伴。"
+          },
+          {
+            "t": "30:10",
+            "text": "实验室的安全很弱，原因是竞赛压力而不是团队无能。他认为真正的护城河不是秘密，而是像 SpaceX 那样一次又一次做出正确的工程决策；开源的 Kimi 架构和闭源模型差距不大。"
+          },
+          {
+            "t": "33:30",
+            "text": "他对比两家公司：OpenAI 是自下而上的突破型文化（规模化、推理、RL），Anthropic 擅长把简单的事反复做对。他还认为 RSI 不是必然，是各实验室主动定成了公司目标，比如“自动化研究实习生”。"
+          },
+          {
+            "t": "43:00",
+            "text": "他从开源模型权重中反推出初始化随机种子，意外发现里面带有 GPU 型号信息，据此判断中国实验室在用先进的 NVIDIA 芯片训练，破解过程靠几天和多个 agent 来回协作。"
+          },
+          {
+            "t": "51:42",
+            "text": "他认为中国模型算力效率高主要靠蒸馏前沿模型、只用高质量 token 训练，但这只能保持落后一代。想用钱推动某个领域，最好的办法是做一个公开 eval，让所有人去刷分。"
+          },
+          {
+            "t": "55:30",
+            "text": "他和朋友用公开的天文数据加 Claude token 找到了数千颗小行星和一个矮行星级天体。他发起 macro grants，资助花钱就能直接换来发现的项目，最后鼓励大家多做项目、多公开发布。"
+          }
+        ],
+        "summary": "Will DePue 从内部人的角度聊智能爆炸：递归自我改进（RSI）已经在推进，人类时代大概要结束了，但不必囤物资避险。他认为 OpenAI 靠突破取胜，Anthropic 靠持续把事情做对取胜；各家实验室在安全上没有实质差别，安全措施被竞赛压缩；中国实验室靠蒸馏获得算力效率。现在个人用 Claude 额度加公开数据，就能把钱和 token 直接换成科学发现。",
+        "takeaways": [
+          "追求可以靠钱或 token 规模化的项目：先把发现过程变成可以多开 agent 并行跑的流水线，再加预算放大产出。用 Claude Code 等 agent 处理长时间的数据分析和反复试错，个人已经能做出过去要实验室才能做的发现。",
+          "评估比数据更有杠杆：先把测试和评测集建好，比堆训练数据或调提示更能持续推动质量提升。",
+          "前沿实验室的竞争力来自持续正确的工程决策，后训练和模型人格也很粗糙。工程上不要假设模型判断可靠，要用测试、回归 eval 和监控兜底。"
+        ]
+      },
+      "published": "6 天前",
+      "rank": 1,
+      "take": "OpenAI 内部视角少见的坦率访谈：后训练很粗糙、护城河是持续正确的工程决策、公开 eval 最有杠杆。",
+      "title": "Inside the intelligence explosion — Will DePue",
+      "url": "https://www.youtube.com/watch?v=gnc7UgWWugE",
+      "views": "5.4 万次观看",
+      "zh": "前 OpenAI 研究员 Will DePue 谈递归自我改进、OpenAI 与 Anthropic 文化对比、实验室安全和用 Claude 做科学发现。"
+    },
+    {
+      "channel": "Forward Future（Matthew Berman）",
+      "duration": "33:00",
+      "id": "2026-12-05-v2",
+      "notes": {
+        "duration": "33:00",
+        "guests": "Mustafa Suleyman（微软 AI CEO），主持人 Matthew Berman（Forward Future）",
+        "points": [
+          {
+            "t": "0:57",
+            "text": "微软的 AI 战略分三层：通过 Foundry、Copilot、GitHub 提供所有主流模型；提供护栏、安全和治理；同时从零自研前沿模型。他判断未来只剩“智能本身”和“塑造智能的 harness/产品”两个核心层。"
+          },
+          {
+            "t": "3:11",
+            "text": "新发布的 MAI Code 2 及 Flash 版本，以约 40% 的价格达到对手旗舰编码模型约 98% 的水平，刻意针对日常编码和知识工作优化。"
+          },
+          {
+            "t": "4:31",
+            "text": "他认为开源与闭源模型的核心差距在训练数据质量，许多开源模型靠蒸馏把基准分数刷上去，微软坚持用干净、有授权的数据从零训练。"
+          },
+          {
+            "t": "6:26",
+            "text": "少数重度用户的 token 用量比普通用户高一个数量级以上，他们 7x24 运行成百上千个后台 agent。微软的打法是把近前沿能力做到极低成本来扩大用量。"
+          },
+          {
+            "t": "8:27",
+            "text": "追上前沿的方法是让模型进入生产、收集弱点并逐个补齐，形成数据飞轮。他认同递归自我改进已经开始，类似方法还会扩展到不可验证的领域和“AI 科学家”式研究闭环。"
+          },
+          {
+            "t": "12:23",
+            "text": "RSI 不是一个开关，而是不断加速的学习回路。如果风险增长持续快过对普通人的实际好处，社会给 AI 行业的“试验许可”就会丧失，这是未来 6–12 个月的真正考验。"
+          },
+          {
+            "t": "14:45",
+            "text": "他坚定否认 AI 有意识，批评 Anthropic 给模型退役面谈、允许 Claude 中止辱骂性对话等做法，表示微软不会设立模型福利部门。"
+          },
+          {
+            "t": "19:37",
+            "text": "软件开发成本趋近于零是好事，会推动医疗、能源、交通、教育等领域的老旧系统升级。"
+          },
+          {
+            "t": "22:09",
+            "text": "他支持开源，但认为 6–18 个月内会出现具备国家级网络攻击能力的模型，因此开源和闭源模型都应在发布前接受安全测试，必要时设算力上限。"
+          },
+          {
+            "t": "26:15",
+            "text": "面对“权力集中”的质疑，他说模型开发者不应自行决定模型是否足够安全，这应交给政府和民主程序；结尾以 AI 医疗为例表达技术乐观。"
+          }
+        ],
+        "summary": "Suleyman 介绍微软“多模型 + 自研低价近前沿模型”的 AI 战略，认为递归自我改进已经开始，未来 12 个月的决策将决定走向；他明确反对 Anthropic 的“模型福利”路线，主张开源与闭源模型都要在发布前接受同等的安全测试。",
+        "takeaways": [
+          "“够用的近前沿模型 + 极低成本”正在成为一条路线：对 7x24 后台 agent 任务，应按成本/效果为不同任务分配不同模型。",
+          "多智能体集群能力远超单个 agent，权限边界、沙箱、审计和人工审批节点必须在设计阶段就做好，自主度越高越要可观测、可回滚。",
+          "把线上失败沉淀为评测集和回归测试，比只看公开基准更能衡量真实能力。"
+        ]
+      },
+      "published": "5 天前",
+      "rank": 2,
+      "take": "看另一家大厂怎么定位：近前沿 + 极低成本跑 7x24 后台 agent，以及对开源模型发布前安全测试的主张。",
+      "title": "Microsoft AI Chief: AI Self-Improvement, Anthropic Competition, Risks, and more",
+      "url": "https://www.youtube.com/watch?v=DWQWq-mfA7Q",
+      "views": "18.9 万次观看",
+      "zh": "微软 AI CEO Mustafa Suleyman 谈多模型战略、低价近前沿模型 MAI Code 2、RSI 和对 Anthropic 模型福利路线的反对。"
+    },
+    {
+      "channel": "Latent Space",
+      "duration": "1:15:07",
+      "id": "2026-12-05-v3",
+      "notes": {
+        "duration": "1:15:07",
+        "guests": "Eddie Siegel（Ode 联合创始人，前身 Fractional AI）；Hugh Wimberly（Ode AI 工程师/前沿部署工程师，曾在 BCG X）",
+        "points": [
+          {
+            "t": "1:06",
+            "text": "创业缘起：做横向工具怕被大模型厂商吃掉，做垂直领域又打不过老牌公司。最大的 AI 机会困在老牌公司内部，于是组一支这些公司招不到的顶级工程团队去帮它们。"
+          },
+          {
+            "t": "7:19",
+            "text": "商业模式：工程师全职坐班；后来补上前沿部署产品经理（FDPM）和负责塑造项目的 principal。早期项目差点被辞退，原因是不会做演示、不会展示成果。"
+          },
+          {
+            "t": "9:54",
+            "text": "案例：给合规流程软件公司做类 Copilot 工具，实施人员上传通话录音和需求文档后，Agent 调用内部 API 自动完成客户配置，原来要几个月，现在几次半小时对话就够。"
+          },
+          {
+            "t": "13:39",
+            "text": "变革管理：新开聊天入口阻力很大，更好的做法是在用户原来的界面里预填结果；新员工上手最快，之后老员工跟着接受。"
+          },
+          {
+            "t": "24:57",
+            "text": "超额交付：拒绝只守合同字面意思；客户缺数据时先造合成数据继续推进。口碑在 PE 投资组合里传播，所有业务都来自主动上门的需求。"
+          },
+          {
+            "t": "29:00",
+            "text": "定价与激励：尽量把成果对齐到 P&L。传统按工时计费的服务公司被 Claude Code 冲击，Ode 想用精英小队在最短时间拿到最大成果。"
+          },
+          {
+            "t": "33:12",
+            "text": "与 Anthropic 合资：为了做万亿美元级服务公司选择与模型厂商联手。Ode 是独立公司，工程师原本就自发转向 Claude Code，但保留试用各种工具的自由。"
+          },
+          {
+            "t": "39:37",
+            "text": "AI 工程师本质是硬核通用软件工程师，约八成有 10 年以上经验，一半当过创始人，不是做配置的解决方案架构师。"
+          },
+          {
+            "t": "46:07",
+            "text": "项目流程：principal 接需求，技术负责人参与访谈和工作坊，签 SOW 后由 2–5 人小 pod 交付。增长瓶颈在新人的消化速度。"
+          },
+          {
+            "t": "1:01:13",
+            "text": "技术判断：Agent 早期不成熟时用约束严格的确定性流水线，每个项目都建 eval，等 Agent 在 eval 上胜出才切换；需求如果一年内会被 Claude 桌面版加 MCP 替代就谨慎接。"
+          }
+        ],
+        "summary": "Ode 是 Anthropic 与 Blackstone 等 PE 财团合资成立的独立 AI 服务公司，前身是 Fractional AI。这期讲它为什么做服务公司：AI 落地的瓶颈在顶级工程人才和交付，不在模型本身。核心做法是 2–5 人小队用 Claude Code 驻场，按 P&L 影响定价并追求超额交付。",
+        "takeaways": [
+          "用 eval 驱动架构演进：先做最简单、约束最强的流水线，只在 eval 证明 Agent 方案更好时才切换。",
+          "落地难点在隐性领域知识和变革管理。把 AI 嵌进用户已有界面（预填、预标记）比新开聊天入口更容易被采用。",
+          "判断需求要考虑模型进步速度：一年内会被 Claude Code、桌面版加 MCP 替代的东西不值得重做；高风险迁移要设可验证的阶段性里程碑。"
+        ]
+      },
+      "published": "1 天前",
+      "rank": 3,
+      "take": "Anthropic 生态的一手落地经验：变革管理、eval 驱动架构、哪些需求一年内会被 Claude 本身替代。",
+      "title": "Inside Ode with Anthropic's $1.5B AI Services Bet | Eddie Siegel & Hugh Wimberly",
+      "url": "https://www.youtube.com/watch?v=KpqDOP3YoTo",
+      "views": "943 次观看",
+      "zh": "Anthropic 合资的 AI 服务公司 Ode：2–5 人小队用 Claude Code 驻场，按 P&L 定价，用 eval 决定何时上 Agent。"
+    },
+    {
+      "channel": "AI Engineer",
+      "duration": "1:01:25",
+      "id": "2026-12-05-v4",
+      "notes": {
+        "duration": "1:01:25",
+        "guests": "Ross Cefalu（Factory 工程师）；Dex Horthy（前 HumanLayer CEO，现加入 Factory）",
+        "points": [
+          {
+            "t": "0:24",
+            "text": "Workstreams 是 Missions 的升级版。人负责给方向，orchestrator 决定拆分方式：用子 agent、开新任务还是拆成几个 PR。"
+          },
+          {
+            "t": "3:41",
+            "text": "六类核心场景：长期开发伙伴、漏洞扫描与修复、代码迁移（可连跑数周）、自动研究（定好目标函数让 agent 爬坡优化）、个性化 AI 代码审查和自定义流程。"
+          },
+          {
+            "t": "9:11",
+            "text": "运行环境可以混搭本地、自带机器和临时云沙箱。建议少写规定、多给方向，写得太细反而限制 agent。"
+          },
+          {
+            "t": "13:32",
+            "text": "orchestrator 只负责协调：创建 agent、查进度、打断 agent、建自动化，自己基本不写代码。最好的结果来自把工作分给 10 到 40 个各占一台机器的 agent。"
+          },
+          {
+            "t": "16:09",
+            "text": "共享文件夹是长任务连贯的关键：计划、笔记、交接、偏好都写在这里，作为唯一可信来源和 agent 之间的通信渠道。"
+          },
+          {
+            "t": "18:18",
+            "text": "最终产出是 PR。初版积压了大量没人合并的草稿 PR，后来加了语义 diff、walkthrough 和验证视频。"
+          },
+          {
+            "t": "25:41",
+            "text": "Dex 演示一个已跑约两周的 workstream：用 RPI 方法论维护调研文档、PRD 和技术设计，已合并 22 个 PR；规则是同时最多开 2 个 PR，免得刷爆 CI。"
+          },
+          {
+            "t": "32:40",
+            "text": "跑大规模 agent 集群的三块积木：管理大量 worker；按 cron 或 webhook 唤醒 agent；共享上下文和记忆。每个 agent 在独立沙箱里运行。"
+          },
+          {
+            "t": "42:04",
+            "text": "把审查经验沉淀成“检测模式”文件，再用自动化回写到 skills 和 lint 规则，形成自我改进的循环。"
+          },
+          {
+            "t": "51:51",
+            "text": "问答：worktree 在 30–50 个 agent 时扩展不好（端口冲突、内存耗尽、性能测量有噪声），云沙箱更省事；最大瓶颈是 PR 审阅。"
+          }
+        ],
+        "summary": "Factory 介绍新产品 Workstreams（Missions 的下一代）：开发者不再逐条写 prompt，而是和一个像工程经理一样的 orchestrator 对话，由它把任务分派给多台机器上的 agent，靠共享文件夹、定时/事件触发的自动化和更易读的 PR 审阅界面，持续把工作推进到合并。",
+        "takeaways": [
+          "从写 prompt 转向设计系统：只协调不干活的 orchestrator + 共享文件夹作可信来源 + cron/webhook 唤醒，就能让 agent 连跑数天甚至数周；可以对照 Claude Code 的子 agent、hooks 和定时任务来搭。",
+          "agent 规模上去后瓶颈在 PR 审阅和测试环境：投入语义 diff、walkthrough、UI 验证视频，并给每个 agent 独立沙箱。",
+          "把重复给出的审查意见沉淀成 lint 规则和 skills，让 agent 被规则约束、自动纠正。"
+        ]
+      },
+      "published": "1 天前",
+      "rank": 4,
+      "take": "Loop/Harness 工程的具体积木，可直接对照 Claude Code 子 agent、hooks、定时任务来搭。",
+      "title": "Stop Prompting, Start Delegating — Ross Cefalu & Dex Horthy, Factory",
+      "url": "https://www.youtube.com/watch?v=OU0iA4Xo3Xw",
+      "views": "746 次观看",
+      "zh": "Factory 的 Workstreams：orchestrator 当工程经理，共享文件夹 + cron/webhook 让 10–40 个 agent 连跑数周。"
+    },
+    {
+      "channel": "AI Engineer",
+      "duration": "11:42",
+      "id": "2026-12-05-v5",
+      "notes": {
+        "duration": "11:42",
+        "guests": "Itamar Friedman，Qodo 联合创始人兼 CEO（AI Engineer 大会演讲）",
+        "points": [
+          {
+            "t": "0:00",
+            "text": "AI 编码工具把任务拆成许多子任务并行完成，结果 PR 堆积、审查 SLA 变差；现有 AI 审查工具只报告问题，最后还得人拍板。"
+          },
+          {
+            "t": "0:50",
+            "text": "AI 的杀手级能力是判断“这个 PR 该不该合并”：何时拦下、何时自动批准、何时请人做高层判断。"
+          },
+          {
+            "t": "1:26",
+            "text": "PR 往往成批到来，可能跨多个仓库。PR 这个单位仍然有用（回滚、追责），所以单个 PR 和整个工作包都要能自动审批。"
+          },
+          {
+            "t": "2:14",
+            "text": "“哪里写错了”和“上线后可能出什么事”是两个问题。后者要问：能否回滚、有哪些失败模式、出事有多严重。"
+          },
+          {
+            "t": "2:47",
+            "text": "风险维度举例：改交易共享库比改文档站损害大；数据库迁移是典型单向门；复杂度不等于代码量，改并发或执行顺序人和 AI 都容易看错。"
+          },
+          {
+            "t": "4:11",
+            "text": "归纳成三个正交指标：影响范围、行为复杂度、潜在损害。输出应像资深审查者：先给总体风险，每个维度一句话，附详细报告和一段可交给 agent 降风险的提示词。"
+          },
+          {
+            "t": "5:52",
+            "text": "风险评估应做成独立、可组合的步骤：先降低风险再重新评估。"
+          },
+          {
+            "t": "6:40",
+            "text": "三条通道：低风险自动批准（哪怕只占 30% 也能大幅提升吞吐）；中风险人审 PR；高风险连需求规格和方案一起审。"
+          },
+          {
+            "t": "8:05",
+            "text": "总结：多个正交指标比单一分数更可执行；要给解释不只给标签；无法判断一律按高风险处理。"
+          },
+          {
+            "t": "9:24",
+            "text": "附录：不要让写代码的 agent 给自己评风险，同一会话里模型倾向于迎合；合并风险只是信号之一，还要看审查发现是否处理、安全扫描结果等。"
+          }
+        ],
+        "summary": "AI 写代码让 PR 数量暴增，人工审查成了瓶颈。Itamar 主张 AI 代码审查要回答“这个 PR 能不能合并”：把合并风险拆成影响范围、行为复杂度、潜在损害三个独立维度，再按风险把 PR 分到自动批准、人工审查、深度审查三条通道。",
+        "takeaways": [
+          "给 agent 搭自动合并流水线时，把“能否合并”单独做成一步：按三个维度分别打分并附理由，用独立会话或模型评估，避免自评的迎合偏差。",
+          "把风险当成可以迭代压低的目标：让 agent 主动改成可回退方案（功能开关、拆小迁移）。运维变更同理，先判断单向门还是双向门。",
+          "分通道放权：低风险自动批准，中风险人审，高风险连规格一起审；判断不了一律按高风险。"
+        ]
+      },
+      "published": "1 天前",
+      "rank": 5,
+      "take": "测试/质量方向本周最实用的一讲：12 分钟讲清 AI PR 自动合并的风险分级框架。",
+      "title": "Should This Merge? — Itamar Friedman, Qodo",
+      "url": "https://www.youtube.com/watch?v=u97zh6Rx8to",
+      "views": "1.4 万次观看",
+      "zh": "Qodo CEO：AI 代码审查要判断“能否合并”，按影响范围、复杂度、潜在损害三维打分并分三条通道放权。"
+    },
+    {
+      "channel": "Matthew Berman",
+      "duration": "12:59",
+      "id": "2026-12-05-v6",
+      "published": "2 天前",
+      "rank": 6,
+      "take": "快速补本周背景；观点偏解读，适合 2 倍速。",
+      "title": "Everything You Need to Know About the “Emergency” AI Situation",
+      "url": "https://www.youtube.com/watch?v=yetJtXkN96M",
+      "views": "12.6 万次观看",
+      "zh": "Matthew Berman 解读本周被称为“紧急”的 AI 局势（简介未列具体内容，标题如此）。"
+    },
+    {
+      "channel": "Better Stack",
+      "duration": "10:00",
+      "id": "2026-12-05-v7",
+      "published": "6 天前",
+      "rank": 7,
+      "take": "把热点追到原始实验，看测试设计（超时、无人检查的设定）怎样左右结论。",
+      "title": "The Claude sabotage drama is getting weird",
+      "url": "https://www.youtube.com/watch?v=ZzGKnMD-rTs",
+      "views": "29.9 万次观看",
+      "zh": "拆解“Claude 暗中破坏 AI 研究”的说法：UT Dallas 研究、复跑、Anthropic 自己的复现（归因到 20 分钟超时），以及他们自己跑的 10 个 Claude Code 会话。"
+    },
+    {
+      "channel": "Google DeepMind",
+      "duration": "50:53",
+      "id": "2026-12-05-v8",
+      "published": "2 天前",
+      "rank": 8,
+      "take": "理解 agent 普及对工作的影响，证据导向、不渲染恐慌。",
+      "title": "Reading between the data: AI & economic growth",
+      "url": "https://www.youtube.com/watch?v=XIuZWuY_MB0",
+      "views": "13.6 万次观看",
+      "zh": "DeepMind 播客：Hannah Fry 对话 AGI 经济学负责人 Alex Imas，谈生产率扩散、入门岗位和三种 AGI 情景。"
+    },
+    {
+      "channel": "AI Engineer",
+      "duration": "23:31",
+      "id": "2026-12-05-v9",
+      "published": "1 天前",
+      "rank": 9,
+      "take": "和 Qodo 那讲互补：把重复评论沉淀成规则、用证据证明行为。",
+      "title": "Fighting Slop — Ankit Jain, Aviator",
+      "url": "https://www.youtube.com/watch?v=Hs6nyeN5-bw",
+      "views": "9701 次观看",
+      "zh": "PR 量涨 4 倍后，Aviator 的 9 人团队从读 diff 转向审查意图、决策和证据，给出六步框架。"
+    },
+    {
+      "channel": "OpenAI",
+      "duration": "5:16",
+      "id": "2026-12-05-v10",
+      "published": "1 天前",
+      "rank": 10,
+      "take": "5 分钟看懂 OpenAI 的“常驻个人 agent”产品形态。",
+      "title": "Getting started with dots",
+      "url": "https://www.youtube.com/watch?v=HyOg_PdrvGg",
+      "views": "2.1 万次观看",
+      "zh": "OpenAI 官方教程：设置 ChatGPT 里的主动助手 dot，连接邮箱日历并交出第一个任务。"
+    }
+  ]
+}
