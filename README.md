@@ -13,7 +13,9 @@ ai_learnings/
 │   ├── clientx-autopilot/          # AI-driven UI automation and Device Farm harness
 │   ├── quiet-hall/                 # 静堂: shared meditation hall app (Expo + Node), sample app under test
 │   ├── yundeng-island/             # 云灯岛: 3D browser game with accounts and cloud saves, sample app under test
+│   ├── ap-economics/              # Index for the macro and micro courses
 │   ├── ap-macroeconomics/          # Annotated English review video and handout
+│   ├── ap-microeconomics/          # Annotated English review video and handout
 │   └── wright-flight/              # Wright Flight: five-era flight console and landing game (three.js), flight-* BDD cases
 ├── experiments/                    # Future prototypes and notebooks
 ├── notes/                          # Learning notes and decision records
@@ -24,7 +26,7 @@ ai_learnings/
 
 ## Current modules
 
-- [`projects/ap-macroeconomics`](projects/ap-macroeconomics/README.md) provides an English AP Macroeconomics review with a highlighted video, editable PowerPoint handout, and transcript.
+- [`projects/ap-economics`](projects/ap-economics/README.md) links to both AP Macroeconomics and AP Microeconomics, each with a highlighted English video, editable PowerPoint handout, and transcript.
 
 - [`projects/clientx-autopilot`](projects/clientx-autopilot/README.md) is an agent harness for UI automation and Device Farm operations: six workflows (case factory, case care, release guard for CI and CD gates, farm autopilot, coverage intelligence, service onboarding), agents and skills, a per-service knowledge base, a code knowledge graph (Graphify), BDD web automation on Playwright, app automation on Appium for Android emulators, iOS Simulators and real iPhones, and a Device Farm monitor dashboard generator.
 - [`skills/QA/mobile-web-device-farm`](skills/QA/mobile-web-device-farm/SKILL.md) turns a Mac into a mobile device farm in one command (Homebrew, Appium + UiAutomator2/XCUITest, Android SDK, mitmproxy, `~/.zshrc` environment), boots Android emulators and an iOS simulator with one mitmproxy and one Appium server per device, runs an Appium mobile-web test (m.coupang.com by default) on every device and writes an HTML/Markdown report.

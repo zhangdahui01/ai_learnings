@@ -7,3 +7,5 @@ An English-language review of the six AP Macroeconomics units. It covers economi
 - [English video transcript](transcript.md) — the narration from the highlighted video, organized by chapter.
 
 Based on the TestDaily AP Macroeconomics Handbook, version 10.0. The lesson uses original explanations, examples, and diagrams.
+
+[Both AP Economics courses](../ap-economics/)
