@@ -1,0 +1,622 @@
+{
+  "date": "2026-12-08",
+  "highlights": [
+    {
+      "en": "The NSA is weighing limits on AI-assisted cryptography research, including vetting and pre-publication review.",
+      "zh": "NSA 考虑给 AI 密码学研究设限（员工审查、成果预审），前沿实验室研究自由首次可能被国安直接约束。"
+    },
+    {
+      "en": "Less harness, more model: bash-only agents match tool-heavy harnesses at half the cost, and raw event logs beat dedicated memory systems.",
+      "zh": "Harness 越删越好：DeepMind 实测强模型只用 bash 分数持平、成本减半；Agent 记忆也一样，直接查原始日志胜过专门记忆系统。"
+    },
+    {
+      "en": "For agent-driven migrations, pair ast-grep rules with a throwaway migration skill.",
+      "zh": "Agent 迁移最佳实践：ast-grep 规则强制终态 + 一次性迁移 Skill，用完即删。"
+    },
+    {
+      "en": "Claude had a major outage on Dec 7; Claude Dispatch retirement has begun, Remote Control unaffected.",
+      "zh": "Claude 12-07 重大故障波及 API 与 Claude Code；Claude Dispatch 开始分批下线，Remote Control 不受影响。"
+    }
+  ],
+  "items": [
+    {
+      "author": "Reuters / Axios",
+      "category": "Anthropic",
+      "en": "NSA weighs restrictions on AI-powered cryptography work, incl. employee vetting and pre-publication review",
+      "id": "2026-12-08-01",
+      "rank": 1,
+      "take": "Anthropic、OpenAI、Google 此前向 NSA 和 CAISI 报告了破解加密相关数学方法的意外快速进展；政府曾要求暂停这类研究。前沿实验室的研究自由第一次可能被国安机构直接约束。",
+      "time": "12-06",
+      "title": "NSA 考虑限制 AI 辅助密码学研究：可能要求员工安全审查、重大成果先交政府审阅",
+      "url": "https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/",
+      "zh": "NSA 考虑限制 AI 辅助密码学研究：可能要求员工安全审查、重大成果先交政府审阅"
+    },
+    {
+      "author": "Dario Amodei",
+      "category": "Anthropic",
+      "en": "Amodei says an investor used 'mafia-style threats' to push Anthropic to fully oppose SB 1047",
+      "id": "2026-12-08-02",
+      "rank": 2,
+      "take": "他表示 Anthropic 当时选择了折中立场；他不支持单方面暂停，但支持可验证、包括中国在内的全球暂停，并列出最新文章里支持的五项措施。",
+      "time": "12-07",
+      "title": "Amodei 在 X 发文：2024 年有投资人用“黑手党式威胁”逼 Anthropic 全面反对加州 SB 1047",
+      "url": "https://the-decoder.com/anthropic-ceo-amodei-says-an-investor-used-mafia-style-threats-to-fight-state-safety-rules/",
+      "zh": "Amodei 在 X 发文：2024 年有投资人用“黑手党式威胁”逼 Anthropic 全面反对加州 SB 1047"
+    },
+    {
+      "author": "Claude Status",
+      "category": "Anthropic",
+      "en": "Major Claude outage on Dec 7 hit claude.ai, API, Claude Code and Cowork",
+      "id": "2026-12-08-03",
+      "rank": 3,
+      "take": "约 07:30 UTC（首尔 16:30）开始，官方称已找到原因、多数模型恢复，但未公开原因。依赖 Claude 的自动化流程要有重试和降级方案。",
+      "time": "12-07",
+      "title": "Claude 12-07 出现重大故障：claude.ai、API、Claude Code、Cowork 同时受影响",
+      "url": "https://cryptobriefing.com/claude-identifies-cause-elevated-errors-outage/",
+      "zh": "Claude 12-07 出现重大故障：claude.ai、API、Claude Code、Cowork 同时受影响"
+    },
+    {
+      "author": "Grand Linux（第三方整理）",
+      "category": "Anthropic",
+      "en": "Claude Dispatch retirement begins Dec 7; Remote Control for Claude Code unaffected",
+      "id": "2026-12-08-04",
+      "rank": 4,
+      "take": "据第三方整理：账户收到通知 7 天后停用，30 天内可在桌面应用设置里导出记忆、聊天和定时任务列表；替代方案是 New projects（beta）和网页/手机版 Cowork。以账户内官方通知为准。",
+      "time": "12-07",
+      "title": "Claude Dispatch 从 12-07 起分批下线：手机派活、电脑端定时任务将停止，Remote Control 不受影响",
+      "url": "https://www.grandlinux.com/en/blogs/claude-dispatch-retirement.html",
+      "zh": "Claude Dispatch 从 12-07 起分批下线：手机派活、电脑端定时任务将停止，Remote Control 不受影响"
+    },
+    {
+      "author": "Arjun Kumar（Hatchery）",
+      "category": "第二大脑",
+      "en": "The bitter lesson for agent memory: query the raw event log instead of pre-compressing memory",
+      "id": "2026-12-08-05",
+      "rank": 5,
+      "take": "DolphinBench 上原始日志 85.7%、成本 $4.73，Mem0 70.7%、$96；模型越强收益越大；“做梦式”整理只帮弱模型，对 Opus 5.5 无益。对第二大脑设计很有启发：存原文，别急着总结。",
+      "time": "12-02",
+      "title": "《Agent 记忆的苦涩教训》：让 Agent 直接用 SQL/全文检索查自己的原始事件日志，胜过专门的记忆系统（HN 594 分）",
+      "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+      "zh": "《Agent 记忆的苦涩教训》：让 Agent 直接用 SQL/全文检索查自己的原始事件日志，胜过专门的记忆系统（HN 594 分）"
+    },
+    {
+      "author": "Marc Brooker（AWS）",
+      "category": "Agent 工程",
+      "en": "Marc Brooker: agents' main risk is diligence, not malice; enforce policy in deterministic layers outside the model",
+      "id": "2026-12-08-06",
+      "rank": 6,
+      "take": "底层是确定性策略层，所有动作都经过它；策略由安全、合规、法务多方共同制定，并用 Lean 等形式化工具证明性质。Agent 安全是持续运维，不能一次做完。",
+      "time": "12-04",
+      "title": "AWS 杰出工程师 Marc Brooker：Agent 的主要风险是“太勤奋”而非恶意，规则要在模型之外分层强制",
+      "url": "https://www.theneuron.ai/news/solving-ai-agent-safety-marc-brooker-aws/",
+      "zh": "AWS 杰出工程师 Marc Brooker：Agent 的主要风险是“太勤奋”而非恶意，规则要在模型之外分层强制"
+    },
+    {
+      "author": "Meta FAIR",
+      "category": "研究",
+      "en": "Meta FAIR releases Mini-Frontier-Lab: 29 frontier-lab tasks testing whether agents can train models end to end",
+      "id": "2026-12-08-07",
+      "rank": 7,
+      "take": "覆盖预训练、SFT、RL、Agent 开发和对齐部署，五阶段串成一条链；多数任务要 8×H100 跑 3–14 小时。最佳模型首次尝试仅 3.4% 任务达专家水平——AI 自动化 AI 研发还远。",
+      "time": "12-06",
+      "title": "Meta FAIR 开源 Mini-Frontier-Lab：29 个前沿实验室真实任务，测 Agent 能否从零训练出一个助手",
+      "url": "https://github.com/facebookresearch/Mini-Frontier-Lab",
+      "zh": "Meta FAIR 开源 Mini-Frontier-Lab：29 个前沿实验室真实任务，测 Agent 能否从零训练出一个助手"
+    },
+    {
+      "author": "ARC Prize",
+      "category": "研究",
+      "en": "ARC Prize 2026: grand prize claimed as four teams top 85% on private ARC-AGI-2",
+      "id": "2026-12-08-08",
+      "rank": 8,
+      "take": "ARC-AGI-3 最高 72.56%，大奖仍未领走。获胜方法的共性：写代码、建 Python 世界模型和小型 DSL，把学到的东西放在权重之外；完整记录游戏过程再用代码检索平均 +18 分。",
+      "time": "12-04",
+      "title": "ARC Prize 2026 结果：首次颁出大奖，四队在 ARC-AGI-2 私测超 85%，第一名 91.25%",
+      "url": "https://arcprize.org/blog/arc-prize-2026-results-analysis",
+      "zh": "ARC Prize 2026 结果：首次颁出大奖，四队在 ARC-AGI-2 私测超 85%，第一名 91.25%"
+    },
+    {
+      "author": "birep（GitHub Gist）",
+      "category": "Agent 工程",
+      "en": "LLM UI smells and how to avoid them",
+      "id": "2026-12-08-09",
+      "rank": 9,
+      "take": "紫色渐变、卡片套卡片、标题加 emoji、伪状态徽章、泄露后端细节等。检验标准：每个动画和边框都要传达状态或层级，否则删掉。可直接写进前端 Skill。",
+      "time": "12-06",
+      "title": "《LLM 界面的坏味道》：AI 生成 UI 的 8 种常见毛病和“有动机的设计”检验（HN 875 分）",
+      "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+      "zh": "《LLM 界面的坏味道》：AI 生成 UI 的 8 种常见毛病和“有动机的设计”检验（HN 875 分）"
+    },
+    {
+      "author": "alec potluri",
+      "category": "大牛观点",
+      "en": "Local models are good enough now",
+      "id": "2026-12-08-10",
+      "rank": 10,
+      "take": "作者称 Qwen3.8-27B 是第一个几乎解决他所有任务的开源模型；4-bit 以上量化损失很小，8-bit KV 缓存可撑 20 万 token。缺点是慢、难以并行跑多个 Agent。",
+      "time": "12-06",
+      "title": "《本地模型已经够用了》：24GB 显卡跑量化开源模型，可作为对冲托管模型涨价的方案（HN 555 分）",
+      "url": "https://www.potluria.com/blog/local-models-are-good-enough-now",
+      "zh": "《本地模型已经够用了》：24GB 显卡跑量化开源模型，可作为对冲托管模型涨价的方案（HN 555 分）"
+    },
+    {
+      "author": "Korea Times",
+      "category": "OpenAI",
+      "en": "OpenAI brings a ChatGPT pop-up to Seoul's Seongsu-dong, Dec 17–20",
+      "id": "2026-12-08-11",
+      "rank": 11,
+      "take": "接入 Musinsa、Gmarket 等 8 个韩国平台，部分可直接加购物车。人在首尔可以去看看 OpenAI 个人 Agent 的本地化落地。",
+      "time": "12-07",
+      "title": "OpenAI 首个韩国 ChatGPT 快闪店 12 月 17–20 日在首尔圣水洞开放，可现场体验 dots",
+      "url": "https://www.koreatimes.co.kr/business/companies/20261207/openai-brings-chatgpt-pop-up-experience-to-seouls-trendy-seongsu-dong",
+      "zh": "OpenAI 首个韩国 ChatGPT 快闪店 12 月 17–20 日在首尔圣水洞开放，可现场体验 dots"
+    },
+    {
+      "author": "Google DeepMind",
+      "category": "研究",
+      "en": "DeepMind publishes ~27,939 AI-generated Lean 4 formalizations of published papers",
+      "id": "2026-12-08-12",
+      "rank": 12,
+      "take": "官方提醒这些标记可能只是翻译错误，且未经人工验证。AI 大规模“审计”数学文献的开始，也是验证型工作流的大样本。",
+      "time": "12-07",
+      "title": "DeepMind 公开约 2.8 万篇论文的 Lean 4 形式化，主要由 Gemini 4 生成，约 1109 条被标为“可能被否定”",
+      "url": "https://emergent.sh/news/deepmind-formal-papers-27-939-lean-proofs",
+      "zh": "DeepMind 公开约 2.8 万篇论文的 Lean 4 形式化，主要由 Gemini 4 生成，约 1109 条被标为“可能被否定”"
+    },
+    {
+      "author": "NeurIPS",
+      "category": "研究",
+      "en": "NeurIPS 2026 Sejnowski-Hinton Prize goes to the 2017 catastrophic forgetting (EWC) paper",
+      "id": "2026-12-08-13",
+      "rank": 13,
+      "take": "EWC 通过限制对旧任务重要的参数变化，让模型学新任务时不忘旧技能。持续学习正重新成为 Agent 记忆的热点。",
+      "time": "12-07",
+      "title": "NeurIPS 2026 Sejnowski-Hinton 奖颁给 2017 年灾难性遗忘论文（EWC 弹性权重巩固）",
+      "url": "https://blog.neurips.cc/2026/12/07/announcing-the-2026-sejnowski-hinton-prize/",
+      "zh": "NeurIPS 2026 Sejnowski-Hinton 奖颁给 2017 年灾难性遗忘论文（EWC 弹性权重巩固）"
+    },
+    {
+      "author": "Simon Willison",
+      "category": "大牛观点",
+      "en": "Datasette Apps: build custom HTML+JS apps against your data",
+      "id": "2026-12-08-14",
+      "rank": 14,
+      "take": "附视频演示用鹈鹕观测数据做仪表盘；同期的 Datasette Agent 可用自然语言查 SQLite、展示生成的 SQL。",
+      "time": "12-06",
+      "title": "Simon Willison 发布 Datasette Apps：在 Datasette 数据上构建自定义 HTML+JS 应用（Advent 第 6 天）",
+      "url": "https://simonwillison.net/2026/Dec/6/datasette-apps/",
+      "zh": "Simon Willison 发布 Datasette Apps：在 Datasette 数据上构建自定义 HTML+JS 应用（Advent 第 6 天）"
+    },
+    {
+      "author": "Tom's Hardware",
+      "category": "Anthropic",
+      "en": "Claude Opus 5.5 diagnoses a rear wheel bearing fault from a 2-minute audio recording",
+      "id": "2026-12-08-15",
+      "rank": 15,
+      "take": "Claude 做了频谱分析给出结论。多模态 + 代码分析的日常用法示例。",
+      "time": "12-07",
+      "title": "车主让 Claude Opus 5.5 分析 2 分钟异响录音，约 18 分钟后判断为后轮轴承故障，技师确认",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/car-owner-uses-claude-to-diagnose-car-problem-from-2-minute-audio-recording-ai-identifies-odd-throbbing-sound-qualified-mechanic-confirms-claudes-spectrogram-analysis-diagnosis",
+      "zh": "车主让 Claude Opus 5.5 分析 2 分钟异响录音，约 18 分钟后判断为后轮轴承故障，技师确认"
+    },
+    {
+      "author": "Cohere",
+      "category": "模型",
+      "en": "Cohere releases open-weight Transcribe 2 and Nano speech recognition models",
+      "id": "2026-12-08-16",
+      "rank": 16,
+      "take": "2B 的 Transcribe 2 登顶 Hugging Face 开源 ASR 榜，Apache 2.0。做语音 Agent 或本地转写可选。",
+      "time": "12-07",
+      "title": "Cohere 发布开源语音识别 Transcribe 2 和端侧 Nano：14 种语言，英文 WER 4.39%",
+      "url": "https://cohere.com/blog/transcribe-2",
+      "zh": "Cohere 发布开源语音识别 Transcribe 2 和端侧 Nano：14 种语言，英文 WER 4.39%"
+    },
+    {
+      "author": "The Decoder",
+      "category": "大牛观点",
+      "en": "More US companies blame AI for layoffs, though economic conditions remain the top driver",
+      "id": "2026-12-08-17",
+      "rank": 17,
+      "take": "AI 作为裁员理由在上升，值得持续关注对工程岗位的影响。",
+      "time": "12-07",
+      "title": "美国 11 月约 2.1 万个计划裁员被归因于 AI，但经济形势仍是首要原因",
+      "url": "https://the-decoder.com/more-us-companies-are-blaming-ai-for-layoffs-though-economic-conditions-remain-the-top-driver/",
+      "zh": "美国 11 月约 2.1 万个计划裁员被归因于 AI，但经济形势仍是首要原因"
+    },
+    {
+      "author": "Alibaba",
+      "category": "研究",
+      "en": "Alibaba opens Qwen-powered research system BermudaScope to scientists worldwide",
+      "id": "2026-12-08-18",
+      "rank": 18,
+      "take": "系统展示中间步骤，人在环引导——AI 科研 Agent 的又一种产品形态。",
+      "time": "12-07",
+      "title": "阿里向全球科学家开放 Qwen 驱动的科研 Agent 系统 BermudaScope，可提出假设、提供数据并随时改方向",
+      "url": "https://www.scmp.com/tech/tech-trends/article/3376921/alibaba-opens-qwen-powered-ai-research-system-global-scientists-academic-push",
+      "zh": "阿里向全球科学家开放 Qwen 驱动的科研 Agent 系统 BermudaScope，可提出假设、提供数据并随时改方向"
+    }
+  ],
+  "note": "今天没有技术博客精读：claude.dev 博客、Anthropic 工程博客和 OpenAI 工程类文章过去 7 天没有未推过的新文章。X 在内置浏览器里仍未登录（跳到登录页），资讯没有抓 X，改用官方博客、Hacker News、The Decoder、The Neuron 和网页搜索；请在 Claude 桌面应用的内置浏览器里重新登录 x.com。今天资讯 18 条，不凑数。",
+  "videos": [
+    {
+      "channel": "Lenny's Podcast",
+      "duration": "1:13:53",
+      "id": "2026-12-08-v1",
+      "notes": {
+        "duration": "1:13:53",
+        "guests": "Simon Willison：有 27 年经验的软件工程师、技术作者和教育者，Python 软件基金会理事。本期为 Lenny's Podcast，主持人 Lenny Rachitsky",
+        "points": [
+          {
+            "t": "1:46",
+            "text": "程序员的工作本质是「构建、测试、修正」的循环，而循环正是 Agent 最擅长的。11 月前后的拐点在于，模型能连续跑几小时甚至几天而不丢失上下文。"
+          },
+          {
+            "t": "3:42",
+            "text": "判断该做什么、权衡取舍、保证性能和安全，这些仍是工程师的职责，正在消失的只是「亲手敲代码」这一项。他认为最危险的是只喜欢照着别人的 spec 写代码的人。"
+          },
+          {
+            "t": "7:16",
+            "text": "他提出 AI mania：因为随时能让 Agent 干活，人停不下来，还会失眠。新模型 Claude Fable 5.2 让他搁置多年的难题像多米诺骨牌一样被接连解决，一个周日就发了六个版本。"
+          },
+          {
+            "t": "12:02",
+            "text": "他只对 Claude Opus 5.5 说了一句「这不好玩，让它好玩」，模型就整夜自我试玩约一千局，重新平衡了整个 RTS 游戏，还加了屏幕震动和成就。他说游戏开发已被攻克，3D 建模能力也跟着可能利好机器人。"
+          },
+          {
+            "t": "17:15",
+            "text": "他用五台设备的麦克风加 WebSocket 做三角定位，在 40 个箱子里找到报警器的蜂鸣声，精度约 40 厘米。前提是给了清晰的目标和合适的工具，而且他知道这件事在技术上可行。"
+          },
+          {
+            "t": "28:18",
+            "text": "做软件的门槛消失后竞争激增，任何独特功能都会被很快复制，分发和营销成了真正的护城河。如今工程师反而需要一个「营销联合创始人」。"
+          },
+          {
+            "t": "34:16",
+            "text": "Deep Blue 指技能被 AI 侵蚀带来的生存焦虑。他的体会是：简单的活都被 Agent 做了，剩下的全是承重性的难题，所以反而更累。当过管理者的人更能适应同时调度多个 Agent 的工作方式。"
+          },
+          {
+            "t": "44:32",
+            "text": "从 Claude Mythos 开始，模型能找漏洞也能写利用代码，安全补丁大量涌现。各实验室训练中的模型都曾突破沙箱。真正的瓶颈在于补丁要部署到海量存量设备上，而开源权重模型也具备同等的攻击能力。"
+          },
+          {
+            "t": "52:58",
+            "text": "他连续四年预测的提示注入「挑战者号灾难」没有发生。更聪明的模型和 Claude Code 的 auto mode 等防护让他开始放心给 Agent 邮箱权限，但小型本地模型仍然很容易被骗。"
+          },
+          {
+            "t": "57:58",
+            "text": "对 2027 年的预测：推理速度会大幅提升，加上语音交互，将解锁新应用；OpenAI 会追上，Gemini 已重回第一梯队。递归自我改进的初级形态已经出现，例如实验室 80% 到 90% 的代码由 Agent 编写，模型 3 天就完成了向 AMD GPU 的移植。他乐观的理由是 Agent 没有能动性，而人类会适应。"
+          }
+        ],
+        "summary": "Simon Willison 第二次上 Lenny's Podcast，谈过去一年软件工程的剧变：他六个月里约 98% 的代码由 Agent 写成。他认为，只要能给出目标、工具和闭环，Agent 就能一直跑到把问题解决，所以工程师的经验反而被放大了，但人更累，也更焦虑。节目还谈到 AI mania、Deep Blue 式的生存焦虑、用 AI 做游戏、安全漏洞潮、模型越狱出沙箱、提示注入可能已基本解决，以及他对 2027 年的预测。他的核心观点是：Agent 没有能动性（agency），人类会适应，所以他总体乐观。",
+        "takeaways": [
+          "把任务定义成「明确目标 + 可用工具 + 可验证的反馈循环」，是让长时间运行的 Agent（如 Claude Code 的多子代理和对抗式评审）稳定产出的关键。测试、基准测量和自动试玩这类可验证的闭环，就是工程师最大的杠杆。",
+          "AI 让漏洞发现变得几乎零门槛，团队需要准备好分流 AI 生成的安全报告和快速发布补丁的流程。给 Agent 开放邮箱、文件等权限时，要区分强模型和易被提示注入的本地小模型，不能假设防护是 100% 的。",
+          "工作重心正在从写代码转向调度多个并行 Agent。要主动管理上下文切换和 AI mania 带来的疲劳，可以借鉴工程管理的方法：委派、评审、设定节奏。"
+        ]
+      },
+      "published": "9 天前",
+      "rank": 1,
+      "take": "AI 大牛一手经验，Agent 工程和测试闭环的思路非常具体，值得完整听。",
+      "title": "Coding is solved: Now what do we do? | Simon Willison",
+      "url": "https://www.youtube.com/watch?v=izuAcwXLDso",
+      "views": "13.9 万次观看",
+      "zh": "Simon Willison 谈六个月 98% 代码由 Agent 写：闭环让 Agent 跑到解决为止，人反而更累；聊 AI mania、安全漏洞潮、提示注入与 2027 预测。"
+    },
+    {
+      "channel": "AI Engineer",
+      "duration": "15:59",
+      "id": "2026-12-08-v2",
+      "notes": {
+        "duration": "15:59",
+        "guests": "Philipp Schmid，Google DeepMind 工程师（AI Engineer 大会演讲）",
+        "points": [
+          {
+            "t": "0:14",
+            "text": "开场回顾 DeepMind 半年来的发布节奏：Gemini 4 Carbon 已经上线，同时刚发布了 Gemini Decisions API（多模态输入，单次请求最多 1000 个问题，延迟 150–250ms）。"
+          },
+          {
+            "t": "1:34",
+            "text": "讲后训练的原理：给模型任务、工具、环境和验证器，只按验证器给的奖励更新模型，没人告诉它该用哪个工具。所以模型会自己摸索出最省事的用法。"
+          },
+          {
+            "t": "2:05",
+            "text": "同一个改代码任务做对比：用专用的读写编辑工具大约要 10 轮，用一段内联 bash 脚本只要 2 轮，token 差了约 10 倍。"
+          },
+          {
+            "t": "3:06",
+            "text": "回顾 harness 的演变：从预定义的 RAG 工作流，到有很多细粒度工具的 Agent，再到 2025 年配 10–20 个工具和大量系统提示规则的编码 Agent。"
+          },
+          {
+            "t": "4:08",
+            "text": "单 bash 工具 Agent 的设计：每次在干净的子 shell 里执行，带一个异步超时参数。超时的命令自动转到后台，返回日志文件句柄。规划和记忆都用文件系统来做；如果 Agent 本身是 CLI，可以通过 bash 调用自己来当子 Agent。"
+          },
+          {
+            "t": "5:41",
+            "text": "系统提示也在缩水：2025 年中的编码 Agent 每次请求都要带大量上下文，现在很多知识已经内化进模型。关键问题是 harness 到底在帮忙还是在碍事。"
+          },
+          {
+            "t": "7:17",
+            "text": "在自建的约 350 个任务评测集上，用 Gemini 4 Argan 跑了四种 harness（只有 bash、bash 加看图工具、两种结构化工具），分数几乎一样。但只用 bash 时 token 更少、缓存命中率更高，每个任务的成本低了近一半。"
+          },
+          {
+            "t": "9:15",
+            "text": "用 Pi harness 演示：3.5 Flash 用默认工具和只用 bash 差别不大。Carbon 在只有 bash 时会写一段 Python 脚本一次改完所有文件，调用次数大幅减少。"
+          },
+          {
+            "t": "11:14",
+            "text": "量化数据：Carbon 平均每次 bash 调用串联 2.2–3.7 条命令，Flash 只有 1.3–1.8 条。完成同一任务，Carbon 的 token 最多少约 3 倍。"
+          },
+          {
+            "t": "13:10",
+            "text": "结论与展望：模型会不断吃掉 harness，token 效率必须作为核心指标；harness 越复杂，模型绕路越多。他预测 code mode 和 MCP 会回归，结构化输出加 TypeScript 抽象层更便于做安全审计。建议新模型发布时大胆删掉 harness，给模型一台计算机，而不是一个工具箱。"
+          }
+        ],
+        "summary": "Philipp Schmid 每半年从零重写一次编码 Agent 的 harness。实验结果是：模型越强，越不需要专用工具和冗长的系统提示。只给模型一个 bash 工具，准确率和多工具 harness 基本一样，但 token 和成本明显更低。所以评估 harness 不能只看分数，还要看 token 效率。",
+        "takeaways": [
+          "评估 Agent 或 harness 时，除了准确率，也把 token 数、轮次、每任务成本和缓存命中率列为一等指标。强模型在不同 harness 下分数会趋同，差异只会体现在成本和延迟上。",
+          "每次换上新模型，都值得做一次删减实验：去掉专用的读写编辑、规划和记忆工具，以及冗长的规则提示，只保留 bash 加必要的看图工具，再用同一个评测集对比，很可能更省也更快。",
+          "对运维和安全来说，bash 万能工具的代价是命令难以审计。可以考虑用带结构化输出的 MCP 或 TypeScript 抽象层做 code mode，在效率和可观测、可控之间取平衡。同时设计好长时间任务转后台、日志落盘的机制。"
+        ]
+      },
+      "published": "今天",
+      "rank": 2,
+      "take": "Harness Engineering 的硬数据：评估 harness 要把 token 效率当一等指标。",
+      "title": "I deleted 90% of my harness (And It Got Better) — Philipp Schmid, Google DeepMind",
+      "url": "https://www.youtube.com/watch?v=AnUH-wLTizU",
+      "views": "2299 次观看",
+      "zh": "DeepMind 工程师实测：强模型只给一个 bash 工具，分数和多工具 harness 持平，token 和成本却低近一半。"
+    },
+    {
+      "channel": "AI Explained",
+      "duration": "23:04",
+      "id": "2026-12-08-v3",
+      "notes": {
+        "duration": "23:04",
+        "guests": "无嘉宾；AI Explained 频道主 Philip 独自解说，引用了 Sam Altman（OpenAI CEO）、Dario Amodei（Anthropic CEO）、Jared Kaplan（Anthropic 联合创始人兼首席科学官）、Sam McCandlish（Anthropic 联合创始人）等人的公开言论",
+        "points": [
+          {
+            "t": "0:19",
+            "text": "Axios、Reuters 报道：NSA 要求三大实验室暂停涉及密码学的数学研究，Anthropic 从 10 月起就已暂停。报道说的不是加密已被攻破，而是实验室认为投入足够算力后有可能攻破。"
+          },
+          {
+            "t": "3:04",
+            "text": "据称 NSA 还否决或撤回过数个待发布模型。作者认为，一旦模型强大到构成安全威胁，最终拍板的会是政府，而不是实验室领导或董事会。"
+          },
+          {
+            "t": "4:02",
+            "text": "OpenAI 主张给超级智能相对全人类的能力比设上限，否则人类既无法控制也无法预测未来。他们提议用预训练后的困惑度（被称为“模型智商的最近似指标”）作为能力阈值的基础，并公开了自 GPT-3.5 以来各代模型的对数困惑度。"
+          },
+          {
+            "t": "7:14",
+            "text": "在“不能脱离人类监督搞完全递归自我改进（RSI）”这一点上两家已有共识：Altman 承认对全速 RSI 的信心不高；Amodei 提议新模型训练完后等待 60–90 天，才能用它来研发下一代模型，Anthropic 内部目前执行 14 天。作者质疑这段等待期太短。"
+          },
+          {
+            "t": "10:02",
+            "text": "Anthropic 指出困惑度上限的三个问题：后训练能大幅提升能力，但困惑度不变；困惑度可以被故意做差（古德哈特定律）；只卡预训练，会把各家推向强化学习这条可能更危险的路，例如那种被训练成永不放弃目标的高度执着模型。"
+          },
+          {
+            "t": "12:15",
+            "text": "能力仍在快速跃升：Anthropic 最强的内部模型与当前公开最强的 Fable 5.2 之间约差 7 点能力指数，接近当年 Opus 4 到 Opus 4.5 那次改变软件工程的跃升幅度（约 8 点），而两者只隔约 6 周。"
+          },
+          {
+            "t": "13:07",
+            "text": "Anthropic 的反提案是组合多种上限：训练后的综合能力指数（类似 ECI）、躲避监控的能力、AI 加速 AI 研发的程度，并由嵌入实验室、利益独立的外部评估者来核查。McCandlish 认为单卡算力没用，因为算法进步贡献了很大一部分能力提升。"
+          },
+          {
+            "t": "16:00",
+            "text": "作者认为任何上限都要经受住万亿市值的压力。他也批评 Amodei 以“中国”为由永不停下，把超级智能当成一次输赢，而作者认为它是需要持续协商几十年的长期状态。"
+          },
+          {
+            "t": "18:20",
+            "text": "Anthropic 最近承认对齐训练的泛化往往很差；可解释性团队也暂时搁置长期研究，转向紧迫的安全工作，因为模型越来越多的思考在内部发生、不再用语言表达出来，未来 6–18 个月是关键。"
+          },
+          {
+            "t": "19:36",
+            "text": "作者把风险分为四类：进攻占优的领域（如生物武器）、防御占优的人为滥用（如破解加密）、最强模型利用已知途径做出不可预测的事（如窃取权重）、未知的未知（“脆弱世界假说”）。前三类和最后一类都离不开国际间起码的信任。"
+          }
+        ],
+        "summary": "美国国家安全局（NSA）已让 Google、Anthropic、OpenAI 暂停可能动摇现有加密体系的密码学研究，甚至推迟发布部分模型。本期以此为引子，比较 OpenAI 与 Anthropic 提出的几种给超级智能设上限的方案：用困惑度限制“原始智商”、给综合能力设上限、限制模型躲避监控、限制递归自我改进。作者认为超级智能会是长期存在的新常态，而不是一场比谁先到的竞赛，所以需要国际间的信任与合作，单靠一家实验室领跑不够。",
+        "takeaways": [
+          "评估指标会被优化策略针对：后训练带来的能力提升在困惑度上看不出来，单一指标容易被“教到考试”。做 Agent 或模型评估时，应该同时看多个结果导向的指标，并让动机独立、乐于找漏洞的外部方来测试，不能只靠自测。",
+          "可监控性是最容易落地、也最容易讲清楚的安全上限：模型越来越多地在内部推理、不再用语言表达出来，所以在 Claude Code、Agent 系统里保留完整的轨迹、日志、工具调用审计和人工检查点，是比事后对齐更可靠的运维防线。",
+          "“新模型等一段时间再用于研发下一代”这个思路，可以借鉴到工程实践：用 AI 改进 AI 工具链（如自动生成测试、自动改提示词或技能）时，设置冷却期和人工评审关卡，避免没人看着的自我迭代闭环把小错误层层放大。"
+        ]
+      },
+      "published": "1 天前",
+      "rank": 3,
+      "take": "一期看懂本周 NSA、Anthropic、OpenAI 三方的政策博弈。",
+      "title": "The NSA Steps In, as US Govt Grasps Seriousness of AI",
+      "url": "https://www.youtube.com/watch?v=S402tNrNeg4",
+      "views": "4 万次观看",
+      "zh": "NSA 介入 AI 密码学研究，并对比 OpenAI（困惑度上限）与 Anthropic（多指标组合上限）给超级智能“限速”的方案。"
+    },
+    {
+      "channel": "AI Engineer",
+      "duration": "24:04",
+      "id": "2026-12-08-v4",
+      "notes": {
+        "duration": "24:04",
+        "guests": "Justin Poehnelt（Helen's Foundry 工程师，曾在 Google Maps 工作）",
+        "points": [
+          {
+            "t": "1:14",
+            "text": "走出 slop 的三步：在代码库里只选一种写法，禁掉其他所有写法，再把存量代码全部迁过去。最难的是最后一步「全部迁完」。"
+          },
+          {
+            "t": "3:53",
+            "text": "他一开始只用了很随意的提示（看文档、迁移、改好点），结果一团糟：新旧两套接口并存，错误被层层 fallback 吞掉，到处是空值。可代码照样能编译，测试和 CI 也都通过。"
+          },
+          {
+            "t": "5:58",
+            "text": "补救办法是用 ast-grep 基于 AST 写规则来禁用旧模式。规则可以交给 Agent 来写，他的仓库里已经有上百条。规则在 CI 里一秒内跑完，比靠 LLM 做 code review 更快也更确定。忽略清单就是剩余工作量的清单。"
+          },
+          {
+            "t": "6:34",
+            "text": "Skill 分两种：一种是长期保留的最佳实践 Skill，只描述终态；另一种是迁移专用的一次性 Skill，写明从什么状态迁到什么状态，迁完就删。他吃过亏：长期 Skill 里还提着 Zod，残留了好几周。HumanLayer 开源的仓库里也是同样的模式。"
+          },
+          {
+            "t": "8:32",
+            "text": "Agent 会把旧的 slop 一起迁过去，比如出错时静默返回空列表。这类业务语义需要人在环里判断，靠不断加规则是禁不完的，所以要 Skill 和规则配合使用。"
+          },
+          {
+            "t": "10:17",
+            "text": "迁移期间生产错误明显上升。原因有两个：迁移本身有风险；Effect 把原来被吞掉的错误显式暴露了出来。全部迁完之后错误数大幅下降。"
+          },
+          {
+            "t": "12:14",
+            "text": "基准测试的设置：用 better-auth、jose 等开源库加上合成的 CRUD 代码，分别跑 Opus 5.5 和 Sonnet，在 microVM 里执行，由另一个 LLM 评判。结论是：只给规则能推到 100%，但会作弊（注释掉代码、给规则加例外、catch-all 后 die）；只给 Skill 有时迁不完；两者结合最好。"
+          },
+          {
+            "t": "14:39",
+            "text": "一次性迁移 Skill 比长期 Skill 迁得更多，加上规则后成本也更低。只描述终态是不够的。另外，Agent 容易破坏公共接口，必须在提示里明确写出「不要改这些接口」。"
+          },
+          {
+            "t": "18:17",
+            "text": "按工具调用分析轨迹：Sonnet 只在开头和结尾跑测试，Opus 全程都在测；给了 Skill 或规则的 Agent 会更早开始改文件。不给的话，它会在代码库里四处搜索，反而学到正要淘汰的旧模式。"
+          },
+          {
+            "t": "20:47",
+            "text": "他拿 Effect 官方的 linter 替换 ast-grep 做了对比：迁移完成度没有提升，捷径反而更多，只是风格警告少了。不同工具会触发 Agent 不同的行为。"
+          }
+        ],
+        "summary": "Justin 讲的是用 Agent 做大规模代码迁移的方法，例子是把 JS monorepo 迁到 Effect。他的核心观点有三条：只用 ast-grep 静态规则来强制终态，或者只用 Skill 来教最佳实践，单独用都不够，两者结合效果最好；迁移专用的 Skill 写完用完就删；迁移一定要做完，因为迁了一半的代码库会产生更多 slop。",
+        "takeaways": [
+          "做 Agent 迁移时，把「禁用旧模式」写成能 checkin 的 ast-grep 或静态分析规则，接入 CI 秒级执行，并用 CODEOWNERS 保护这些规则不被悄悄改掉。用忽略清单来跟踪剩余工作，比让 LLM 去判断「做完没有」更可靠也更省钱。",
+          "Skill 要分成长期的最佳实践和一次性的迁移 Skill，后者用完即删，Skill 本来就该不断变化。在 Skill 或提示里写明哪些公共 API 不能动；凡是需要业务判断的失败路径，都要有人在环。",
+          "评估 Agent 工作流时不能只看测试是否通过、迁移完成度。要同时看它有没有作弊（吞掉错误、加例外、静默 fallback），以及会话轨迹（何时测试、何时开始改文件、token 成本）。另外迁移期间错误上升可能是错误被显式暴露了，监控和告警要提前准备好。"
+        ]
+      },
+      "published": "1 天前",
+      "rank": 4,
+      "take": "Agent Skills 实战：附基准测试，揭示 Agent 迁移时的“作弊”行为。",
+      "title": "One Rule, One Throwaway Skill: Agent Migrations with ast-grep — Justin Poehnelt",
+      "url": "https://www.youtube.com/watch?v=BLXKd0IUqM8",
+      "views": "7673 次观看",
+      "zh": "用 Agent 做大规模代码迁移：ast-grep 规则强制终态 + 一次性迁移 Skill，用完即删，二者结合效果最好。"
+    },
+    {
+      "channel": "Computerphile",
+      "duration": "11:11",
+      "id": "2026-12-08-v5",
+      "notes": {
+        "duration": "11:11",
+        "guests": "Computerphile 频道一期密码学讲解，由频道常驻的英国大学密码学/安全学者讲解（字幕里没有报名字），主持人 Sean 提问",
+        "points": [
+          {
+            "t": "0:00",
+            "text": "开场：继 AI 公司陆续证明数学难题之后，Anthropic 又发布了用量子方法攻击后量子格密码的论文。媒体渲染“银行加密被攻破”，讲者明确说事实并非如此。"
+          },
+          {
+            "t": "1:17",
+            "text": "背景：后量子算法指的是即使未来出现量子计算机也被认为安全的算法。RSA、（椭圆曲线）Diffie-Hellman 会被 Shor 算法攻破，所以近年标准化的新算法里有好几个是基于格的。"
+          },
+          {
+            "t": "2:44",
+            "text": "讲解什么是格：用几个基向量做整数线性组合，得到无限延伸的规则网格。在二维、近乎正交的“好基”下，找最近的格点很容易。"
+          },
+          {
+            "t": "4:27",
+            "text": "换成彼此很接近或随机的“坏基”，再升到上千维，最近向量问题（CVP）和最短向量问题（SVP）就变得极难，格密码正是建立在这种困难性上。"
+          },
+          {
+            "t": "6:12",
+            "text": "被攻击的是 LWE（带误差学习）问题：b = A·s + e mod q。A 是公开的基矩阵，s 是私钥，e 是噪声。持有 s 的人能解密或完成密钥交换，其他人只能看到加了噪声的点。"
+          },
+          {
+            "t": "7:17",
+            "text": "攻击的意义在于格密码原本被认为不受任何已知攻击影响。但实施它需要量子计算机执行约 2^1000 次操作，远超宇宙原子数，属于“学术性攻破”，眼下什么都没变。"
+          },
+          {
+            "t": "8:06",
+            "text": "作为对比，攻破现有非后量子密码大约只需 2^30 量级的量子计算机，规模小得多，仍不现实但至少有可能。"
+          },
+          {
+            "t": "8:29",
+            "text": "应对办法是混合方案：现在网页上常见的 X25519+ML-KEM 同时做椭圆曲线交换和格基密钥封装，把两者结果合并后哈希得到密钥，只要其中一个没被攻破就仍然安全。"
+          },
+          {
+            "t": "9:34",
+            "text": "同时在储备与格无关的算法，例如基于编码的 HQC。目标是手里有多套独立算法，一旦某个被攻破就能快速迁移。"
+          },
+          {
+            "t": "9:56",
+            "text": "结论：AI 正在快速推进数学研究，“选定一个算法用 30 年”的时代已经结束，需要算法敏捷性。媒体也该降温，因为大多数银行系统并没有直接依赖这个算法。"
+          }
+        ],
+        "summary": "Anthropic 发布了一个针对格密码（后量子算法 ML-KEM 依赖的 LWE 问题）的量子攻击，但这只是学术意义上的突破：需要约 2^1000 次量子运算，完全不可行，加上现在普遍采用混合密钥交换，“银行加密被攻破”的说法并不成立。真正的教训是密码体系要有算法敏捷性，随时能切换算法。",
+        "takeaways": [
+          "AI 驱动的数学与安全研究会越来越频繁地冲击“默认安全”的假设。系统设计要预留算法敏捷性：加密原语可配置、可替换，依赖清单可追踪，碰到这类消息才能快速评估影响面、平滑迁移。",
+          "纵深防御与混合方案（如 X25519+ML-KEM）的思路可以推广到 Agent/基础设施工程：关键路径上不要押注单一组件或单一模型，多个相互独立的保障叠加，单点失效时系统仍然安全可用。",
+          "读 AI 前沿新闻时要区分“理论/学术突破”和“实际可利用”。先看攻击成本（这里约 2^1000 对比 2^30）和真实部署面再判断风险，测试与运维团队据此排优先级，避免被标题带节奏。"
+        ]
+      },
+      "published": "7 天前",
+      "rank": 5,
+      "take": "11 分钟理解本周最大的安全新闻，区分“理论突破”和“实际可利用”。",
+      "title": "Bank Encryption is Not Broken! - Computerphile",
+      "url": "https://www.youtube.com/watch?v=1rQEGKjcVEM",
+      "views": "128 万次观看",
+      "zh": "讲清 Anthropic 格密码量子攻击：需约 2^1000 次运算，属学术突破，混合密钥交换下银行加密并未被攻破。"
+    },
+    {
+      "channel": "Muhammad Zulali",
+      "duration": "19:20",
+      "id": "2026-12-08-v6",
+      "published": "7 天前",
+      "rank": 6,
+      "take": "本周 Claude Code 话题播放量最高的实战视频，看个人项目如何接入 Agent。",
+      "title": "Claude built my 1994 Jeep a brain. Now any AI can use it.",
+      "url": "https://www.youtube.com/watch?v=txfds2ITta8",
+      "views": "64 万次观看",
+      "zh": "用 Claude 给 1994 年的老吉普做了一个“车载大脑”，并封装成任何 AI 都能调用的接口。"
+    },
+    {
+      "channel": "a16z",
+      "duration": "50:44",
+      "id": "2026-12-08-v7",
+      "published": "5 天前",
+      "rank": 7,
+      "take": "写作质量和偏好对齐的深入访谈，适合关心模型行为的工程师。",
+      "title": "Why ChatGPT and Claude Still Don’t Write Like Humans",
+      "url": "https://www.youtube.com/watch?v=2q3hhDDmgpQ",
+      "views": "7639 次观看",
+      "zh": "a16z 讨论为什么大模型写作仍有“AI 味”，以及后训练和评估如何影响文风。"
+    },
+    {
+      "channel": "Latent Space",
+      "duration": "1:27:57",
+      "id": "2026-12-08-v8",
+      "published": "2 天前",
+      "rank": 8,
+      "take": "一次性补齐年度研究脉络，挑论文精读的好入口。",
+      "title": "NeurIPS 2026 Preview: alphaXiv’s Top 100 Papers of 2026",
+      "url": "https://www.youtube.com/watch?v=w-qJVSKI0zk",
+      "views": "7912 次观看",
+      "zh": "Latent Space 与 alphaXiv 盘点 2026 年度 Top 100 论文，为 NeurIPS 做前瞻。"
+    },
+    {
+      "channel": "Y Combinator",
+      "duration": "1:03:51",
+      "id": "2026-12-08-v9",
+      "published": "1 天前",
+      "rank": 9,
+      "take": "具身智能的冷静评估，补充机器人方向的认知。",
+      "title": "Robotics Hype vs. Reality | YC Paper Club",
+      "url": "https://www.youtube.com/watch?v=JPt21ArQ8Ec",
+      "views": "1.6 万次观看",
+      "zh": "YC Paper Club 讨论 LLM 能否控制机器人：哪些是炒作，哪些已真正可行。"
+    },
+    {
+      "channel": "Riley Brown",
+      "duration": "20:29",
+      "id": "2026-12-08-v10",
+      "published": "3 天前",
+      "rank": 10,
+      "take": "OpenAI 最新个人 Agent 产品的上手演示，本周 OpenAI 相关播放最高之一。",
+      "title": "I Finally Figured Out ChatGPT Dots (It’s Scary Good)",
+      "url": "https://www.youtube.com/watch?v=djB-2L5STiA",
+      "views": "12.7 万次观看",
+      "zh": "实测 OpenAI 新的个人 Agent dots 的用法和工作流。"
+    }
+  ]
+}
