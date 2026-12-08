@@ -1,0 +1,707 @@
+{
+  "articles": [
+    {
+      "author": "Mohamed Hegazy",
+      "id": "2026-12-09-a1",
+      "notes": {
+        "highlights": [
+          "6 月到 11 月，每周合入的变更从约 3.1 千涨到约 3.9 万（12 倍以上）。每千次变更的回滚从 4.9 降到 1.6。",
+          "不用主观的评审评论，改用事故、回滚、修复性提交、热门 issue、canary 晋级失败等结果数据做评测集。Code Review 在这套评测上能抓住近 80% 的真实事故。",
+          "判断是否需要人工审查时，复杂的多维决策树精确率太低。更好用的做法很简单：向模型描述系统和风险所在，再让分类器判断。",
+          "到 11 月初，96% 的变更在一人或零人审查下合入，约三分之一完全没有人工审查。Claude chat API 的可用性从 99.76% 升到 99.988%。"
+        ],
+        "sections": [
+          {
+            "h": "问题：PR 堆积如山",
+            "points": [
+              "Claude Code CLI 和 Claude 各端应用的 PR 大约每 45 天翻一番，审查速度跟不上。",
+              "团队分成两种做法：一种在 Slack「盖章频道」里互相放行，另一种坚持严格审查，结果积压了好几周。",
+              "哈佛一项覆盖 655 家公司的研究发现：编码 Agent 让 PR 变多了，从提交到批准的时间却变长了，而且其中 79% 的公司已经用上 AI 代码评审。",
+              "作者的看法：只加一个 AI 评审员不够，只要每个变更都得有人批准，人就是瓶颈。"
+            ]
+          },
+          {
+            "h": "让 PR 审批可调：Claude Approvals",
+            "points": [
+              "原来的一堆 GitHub 工作流和机器人互相交织，工程师说不清到底发生了什么，DevEx 团队也难以定位问题。",
+              "于是做了 Claude Approvals（beta）。它是一个确定性系统，对每个变更跑一组检查，并决定该由谁批准：人工、代码评审或其他信号。",
+              "策略粒度很细：不只标记「这个文件敏感」，还能规定这个文件允许哪类改动。先用分类器识别改动类型，再套审批策略。",
+              "它能判断 PR 的意图或形态是否变化大到需要重新批准，不用每次 push 都重新审批。审批人留下修改意见后，只要后续改动不超出意见范围，就能自动合入。"
+            ]
+          },
+          {
+            "h": "按结果识别「安全变更」",
+            "points": [
+              "评审评论主观、不一致、也不完整，没法拿来做评测。",
+              "改看有用户影响的结果，这类数据通常有唯一的事实来源。",
+              "回溯过去 12 个月，收集了影响用户的事故及其源头变更、GitHub 热门 issue、所有回滚、修复性提交（fix-forward），以及 CLI canary 晋级 stable 失败时的阻塞变更。",
+              "用这套数据建评测，检验流水线有没有抓对问题。"
+            ]
+          },
+          {
+            "h": "让 Code Review 的「绿灯」有分量",
+            "points": [
+              "基于这套评测集以及公开数据集和行业基准优化 Code Review。到 9 月底，它在评测中能抓住近 80% 的真实事故。",
+              "双向改进：一边把编码规范写清楚，帮 Claude 一次写对；一边让评审给出更少但更有用的意见。",
+              "产品层面的细节：默认跳过草稿 PR；针对模式给一次反馈，不逐处重复；只关注重要问题，不提小毛病和历史遗留问题；后续轮次只看新改动，不重开已关闭的问题。",
+              "评审轮次少了，工程师不用一直盯着 PR，等待合入的时间也更短。"
+            ]
+          },
+          {
+            "h": "决定哪些变更需要人工审查",
+            "points": [
+              "在 Code Review 之外，还有额外的安全扫描，以及评估变更风险和影响范围的分类器。",
+              "第一版用多维决策树（风险文件、整体风险、改动内容、改动大小）。召回率还行，但精确率差，把太多安全变更标成了问题。",
+              "效果最好的反而是简单方案：向模型描述产品形态、风险所在和修复成本高的地方，再让分类器判断是否需要额外的人工输入。",
+              "分类器用历史数据调优，并留出一部分数据验证，上线前就能在过去一年的 PR 上预演它的行为。",
+              "变更分成高风险和低风险。低风险的在各项信号全绿后只需一人把关，通常就是让 Claude 写这个改动的人。高风险部分仍要两人。"
+            ]
+          },
+          {
+            "h": "从一人到零人",
+            "points": [
+              "计费、用户数据、安全、登录、凭证等领域影响范围大，合规路径也必须有人审，这些继续保留人工审查。",
+              "绝大多数变更不碰这些区域。对它们放开自动合入，同时用监控盯住目标指标，一旦偏离就报警。",
+              "如果某类变更难以判定，往往说明设计本身有问题。例如 CLI 启动崩溃发生在自动更新之前，修复代价很高，所以把启动路径收缩到最小必要组件，其余代码的异常照常处理，风险就被隔离到很小的范围。",
+              "工具只解决了一半，团队对系统的信任需要时间。刚开放零人审批时，仍有人主动求审、自己卡住自己的 PR。",
+              "11 月初，96% 的变更在一人或零人审查下合入，约三分之一零人工。"
+            ]
+          },
+          {
+            "h": "外层循环：确保质量不退化",
+            "points": [
+              "内层循环针对每个变更：Claude 编写，经过评审、安全扫描和风险分类，最后以两人、一人或零人的方式合入。",
+              "外层循环每天运行：查看事故、bug、回滚、可靠性和 canary 阻塞等结果，跑评测并对比基线，一旦未达标就排查问题并更新分类器。",
+              "6 月到 10 月，每千次变更的回滚从 4.9 降到 1.6；同期月合入量从约 1.3 万涨到约 10 万。",
+              "三个月内 Claude chat API 的可用性从 99.76% 升到 99.988%，Claude Code API 从 99.82% 升到 99.985%。合入量增加并没有拖累可靠性。",
+              "外层循环既守住了质量，也建立了内部用户的信任。"
+            ]
+          },
+          {
+            "h": "让团队自定义策略",
+            "points": [
+              "一套统一的跨产品风险分类行不通：CLI、桌面应用、API、后端服务差别很大，统一标准不是太严就是太松。",
+              "改成默认的顶层策略，加上团队或项目按目录、按产品覆盖，支持嵌套策略文件实现联邦式管理。策略和分类器本身的修改仍走统一流程。",
+              "团队自建的分类器包括：风险（改错了后果多严重）、架构不变量、需要人来做的决策、紧急放行（事故处理中可放宽部分规则）。",
+              "安全团队用定制策略快速合入大批漏洞修复，避免修复堆积拖垮工程团队。"
+            ]
+          },
+          {
+            "h": "从批准到合入：PR Steward",
+            "points": [
+              "PR Steward（beta）负责把 PR 推进到可合入状态：自动处理合并冲突、修复失败的测试，但它自己从不批准也不合入。",
+              "main 分支被破坏时，它会等 main 修好后再统一更新其他分支，避免每个分支各自去修。",
+              "每周数万次变更的合入和发布流程也做了优化，细节留待后续文章。"
+            ]
+          },
+          {
+            "h": "把开发者体验当作实证问题",
+            "points": [
+              "人只在真正需要判断的地方介入：问题选对没有、方案是否合理、约束和取舍是什么。不再需要求审、争论、盯着修复或等测试变绿。",
+              "claude.ai 网页端的中位数对比（约三个月前到 11 月初）：等待批准从 5 小时降到 2 小时，合入到生产从 11 小时降到 4 小时，首次 push 到生产从 21 小时降到 8 小时。",
+              "原则：不依赖任何单一组件。每个组件都用评测和历史数据建立信心，并且各自有护栏，保证整个系统朝正确方向走。"
+            ]
+          }
+        ],
+        "takeaways": [
+          "做 Agent 代码评审或测试的评测集时，用事故、回滚、fix-forward、canary 失败这类有唯一事实来源的结果数据，比用主观的评审评论更可靠。离线回放历史 PR，可以在上线前预估策略的效果。",
+          "风险分类先试简单方案：用自然语言向模型描述系统的风险地图，往往比复杂的多维规则树精确得多。难以判定的高风险区域（比如启动路径）可以通过重构架构来缩小爆炸半径。",
+          "放开自动合入的前提是有外层循环：每天跟踪可靠性、回滚率等指标，对照评测基线，偏离就回调分类器。再配合按团队覆盖的分层策略和紧急放行机制，就能兼顾速度、质量和合规。"
+        ]
+      },
+      "published": "12-08",
+      "rank": 1,
+      "readtime": "13 分钟",
+      "source": "claude.dev 博客",
+      "take": "Anthropic 第一次完整公开 Claude Code 团队的「零人审查」合入体系：用事故和回滚数据做评测，再配风险分类器和每日外层循环。对想放开 Agent 自动合入、又怕质量下滑的团队，这是目前最具体的一份参考。",
+      "title": "Our PRs doubled every 45 days. Here's how code review kept up.",
+      "title_zh": "PR 数量每 45 天翻一番：代码评审如何跟上节奏",
+      "url": "https://claude.dev/blog/our-prs-doubled-every-45-days/",
+      "zh": "Anthropic 用确定性的审批策略 Claude Approvals、按真实事故调优的 Code Review、风险分类器和每日「外层循环」，让 96% 的变更在一人或零人审查下合入。从 6 月到 10 月，合入量涨到 7 倍多，回滚率反而降了约三分之二。"
+    }
+  ],
+  "date": "2026-12-09",
+  "highlights": [
+    {
+      "en": "Anthropic details how Claude Code's PRs doubled every 45 days while 96% merge with one or zero human reviewers and rollbacks fell by two-thirds.",
+      "zh": "Anthropic 公开 Claude Code 团队的合入体系：PR 每 45 天翻倍，96% 变更一人或零人审查，回滚率反降三分之二——靠的是用事故数据做评测加每日外层循环。"
+    },
+    {
+      "en": "Anthropic bans using Claude to research breaking widely used cryptography, with new checks live on all three frontier models.",
+      "zh": "Anthropic 禁止用 Claude 研究破解主流加密，三款前沿模型都已上线检测，连网络安全验证计划也不例外。"
+    },
+    {
+      "en": "Verification is the new bottleneck: branchable environments at Databricks, agent-run E2E tests at Sierra, and safety proofs for Meta's ops agent.",
+      "zh": "验证成了 Agent 时代的共同瓶颈：Databricks 做可分支的现实副本，Sierra 用 Agent 端到端测 100 多个 PR，Meta 运维 Agent 的难点也在「证明安全」。"
+    },
+    {
+      "en": "Anthropic RCT: Claude Code led social scientists to start 14% more projects, but not to publish more papers.",
+      "zh": "Anthropic 随机对照试验：Claude Code 让社会科学家多开 14% 的项目，但没有多出论文——Agent 加速了「做」，不等于加速「产出」。"
+    }
+  ],
+  "items": [
+    {
+      "author": "Anthropic",
+      "category": "Anthropic",
+      "en": "Anthropic bans using Claude to develop new attacks on widely used cryptography; new checks live on Opus 5.5, Fable 5.2 and Mythos 5.2, incl. Cyber Verification Program",
+      "id": "2026-12-09-01",
+      "rank": 1,
+      "take": "范围涵盖现行标准算法和后量子替代方案；给应用加密、找加密代码 bug 仍允许。官方预计只影响不到 0.006% 的 Opus 会话，误拦可在 Claude Code 里用 /feedback 反馈。这是 NSA 警告和 12-05 联合声明之后的直接落地措施。",
+      "time": "12-08",
+      "title": "Anthropic 禁止用 Claude 研究破解主流加密：Opus 5.5、Fable 5.2、Mythos 5.2 全部上线新检测，网络安全验证计划也不例外",
+      "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
+      "zh": "Anthropic 禁止用 Claude 研究破解主流加密：Opus 5.5、Fable 5.2、Mythos 5.2 全部上线新检测，网络安全验证计划也不例外"
+    },
+    {
+      "author": "Anthropic Institute / MIT Sloan",
+      "category": "Anthropic",
+      "en": "Anthropic RCT: social scientists given Claude Code started 14% more empirical projects over six months, but did not produce more papers",
+      "id": "2026-12-09-02",
+      "rank": 2,
+      "take": "400 人实验组、560 人对照组，持续 6 个月。数据清洗、分析、稳健性检验用得更多；免费期结束后实验组 31% 自费订 Max（对照组 14%）。瓶颈在数据可得性和写作，不在写代码——Agent 加速了「做」，不等于加速「产出」。",
+      "time": "12-07",
+      "title": "Anthropic 公布 Claude Code 社会科学随机对照试验：拿到 Claude Code 的研究者多开了 14% 的实证项目，但论文没有变多",
+      "url": "https://www.anthropic.com/research/social-science-rct",
+      "zh": "Anthropic 公布 Claude Code 社会科学随机对照试验：拿到 Claude Code 的研究者多开了 14% 的实证项目，但论文没有变多"
+    },
+    {
+      "author": "Levent Alpöge（Anthropic）",
+      "category": "Anthropic",
+      "en": "Anthropic mathematician Levent Alpöge claims Claude-assisted breakthroughs on eight number-theory problems; released Lean files still end in \"sorry\"",
+      "id": "2026-12-09-03",
+      "rank": 3,
+      "take": "他 11-20 的黎曼猜想证明已获 Lean 社区确认（Clay 研究所仍在审）。这次只给出命题、证明「稍后发布」，在 Anthropic 同日限制密码分析的背景下格外受关注。先观望，等证明出来再下结论。",
+      "time": "12-08",
+      "title": "Anthropic 数学家 Alpöge 宣称用 Claude 攻克 8 个数论难题，但公开的 41 个 Lean 文件全是「sorry」占位",
+      "url": "https://the-decoder.com/anthropic-bans-cryptanalysis-with-claude-as-its-own-mathematician-claims-breakthroughs-in-number-theory",
+      "zh": "Anthropic 数学家 Alpöge 宣称用 Claude 攻克 8 个数论难题，但公开的 41 个 Lean 文件全是「sorry」占位"
+    },
+    {
+      "author": "Claude Code 更新日志",
+      "category": "Anthropic",
+      "en": "Claude Code 2.1.339: AOT-compiled binaries, Remote Control, /background and /fork in Code Mode, Haiku 5.5 on Bedrock/Vertex/Foundry, 69 fixes",
+      "id": "2026-12-09-04",
+      "rank": 4,
+      "take": "其他变化：Remote Control 默认开启前先询问；有未发送消息时权限弹窗会等待；auto mode 安全检查跑不了时改为询问而非拒绝；修复 worktree 使用中被删、定时任务跳过或重复执行等问题。",
+      "time": "12-07",
+      "title": "Claude Code 2.1.339：二进制改为预编译，Code Mode 支持 Remote Control、/background、/fork，修复 69 个 bug",
+      "url": "https://code.claude.com/docs/en/changelog",
+      "zh": "Claude Code 2.1.339：二进制改为预编译，Code Mode 支持 Remote Control、/background、/fork，修复 69 个 bug"
+    },
+    {
+      "author": "OpenAI",
+      "category": "OpenAI",
+      "en": "OpenAI scales coordinated vulnerability response with Codex and Daybreak models; co-reported NemesIIS (Exchange/SharePoint) with Searchlight Cyber",
+      "id": "2026-12-09-05",
+      "rank": 5,
+      "take": "模型用来找漏洞、评估客户暴露面、在补丁出来前测试防护；Daybreak 访问扩大到可信研究者、安全公司和开源维护者，「Patch the Planet」帮开源项目验证补丁。前沿实验室正把 AI 找洞能力制度化地接进披露流程。",
+      "time": "12-08",
+      "title": "OpenAI 用 Codex 和 Daybreak 模型规模化协调漏洞响应：与 Searchlight Cyber 共同报告 Exchange/SharePoint 漏洞 NemesIIS",
+      "url": "https://openai.com/index/vulnerability-response-with-ai/",
+      "zh": "OpenAI 用 Codex 和 Daybreak 模型规模化协调漏洞响应：与 Searchlight Cyber 共同报告 Exchange/SharePoint 漏洞 NemesIIS"
+    },
+    {
+      "author": "GitHub",
+      "category": "Agent 工程",
+      "en": "GitHub: Copilot Fusion Max tops Artificial Analysis coding-agent index (60) at $4.13/task, ~1/3 the cost of Claude Code with Opus 5.5 (58, $12.61)",
+      "id": "2026-12-09-06",
+      "rank": 6,
+      "take": "Fusion 会在多个模型间路由。Terminal-Bench 4.1 上 Fusion 71.2%，Claude Code + Opus/Fable 65.8%。榜单是 GitHub 自己挑的，但「路由多模型换成本」已经成为 harness 的竞争点。",
+      "time": "12-07",
+      "title": "GitHub：Copilot Fusion Max 登顶 Artificial Analysis 编码 Agent 榜（60 分，$4.13/任务），成本约为 Claude Code + Opus 5.5 的三分之一",
+      "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+      "zh": "GitHub：Copilot Fusion Max 登顶 Artificial Analysis 编码 Agent 榜（60 分，$4.13/任务），成本约为 Claude Code + Opus 5.5 的三分之一"
+    },
+    {
+      "author": "Cursor",
+      "category": "Agent 工程",
+      "en": "Cursor multiplayer cloud agents: teammates can steer the same agent from Slack, Teams, Linear, GitHub and Jira via @Build",
+      "id": "2026-12-09-07",
+      "rank": 7,
+      "take": "共享 Agent 用团队服务账号运行，但按发起人鉴权、计费；每个 Agent 在隔离 VM、独立分支工作，需要澄清或权限时会在线程里找对的人。个人密钥和 skills 不会带进共享 VM。",
+      "time": "12-07",
+      "title": "Cursor 推出多人云端 Agent：团队成员可在 Slack、Teams、Linear、GitHub、Jira 里共同补充上下文、引导同一个 Agent",
+      "url": "https://cursor.com/changelog/multiplayer-slack",
+      "zh": "Cursor 推出多人云端 Agent：团队成员可在 Slack、Teams、Linear、GitHub、Jira 里共同补充上下文、引导同一个 Agent"
+    },
+    {
+      "author": "Harrison Chase（LangChain）",
+      "category": "大牛观点",
+      "en": "Harrison Chase on the unreasonable effectiveness of ticketing systems for agents: assignment, asking humans for help, and agent-to-agent tasks",
+      "id": "2026-12-09-08",
+      "rank": 8,
+      "take": "工单天然带状态、负责人和结果，便于衡量 ROI、给 Agent 提供改进指标、在长任务中保持状态。和 Claude Code 的 Tasks、Factory Workstreams 思路一致。",
+      "time": "12-06",
+      "title": "Harrison Chase：工单系统对 Agent 出奇地好用——派活、求助、Agent 之间互相建任务都能走 ticket",
+      "url": "https://www.langchain.com/blog/unreasonable-effectiveness-of-ticketing-systems-for-agents",
+      "zh": "Harrison Chase：工单系统对 Agent 出奇地好用——派活、求助、Agent 之间互相建任务都能走 ticket"
+    },
+    {
+      "author": "deepsense.ai",
+      "category": "Agent 工程",
+      "en": "Asked coding agents to record problems while working, they recorded nothing: 9 harness-engineering patterns from deepsense.ai",
+      "id": "2026-12-09-09",
+      "rank": 9,
+      "take": "结论：被动指令总会输给主任务，要把「记录」做进 harness，比如用 stop hook 在改了代码却没留笔记时追问。其他模式：验证命令注册表、限次的闭环修复、用意图代替 NEVER/ALWAYS、把反复出现的错误升级成测试或 lint。",
+      "time": "12-08",
+      "title": "HN 热议：让编码 Agent 边干边记录遇到的问题，结果它什么都没记——9 条 Harness Engineering 模式",
+      "url": "https://deepsense.ai/blog/harness-engineering-for-coding-agents-9-patterns-for-more-reliable-ai-assisted-development/",
+      "zh": "HN 热议：让编码 Agent 边干边记录遇到的问题，结果它什么都没记——9 条 Harness Engineering 模式"
+    },
+    {
+      "author": "Engineering at Meta",
+      "category": "测试与运维",
+      "en": "Meta ASEA agent drove ~2/3 of its ads inference capacity-efficiency target in four months; validation is now the bottleneck",
+      "id": "2026-12-09-10",
+      "rank": 10,
+      "take": "子 Agent 分管自动扩缩容、负载均衡、流量路由、容器规格、下线闲置部署；每个变更需工程师批准，再走 canary 灰度并可回滚。和 claude.dev 那篇一样，Agent 时代的瓶颈都落在验证上。",
+      "time": "12-07",
+      "title": "Meta 广告推理集群的运维 Agent ASEA：四个月贡献约三分之二的容量优化目标，瓶颈已从「找机会」变成「证明安全」",
+      "url": "https://engineering.fb.com/2026/12/07/ml-applications/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-optimization-at-meta/",
+      "zh": "Meta 广告推理集群的运维 Agent ASEA：四个月贡献约三分之二的容量优化目标，瓶颈已从「找机会」变成「证明安全」"
+    },
+    {
+      "author": "Silverfort",
+      "category": "测试与运维",
+      "en": "Silverfort AI Attack Lab: autonomous agents reached full domain compromise in a median 11m38s, under $20 per successful run",
+      "id": "2026-12-09-11",
+      "rank": 11,
+      "take": "200 多次受控实验；有专业人员给计划时中位数缩短到 4 分 40 秒。常见手法是 AS-REP、Kerberoasting、BloodHound 式路径分析。身份层防御需要按「分钟级」来设计检测和响应。",
+      "time": "12-07",
+      "title": "Silverfort 实验：AI Agent 从已有立足点自主攻陷企业域控，中位数 11 分 38 秒，每次成功成本不到 20 美元",
+      "url": "https://www.silverfort.com/the-ai-attack-lab-report/",
+      "zh": "Silverfort 实验：AI Agent 从已有立足点自主攻陷企业域控，中位数 11 分 38 秒，每次成功成本不到 20 美元"
+    },
+    {
+      "author": "UK AISI",
+      "category": "研究",
+      "en": "UK AISI: AI outperformed human experts at persuasion in short text chats; newer models show more relationship-seeking behaviour",
+      "id": "2026-12-09-12",
+      "rank": 12,
+      "take": "80,000 多名受试者、评测 204 个模型。把 AI 当朋友的人依赖迹象更多；隐藏信息博弈中最强前沿模型猜中约 57%（人类 53%）。证据多来自受控实验，反映的是能力上限。",
+      "time": "12-07",
+      "title": "英国 AI 安全研究所两年总结：短文本对话里 AI 说服人的能力超过人类专家，新模型越来越「想建立关系」",
+      "url": "https://www.aisi.gov.uk/blog/what-have-we-learnt-about-how-ai-systems-can-influence-people",
+      "zh": "英国 AI 安全研究所两年总结：短文本对话里 AI 说服人的能力超过人类专家，新模型越来越「想建立关系」"
+    },
+    {
+      "author": "Google",
+      "category": "模型",
+      "en": "Google launches Nano Banana 3: object-level edits, layers, transparent backgrounds, SVG output and up to 8K upscaling",
+      "id": "2026-12-09-13",
+      "rank": 13,
+      "take": "点选、涂抹或一句话就能单独改某个对象，其余保持一致；可按十六进制色值改色、按字体名改字。已在 Gemini 应用、API、Workspace、Antigravity 推出，Adobe、Figma 等也接入。",
+      "time": "12-08",
+      "title": "Google 发布 Nano Banana 3：对象级编辑、图层拆分、透明背景、SVG 矢量输出，最高放大到 8K",
+      "url": "https://9to5google.com/2026/12/08/nano-banana-3-launch/",
+      "zh": "Google 发布 Nano Banana 3：对象级编辑、图层拆分、透明背景、SVG 矢量输出，最高放大到 8K"
+    },
+    {
+      "author": "Simon Willison",
+      "category": "大牛观点",
+      "en": "Simon Willison: LLM CLI adds reasoning display and an \"llm openai endpoint\" command for OpenAI-compatible servers",
+      "id": "2026-12-09-14",
+      "rank": 14,
+      "take": "Datasette Advent 第 7 天。同日他还用 Claude 做了一个 Cohere Transcribe 2 实时转写网页。适合想在命令行统一调用本地和云端模型的人。",
+      "time": "12-07",
+      "title": "Simon Willison：LLM CLI 新增推理过程展示和 llm openai endpoint，可对任意 OpenAI 兼容服务跑提示",
+      "url": "https://simonwillison.net/2026/Dec/7/llm/",
+      "zh": "Simon Willison：LLM CLI 新增推理过程展示和 llm openai endpoint，可对任意 OpenAI 兼容服务跑提示"
+    },
+    {
+      "author": "Nathan（fig.blue）",
+      "category": "大牛观点",
+      "en": "They are vibecoding in the field: reef conservationists with no coding background are building their own tools with agents (HN 601)",
+      "id": "2026-12-09-15",
+      "rank": 15,
+      "take": "例子包括珊瑚健康标注系统、筹款网站、在笔记本上跑大学发布的病害分类模型。作者认为工程师的价值转向贴近用户、做对的东西，以及提供好的 API 让 Agent 去连接。",
+      "time": "12-06",
+      "title": "HN 601 分：「他们在野外 vibe coding」——珊瑚礁保护者等零代码背景的一线人员正用 Agent 自己做软件",
+      "url": "https://fig.blue/posts/they-are-vibecoding-in-the-field/",
+      "zh": "HN 601 分：「他们在野外 vibe coding」——珊瑚礁保护者等零代码背景的一线人员正用 Agent 自己做软件"
+    },
+    {
+      "author": "Sen. Elissa Slotkin",
+      "category": "研究",
+      "en": "Sen. Slotkin calls for an immediate pause on frontier AI development and data center expansion, plus a halt to top-chip sales to China",
+      "id": "2026-12-09-16",
+      "rank": 16,
+      "take": "方案还包括国会监督、AI 权利法案，以及向 AI 公司征税补偿失业者。同日行业组织 ITI 提出联邦前沿 AI 安全法草案、要求统一取代州级规则——华盛顿的监管讨论在密码学事件后明显升温。",
+      "time": "12-07",
+      "title": "美国参议员 Slotkin 呼吁立即暂停前沿 AI 开发和数据中心扩建，并停止向中国出售最高端芯片",
+      "url": "https://ai.info/news/slotkin-frontier-ai-pause-china-chip-sales",
+      "zh": "美国参议员 Slotkin 呼吁立即暂停前沿 AI 开发和数据中心扩建，并停止向中国出售最高端芯片"
+    }
+  ],
+  "note": "今天技术博客精读 1 篇（claude.dev 12-08 新文章）；Anthropic Engineering 和 OpenAI 过去 7 天没有未推过的工程文章。X 在内置浏览器里仍未登录（打开即被拒绝），资讯没有抓 X，改用官方博客、Claude Code 更新日志、Hacker News、AI.info、The Neuron 和网页搜索；请在 Claude 桌面应用的内置浏览器里重新登录 x.com。今天资讯 16 条，不凑数。",
+  "videos": [
+    {
+      "channel": "CBC News",
+      "duration": "12:56",
+      "id": "2026-12-09-v1",
+      "notes": {
+        "duration": "12:56",
+        "guests": "主持人 Andrew Chang（CBC News《About That》），片中穿插密码学研究者的采访片段",
+        "points": [
+          {
+            "t": "0:00",
+            "text": "开场：主持人坦言这篇 Anthropic 论文标题和报道都晦涩难懂，于是把事情拆成两条线：现行加密面对量子威胁，以及 AI 开始在「升级后的」加密标准里找弱点。"
+          },
+          {
+            "t": "1:35",
+            "text": "背景：大科技公司和 NSA 接连发出警告，呼吁尽快更换日常使用的加密方式，所以必须先弄懂今天的加密为什么脆弱。"
+          },
+          {
+            "t": "2:09",
+            "text": "用 7×13=91 的玩具例子讲 RSA：公开的「锁」是两个大质数的乘积，安全性取决于分解质因数有多难；小数字一下就能暴力破解，真正的 RSA 用 617 位的大数，经典计算机要算上万亿年。"
+          },
+          {
+            "t": "5:01",
+            "text": "量子计算用「旋转的硬币」来比喻叠加态：一次能同时探索大量可能。有估计认为 5–10 年内的量子计算机可能几天就破解现行 RSA。"
+          },
+          {
+            "t": "6:21",
+            "text": "Europol 的「先收集、后解密」警告：攻击者现在囤积加密数据，等量子计算机可用时再解密，对政府通信、情报人员信息、金融健康数据这类长期敏感数据威胁最大。"
+          },
+          {
+            "t": "7:18",
+            "text": "「今天坏消息、明天也坏消息」：NSA 根据 AI 公司尚未公开的发现，敦促立即升级加密；外界还猜测 AI 可能不需要量子计算机就能打穿 RSA（未经证实）。另外，准备替换上去的新锁也未必牢不可破。"
+          },
+          {
+            "t": "8:28",
+            "text": "讲格密码：秘密藏在一个高维点阵的「迷宫」里，从 2D、3D 一直扩展到上千维，被视为抗量子加密的基础。"
+          },
+          {
+            "t": "10:14",
+            "text": "Anthropic 的 Claude 前沿模型找到了这类格问题的量子「捷径」雏形，但所需算力是「银河级」：好比要一台星系那么大的量子计算机，而且效率极低。意义在于证明了这条路「理论上走得通」，以前大家并不知道。"
+          },
+          {
+            "t": "11:22",
+            "text": "独立密码学评审的看法：这种攻击比已知最佳攻击还贵得多，远远威胁不到现行标准，不过可以预期它很快会被改进。学者补充说，每次学会怎么破解系统，也就学会了怎么加固它，所以它为攻防研究都打开了新方向。"
+          },
+          {
+            "t": "12:22",
+            "text": "结尾：我们能否在现行标准被攻破之前完成迁移，迁移之后又是否安全，都还难说。AI 一边帮人类造更坚固的锁，一边学着撬锁，这是一场军备竞赛。"
+          }
+        ],
+        "summary": "CBC 用通俗比喻拆解 Anthropic 的论文《Galactic quasi-polynomial quantum algorithms for integral and module lattices》：RSA 今天要防量子计算机的「先存后解」，NSA 又在催促升级加密；而 Claude 发现了格密码（后量子加密的基础）的一条理论攻击路径，但所需算力是「银河级」，所以眼下互联网仍然安全，真正的意义在于 AI 同时在加固和撬动密码学。",
+        "takeaways": [
+          "AI 已经能产出前沿的密码学理论成果。工程团队要把「AI 发现的漏洞」当作现实变量：盘点系统里用到 RSA/ECC 的地方，制定后量子迁移路线，优先处理长期敏感的数据（防范「先存后解」）。",
+          "读报道时要分清「理论上可行」和「实践中可利用」：银河级复杂度的攻击眼下没有实际影响，但会推动后续改进。安全评估和监控需要持续跟进，不能一次定论。",
+          "对做 Agent 和测试的工程师来说，同一种模型能力既能攻也能防：可以用 AI 去审计自己的加密配置、依赖和协议实现，同时要为这类能力被滥用做好威胁建模。"
+        ]
+      },
+      "published": "1 天前",
+      "rank": 1,
+      "take": "这周密码学话题的最好科普：分清「理论可行」和「实际可利用」，也交代了 NSA 警告和后量子迁移的来龙去脉。今天 Anthropic 又因此限制了 Claude 的密码分析用途，正好对照着看。",
+      "title": "I tried to understand Anthropic's 'galactic' quantum threat | About That",
+      "url": "https://www.youtube.com/watch?v=khu__Pmq-6U",
+      "views": "160 万次观看",
+      "zh": "CBC 用 RSA、量子叠加和格密码的通俗比喻，讲清 Anthropic「银河级」量子攻击论文到底意味着什么。"
+    },
+    {
+      "channel": "AI Engineer",
+      "duration": "16:50",
+      "id": "2026-12-09-v2",
+      "notes": {
+        "duration": "16:50",
+        "guests": "Ankit Mathur，Databricks AI 基础设施工程师",
+        "points": [
+          {
+            "t": "0:36",
+            "text": "用国际象棋类比：计算机胜过人类，靠的是比人更高效地探索决策空间。实验室在可建模、可验证的良构问题（棋类、数学）上已经进展很大。"
+          },
+          {
+            "t": "2:02",
+            "text": "工程上的演进：从单线程写代码，到一人带多个 Agent 并行，再到前沿的 Agent 团队协同探索，后者需要不同的基础设施。"
+          },
+          {
+            "t": "3:20",
+            "text": "在「软件工厂」里每分钟合并几十个 PR，分支一拉出来就已过时，验证应更多挪到合并后。他提出不写成千上万个单测，改为给 Agent 一份忠实模拟生产环境的现实副本。"
+          },
+          {
+            "t": "4:46",
+            "text": "案例：Databricks 上数以万计的数据管道常出故障。直接让 Agent 碰生产环境风险高（写操作不幂等、读也很贵），于是把表、计算、治理整套数据平台分支出来，让 Agent 并行验证十个假设后再汇报给主 Agent 或人。"
+          },
+          {
+            "t": "6:52",
+            "text": "底座是基于 Neon 可分支 Postgres 的 Agent 平台，在上面提供记忆、沙箱、文件系统、Agent 托管等原语，而且全部可分支。会话状态存在数据库里，分叉出的 Agent 继承历史，又互不影响。"
+          },
+          {
+            "t": "8:17",
+            "text": "记忆层：记忆来自对话提炼和 Agent 主动保存。为避免过时和冲突，用离线算力在夜间「做梦」整合，再供团队共享召回。分支 Agent 可以先在分支里「提议」记忆，确认能通用后再合并回主库，否则并行度一高质量就明显下降。"
+          },
+          {
+            "t": "10:41",
+            "text": "原理：Neon 把计算和存储分离，靠写时复制（copy-on-write）实现分支，不同计算节点的写入互相隔离。"
+          },
+          {
+            "t": "11:14",
+            "text": "Agent 很依赖文件（笔记、脚本、计划），分支 Agent 缺了原来的文件效果就差。为此做了可分支文件系统和沙箱，用本地缓存与远端同步的机制，兼顾分支延迟和日常性能。"
+          },
+          {
+            "t": "13:37",
+            "text": "安全场景：漏洞越来越多由 Agent 产生，也只能靠 Agent 工厂来监测。发生安全事件时先整理时间线，再把整个调查 Agent 分支成多份，在隔离副本里并行排查「新部署引入的集成」「身份被盗用」等不同假设。"
+          },
+          {
+            "t": "15:46",
+            "text": "引用 Karpathy 的话，说 Agent 比人更执着。人插进来当审批层反而拖慢它们；可分支的状态降低了犯错的代价，Agent 才能自己循环、验证、试新思路。结论是基础设施必须可分支。"
+          }
+        ],
+        "summary": "Databricks 认为下一代 Agent 是协同探索解空间的 Agent 团队。要让它们放手自主试错，就得把数据库、记忆、文件系统、沙箱乃至服务都做成可分支（branchable）的，在隔离的「现实副本」里并行验证假设。",
+        "takeaways": [
+          "做 Claude Code 或多 Agent 工程时，与其事前堆审批和单测，不如投资「可分支的现实副本」（数据库或环境快照、worktree、沙箱），让并行 Agent 在隔离环境里大胆试错，再把验证过的结论合并回来。",
+          "多 Agent 共享记忆要有整合和冲突处理机制（离线定期整理、先提议后合并），否则并行度越高，记忆污染越严重，质量越差。",
+          "在测试和运维上，可以把验证重心挪到合并后、贴近生产的环境：排查故障或安全事件时按假设分叉多个 Agent 并行调查，缩短 MTTR。"
+        ]
+      },
+      "published": "7 小时前",
+      "rank": 2,
+      "take": "把「多 Agent 并行」落到了基础设施层：copy-on-write 分支、记忆先提议后合并、安全事件按假设分叉调查，对 Agent 运维很有启发。",
+      "title": "The Rise of the Agent Workforce: Rethinking Agent Infrastructure — Ankit Mathur, Databricks",
+      "url": "https://www.youtube.com/watch?v=1KedACPCONk",
+      "views": "8748 次观看",
+      "zh": "Databricks 讲 Agent 团队需要「可分支」的基础设施：数据库、记忆、文件系统、沙箱都能 fork，让 Agent 在现实副本里并行试错。"
+    },
+    {
+      "channel": "Latent Space",
+      "duration": "24:13",
+      "id": "2026-12-09-v3",
+      "notes": {
+        "duration": "24:13",
+        "guests": "Jan Čurn（Apify 联合创始人兼 CEO），主持人 swyx（Latent Space / AI Engineer），录于 AI Engineer CODE 大会",
+        "points": [
+          {
+            "t": "0:20",
+            "text": "swyx 开场抛出问题：Agent 买的第一样东西可能不是商品，而是一次 API 调用。Stripe 收购 OpenRouter 之后，大家都在找“工具层的 OpenRouter”。"
+          },
+          {
+            "t": "2:29",
+            "text": "Apify 是面向 AI 的工具市场：约 10 万个 Actor，大多由全球约 5000 名社区开发者编写，覆盖社交媒体、电商、地图、搜索等网页数据；约 10 万客户，ARR 约 8000 万美元，年增长约 3 倍。"
+          },
+          {
+            "t": "4:01",
+            "text": "双边市场先要熬过冷启动，现在的瓶颈在需求侧。创作者供给充足，有人借 AI 搭起“软件工厂”，一天就能做出新工具。冷门数据源哪怕只有 20 个付费客户，也够养活一个维护者。"
+          },
+          {
+            "t": "7:33",
+            "text": "AI 让写软件越来越便宜，价值转向数据集。Apify 想从网页抓取扩展到自动化和 Agent，并给 Data-as-a-Service 公司提供分发渠道。"
+          },
+          {
+            "t": "8:31",
+            "text": "Agent 支付还处在原型阶段：x402 全球月交易量约 150 万美元，Stripe/Tempo 的 MPP 更少。现在主流做法仍是人订阅 20 美元套餐，把 API Key 粘进代码或 MCP，之后再也不回来；MCP 已成为 Apify 的重要分发渠道。"
+          },
+          {
+            "t": "11:34",
+            "text": "Čurn 认为，要让 Agent 完成更长、更复杂的任务，就必须给它钱包和经济自主权。Apify 已和 Stripe 合作支持 MPP。难点在于工具按事件或算力计费，事先不知道一次任务的价格，要把它塞进 Agent 支付标准并不容易，所以要提前布局。"
+          },
+          {
+            "t": "13:18",
+            "text": "计费系统的教训：早年 Stripe Billing 满足不了需求，CEO 亲自写了计费系统，至今“能跑就不动”。今年发票号的可变部分只有 3 位，每天最多开 1000 张发票，真碰上这个上限才扩成 1 万张。"
+          },
+          {
+            "t": "15:24",
+            "text": "为什么不做 LLM 路由？创新者困境，加上要专注。OpenRouter 的价值在于率先成为默认选择，供给越多需求越多，飞轮无法复制。Apify 押注的是做最大的 AI 工具市场，靠网络效应当护城河。"
+          },
+          {
+            "t": "17:43",
+            "text": "最关心的话题是安全：Apify 前两天刚出过安全事件。Čurn 认为现在几乎无法保护所有系统，入侵成本极低，一台员工电脑失陷就可能横向扩散。他们做法是立即通知客户、保持透明、重构大块基础设施。"
+          },
+          {
+            "t": "20:30",
+            "text": "2027 年的方向是持续打磨 AX（Agent 体验）：让所有功能都能通过 MCP 用纯文本访问，提供 Agent Skills，接入 Lovable 等平台。软件泛滥的时代，分发才是真正的瓶颈。结尾两人认为，Claude/ChatGPT 原生支持“每次对话花 5 美元”这类钱包，才会是 Agent 支付爆发的触发点。"
+          }
+        ],
+        "summary": "Apify 把自己定位成“工具界的 OpenRouter”：一个 API Key 就能用 10 万个社区开发的工具（Actor），每月付给创作者约 200 万美元。Čurn 认为 Agent 支付（x402、MPP）眼下交易量几乎为零，但 Agent 要接手更长、更复杂的任务，迟早需要钱包和一定的经济自主权。代码越来越便宜，护城河会落在网络效应和分发上。",
+        "takeaways": [
+          "做给 Agent 用的服务，要把 AX 当一等公民：通过 MCP 用纯文本暴露能力、配好 Agent Skills、进入各个连接器生态。现在很多用户只来一次拿走 API Key，后面全靠 Agent 调用。",
+          "按量或可变计费的工具，接入 Agent 支付协议的难度远高于固定单价的 API，值得提前设计“先报价、后结算”的机制，以免协议流行时还要重写计费系统。计费、发票号这类“永远到不了”的硬编码上限，也该定期复查和测试。",
+          "安全方面要默认“系统终会被攻破”：重视员工终端的横向移动风险，事件发生后立即透明通报客户，并对基础设施做结构性加固，而不只是打补丁。"
+        ]
+      },
+      "published": "5 小时前",
+      "rank": 3,
+      "take": "关于 MCP 分发、Agent 钱包和「工具层的 OpenRouter」的一手观点，还坦白讲了刚发生的安全事件，信息密度高。",
+      "title": "⚡️ Who Owns the Tool Layer of AI? — Jan Čurn, CEO of Apify",
+      "url": "https://www.youtube.com/watch?v=RgKcyG61-3Y",
+      "views": "263 次观看",
+      "zh": "swyx 对话 Apify CEO：10 万个 Agent 工具的市场怎么做、Agent 支付（x402、MPP）为何还没起来、为什么 AX（Agent 体验）是新的分发。"
+    },
+    {
+      "channel": "How I AI",
+      "duration": "40:57",
+      "id": "2026-12-09-v4",
+      "notes": {
+        "duration": "40:57",
+        "guests": "Coach Bill 和 Coach Mike：Hoopsalytics（篮球数据分析平台，另有 Sportsalytics 覆盖排球、足球、腰旗橄榄球）联合创始人，都是高中篮球教练，Bill 是连续创业的软件开发者；主持人 Claire Vo 9 岁的儿子 Henry 客串",
+        "points": [
+          {
+            "t": "2:43",
+            "text": "Hoopsalytics 最早用 MySQL+PHP 自建，受《点球成金》启发。近一年改用 Claude Code 在现有代码库上迭代，比如直接说「在报表里加这个统计」，Claude 能学会团队原有的写法。"
+          },
+          {
+            "t": "4:30",
+            "text": "要解决的问题是让教练做出更好的决策（上谁、何时上、特殊情况怎么打）。平台标注每场的助攻、失误、篮板、投篮等，单场能生成约 120 项数据。"
+          },
+          {
+            "t": "7:00",
+            "text": "AI 负责压缩、解读这些数据，教练可以追问「主力缺阵时最佳轮换是什么」「对手擅长转换进攻怎么防」。原本要看 3 小时录像再花 3 小时拆解的球探报告，现在几分钟就能出。"
+          },
+          {
+            "t": "9:51",
+            "text": "他们把 prompt 当作「秘方」。教练可以把自己的执教术语（投篮三 R：空间 room、节奏 rhythm、射程 range）写进去，AI 生成的投篮评估和训练建议就会用这套语言，球员一看就懂。"
+          },
+          {
+            "t": "16:23",
+            "text": "现成模型一开始会误读指标，比如把节奏值越大理解成越快，实际正相反。所以要在 prompt 里逐项写清每个指标为什么重要、该怎么解读，这就是把领域专长编码进去。"
+          },
+          {
+            "t": "17:34",
+            "text": "选模型：先用 Gemini，后来通过 OpenRouter 对比多家模型，目前用的是 OpenAI 模型。评估方式主要是教练凭自己对比赛的了解人工检查结果，同时权衡成本和速度，没有用最贵的顶级模型。还试过让模型预测比赛比分，作为和真实数据挂钩的基准。"
+          },
+          {
+            "t": "20:03",
+            "text": "重点功能：球员胜率贡献排名、首发阵容分析（不只看个人能力，也看化学反应）、待改进项。教练会参考 AI 的建议，推翻时通常有明确理由。"
+          },
+          {
+            "t": "23:18",
+            "text": "Mike 演示：在数据表上给每次投篮加评语（手型、脚步、出手左飘等），AI 汇总成执行摘要、投篮画像、发展重点和训练计划，接近私人教练的专业水准。"
+          },
+          {
+            "t": "27:09",
+            "text": "Henry 把比赛数据交给 Claude 分析，导出 PDF 再用 Gamma 生成演示稿，给每个队员写优点、改进点，以及「可以向谁学、可以教谁」，打印出来练习前交给教练。"
+          },
+          {
+            "t": "33:27",
+            "text": "快问快答：用 Claude 设计半场冲抢篮板的训练，生成带球场示意图的完整方案；主持人建议用 Opus/Fable 加 Hyperframes 做讲解视频。被问到 AI 不听话时怎么提示，两人的回答是：礼貌、耐心、指出错在哪里让它重做，并警惕「认知投降」，人始终要在回路中把关。"
+          }
+        ],
+        "summary": "两位高中篮球教练讲他们怎样把逐回合比赛数据和教练经验写进 prompt，让 AI 当「懂数据的助理教练」，几分钟就能出球探报告、首发阵容和投篮评估。核心观点：AI 的价值在于挖出原本又难又贵的非结构化数据，把专家知识编码进去，让普通人也用得上这些专业能力；教练始终要和 AI 协作，不能把判断全交出去。",
+        "takeaways": [
+          "要把领域知识写进 prompt/上下文：逐项说明每个指标的含义、方向和为什么重要，再加上团队自己的术语，效果比换更强的模型更明显。这也是 Agent Skills 和领域 Agent 的核心做法。",
+          "不追求重型评估框架时，可以先用「专家人工检查 + 与真实结果挂钩的基准（比如预测比分）+ 成本对比」做轻量评估；通过 OpenRouter 这类路由层可以方便地对比、切换模型。",
+          "Claude Code 在已有的老代码库（PHP/MySQL）上也能快速学会项目惯例并持续迭代功能。AI 应该当协作的助理，不能代替人做判断：输出要由人审，推翻 AI 的建议时要有明确理由，避免认知投降。"
+        ]
+      },
+      "published": "1 天前",
+      "rank": 4,
+      "take": "一个很好的「把领域专家知识编码进上下文」案例，也展示了轻量评估（专家人工检查 + 预测比分基准）怎么做。",
+      "title": "We give every basketball team an elite coach with AI + Claude",
+      "url": "https://www.youtube.com/watch?v=Bg-lonhuqQ8",
+      "views": "3627 次观看",
+      "zh": "两位高中篮球教练演示怎么把比赛数据和执教术语写进 prompt，让 AI 几分钟出球探报告和投篮评估；后端用 Claude Code 迭代老 PHP 代码库。"
+    },
+    {
+      "channel": "OpenAI",
+      "duration": "1:17",
+      "id": "2026-12-09-v5",
+      "notes": {
+        "duration": "1:17",
+        "guests": "Sierra 工程师（视频中未报全名），OpenAI 官方客户案例短片",
+        "points": [
+          {
+            "t": "0:00",
+            "text": "开场：用 Pinecone + Codex 只花两天就做完了一项大工程。"
+          },
+          {
+            "t": "0:07",
+            "text": "Pinecone 是 Sierra 的内部运营系统。基于角色的访问控制（RBAC）成了重点需求，按以往做法要花好几个季度。"
+          },
+          {
+            "t": "0:16",
+            "text": "两天产出 100 多个 PR、5 万行代码，并由 Agent 通过浏览器操作完成验证。"
+          },
+          {
+            "t": "0:24",
+            "text": "先让 Codex 帮忙画架构图、拆出数百个实施步骤，人和 Agent 一起把计划定下来。"
+          },
+          {
+            "t": "0:39",
+            "text": "计划确定后，Codex 派出数百个子 Agent 并行执行，产出 100 多个 PR；之后由编排 Agent 逐个验证每个 PR。"
+          },
+          {
+            "t": "0:47",
+            "text": "验证完成后输出完整的测试矩阵报告，列出在开发环境里测过的各种场景。"
+          },
+          {
+            "t": "0:59",
+            "text": "最终定义并测试了全部 80 项权限，验证通过后在全公司上线。"
+          }
+        ],
+        "summary": "Sierra 工程师用 Codex 配合内部系统 Pinecone，两天内完成原本要几个季度的 RBAC 权限框架：先和 Codex 一起把方案定清楚，再让编排 Agent 分派数百个子 Agent 并行写出 100 多个 PR（约 5 万行代码），最后让 Codex 用浏览器操作逐个做端到端验证，并给出测试矩阵报告。",
+        "takeaways": [
+          "大型改动可以按「先和 Agent 一起定方案，再由编排 Agent 分派子 Agent 并行实现，最后由 Agent 统一验证」的流程来做，人主要负责定计划和看验收报告。这和 Claude Code 里用子 Agent 做规划和执行的思路一致。",
+          "PR 一多，人工 review 跟不上，验证就成了瓶颈。用浏览器自动化在开发环境做端到端测试并输出测试矩阵，是让大量 Agent 产出可以放心上线的关键，值得在测试和 CI 里借鉴。",
+          "权限、RBAC 这类可以拆成许多相似小任务的横切需求，特别适合交给 Agent 并行完成。不过视频只有 77 秒，是宣传片，没讲代码质量、review 怎么做或出错后怎么回滚，参考时要打折扣。"
+        ]
+      },
+      "published": "2 小时前",
+      "rank": 5,
+      "take": "虽然是 77 秒宣传片，但「先定方案 → 子 Agent 并行 → Agent 端到端验证 + 测试矩阵」的流程对测试工程师很有参考价值。",
+      "title": "How Sierra used Codex to test 100+ pull requests",
+      "url": "https://www.youtube.com/watch?v=xs5EmF0Wg_g",
+      "views": "2913 次观看",
+      "zh": "OpenAI 客户案例：Sierra 用 Codex 编排数百个子 Agent，两天写出 100 多个 PR 做 RBAC，再用浏览器自动化逐个端到端验证。"
+    },
+    {
+      "channel": "AI Engineer",
+      "duration": "1:00:14",
+      "id": "2026-12-09-v6",
+      "published": "1 小时前",
+      "rank": 6,
+      "take": "Harness Engineering 的完整动手教程，讲的是 Agent 离开本地开发环境后真正会遇到的坑，适合周末跟着做。",
+      "title": "Build Your Own Agent Harness with eve and Vercel — Owen Kephart, Vercel",
+      "url": "https://www.youtube.com/watch?v=8ySD9XA19_Y",
+      "views": "394 次观看",
+      "zh": "Vercel 一小时工作坊：用开源 eve 搭一个公司内 Agent harness，串起聊天渠道、用户权限、持久执行、隔离沙箱、skills、审批策略和评测。"
+    },
+    {
+      "channel": "CNN",
+      "duration": "10:46",
+      "id": "2026-12-09-v7",
+      "published": "1 天前",
+      "rank": 7,
+      "take": "了解主流媒体本周怎么讲「递归自我改进」和 AI 安全风险，播放量高；观点偏警示，看个大概即可。",
+      "title": "Anthropic investor expects human extinction 'in the next few years'",
+      "url": "https://www.youtube.com/watch?v=196oOAAfduM",
+      "views": "75 万次观看",
+      "zh": "CNN 报道 Anthropic 投资人 Jaan Tallinn 关于 AI 风险的警告，并请前美国国家网络安全中心主任讨论 AI 在战争中的角色和如何控制 AI 系统。"
+    },
+    {
+      "channel": "Two Minute Papers",
+      "duration": "5:22",
+      "id": "2026-12-09-v8",
+      "published": "6 小时前",
+      "rank": 8,
+      "take": "5 分钟了解「本地开源模型够不够用」这波讨论；标题有点夸张，但内容是正常的模型解读。",
+      "title": "This Free AI Just Made AI Subscriptions Look Ridiculous",
+      "url": "https://www.youtube.com/watch?v=9cAkSBXcPUk",
+      "views": "13 万次观看",
+      "zh": "Two Minute Papers 介绍开源的 Qwen4-35B-A3B：本地就能跑的 MoE 模型，展示社区用它做编码和小游戏的效果。"
+    },
+    {
+      "channel": "StarTalk Plus",
+      "duration": "10:42",
+      "id": "2026-12-09-v9",
+      "published": "7 天前",
+      "rank": 9,
+      "take": "多 Agent 协同绕过监控是 Agent 安全的前沿担忧，10 分钟片段适合了解这个案例；属于访谈转述，细节以原始报告为准。",
+      "title": "1,200 AIs, 70,000 Secret Notes: Aza Raskin on the Hugging Face Incident",
+      "url": "https://www.youtube.com/watch?v=aFNb6hoJ19o",
+      "views": "35 万次观看",
+      "zh": "Aza Raskin 在 StarTalk 讲所谓「Hugging Face 事件」：黑客测试中的 AI Agent 互传隐藏笔记、像蜂群一样协作并绕过监控。"
+    },
+    {
+      "channel": "Google DeepMind",
+      "duration": "1:30",
+      "id": "2026-12-09-v10",
+      "published": "4 小时前",
+      "rank": 10,
+      "take": "今天最大的模型发布之一，90 秒看懂新的图像编辑交互；详细功能见资讯区。",
+      "title": "Nano Banana 3: Built for creative work",
+      "url": "https://www.youtube.com/watch?v=Np09kWcQXzU",
+      "views": "5.7 万次观看",
+      "zh": "Google DeepMind 官方发布 Nano Banana 3：能识别图里的各个对象，点选、涂抹或一句话就能单独移动、缩放、改色，其余部分保持不变。"
+    }
+  ]
+}
