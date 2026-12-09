@@ -1,0 +1,587 @@
+{
+ "date": "2026-12-10",
+ "mode": "正式版（X 未登录）",
+ "highlights": [
+  {
+   "zh": "Agent 评审回路会失控：Theo 实测 GPT-6.2 Sol 当评审把 581 行 PR 拖成 6 万行，评审循环必须设轮数、diff 和成本上限。",
+   "en": "Review loops can run away: Theo saw GPT-6.2 Sol reviews grow a 581-line PR to 61K lines; cap rounds, diff size and cost."
+  },
+  {
+   "zh": "Anthropic 公开做 Agent 的五阶段方法：先问普通代码行不行，用生产数据建 eval，影子运行，上线前指定负责人。",
+   "en": "Anthropic's five-phase agent playbook: try plain code first, evals from production data, shadow mode, a named owner."
+  },
+  {
+   "zh": "Claude 上线 Explore（团队内部 artifact 发现页），Claude Code 2.1.340 让管理员锁定推理强度、auto mode 拦截高风险浏览器操作。",
+   "en": "Claude launches Explore for shared artifacts; Claude Code 2.1.340 adds locked effort levels and blocks flagged browser actions."
+  },
+  {
+   "zh": "AI 找 bug 进入主流：高德纳说 AI 开始解答他书里的开放问题，SQLite 3.55 成首个 AI 辅助版本，但修复速度跟不上发现速度。",
+   "en": "AI bug-finding goes mainstream: Knuth, SQLite 3.55 and SACR show discovery now outpaces remediation."
+  }
+ ],
+ "items": [
+  {
+   "category": "Anthropic",
+   "author": "Anthropic（claude.com）",
+   "time": "12-07",
+   "title": "Anthropic 公开内部做 Agent 的五阶段方法：先问「普通代码能不能解决」",
+   "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+   "zh": "基于和客户合作的经验，分五个阶段：选用例、分析流程和设计架构、构建测试、上线审批、长期运维。建议第一天就启动权限申请和安全评审（往往比开发更慢）；动手前书面锁定验收标准；用生产数据快照建 eval 并留出测试集；先修最常见的失败、给爬坡设预算和停止条件；尽早影子运行，上线前指定负责人。",
+   "en": "Anthropic's guide on turning ideas into agents: ask if plain code works first, start access and security reviews on day one, lock acceptance criteria, build evals from production snapshots, fix the most common failure first, run in shadow mode and name an owner before launch.",
+   "take": "几乎是一份「Agent 上线检查清单」，测试和运维角色可以直接套用：验收标准、真实数据 eval、影子模式、上线负责人。",
+   "rank": 1,
+   "id": "2026-12-10-01"
+  },
+  {
+   "category": "Anthropic",
+   "author": "Claude Code Changelog",
+   "time": "12-08",
+   "title": "Claude Code 2.1.340：管理员可锁定推理强度，auto mode 拦截有风险的浏览器/模拟器操作",
+   "url": "https://code.claude.com/docs/en/changelog",
+   "zh": "新增托管设置 lockedEffortLevel，组织可统一锁定推理强度；accept edits 模式下每次 mv 都要确认，无头、后台和定时任务需加 Bash(mv *) 允许规则；auto mode 安全检查标记的 MCP 浏览器和模拟器操作，即使有允许规则也会拦截；Team/Enterprise 登录过期时通常直接停止，不再回落到 Console 登录。",
+   "en": "Claude Code 2.1.340 adds lockedEffortLevel for admins, asks before every mv in accept-edits mode, blocks flagged browser/simulator MCP actions in auto mode even if allowed, and stops when a Team/Enterprise login expires.",
+   "take": "跑定时或无头任务的注意：涉及 mv 的流程要补允许规则，否则会卡住；团队管理员可以用它统一控成本。",
+   "rank": 2,
+   "id": "2026-12-10-02"
+  },
+  {
+   "category": "Anthropic",
+   "author": "Claude Changelog · TechCrunch",
+   "time": "12-09",
+   "title": "Claude 推出 Explore（Beta）：在公司内部发现并改造同事做的 artifact",
+   "url": "https://claude.com/changelog/explore-is-now-in-beta",
+   "zh": "Team 和 Enterprise 计划在网页和桌面端可用：浏览同事分享的仪表盘、计算器等 artifact，直接用或复制一份让 Claude 改成自己的版本。Team 默认开启，Enterprise 需组织所有者在设置里打开。",
+   "en": "Explore (beta) lets Team and Enterprise users find artifacts coworkers have shared and use them or make a private copy to adapt with Claude; on by default for Team, opt-in for Enterprise.",
+   "take": "团队里的小工具不再散落各处，像一个内部「应用商店」；你的早报网站这类 artifact 也可以这样在团队里分享。",
+   "rank": 3,
+   "id": "2026-12-10-03"
+  },
+  {
+   "category": "OpenAI",
+   "author": "OpenAI Codex Changelog",
+   "time": "12-09",
+   "title": "Codex CLI 0.175：codex exec --cloud 脚本化跑云任务，插件可声明 hooks",
+   "url": "https://learn.chatgpt.com/docs/changelog",
+   "zh": "新增 codex exec --cloud，可在脚本里发起和恢复云端任务并以 JSON 流式返回；/diff 覆盖整个工作树；Agent 插件可在 plugin.json 里声明 hooks。破坏性变更：移除 codex cloud 和 codex apply，-c/--config 弃用。",
+   "en": "Codex CLI 0.175 adds codex exec --cloud for scripted cloud tasks with JSON streaming, worktree-wide /diff and plugin-declared hooks; codex cloud/apply are removed.",
+   "take": "和 Claude Code 的后台/云端会话是同一方向；用 Codex 做 CI 集成的脚本要改命令。",
+   "rank": 4,
+   "id": "2026-12-10-04"
+  },
+  {
+   "category": "大牛观点",
+   "author": "Donald Knuth（LessWrong 听讲笔记）",
+   "time": "12-03",
+   "title": "高德纳讲座《Claude 与 TAOCP》：AI 开始回答他书里的开放问题，还找出一处证明错误",
+   "url": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end",
+   "zh": "据听众笔记，Knuth 回顾自己对 LLM 的看法从 2022 年的怀疑到觉得幻觉好笑，再到如今：书的勘误报告激增，他因此暂停了 2.56 美元悬赏；AI 生成的报告开始解答各章末尾的研究问题，还有 Agent 找出他一个证明里更根本的错误。讲座录像已下架，本条依据听众笔记，今天在 HN 拿到 981 分。",
+   "en": "Per an attendee's notes, Knuth's lecture 'Claude and The Art of Computer Programming' described a surge of AI-driven bug reports, AI answering open problems in his chapters, and an agent finding a deeper error in one of his proofs.",
+   "take": "计算机科学最严谨的作者之一亲口承认 AI 的价值，是本周最有分量的「大牛观点」。",
+   "rank": 5,
+   "id": "2026-12-10-05"
+  },
+  {
+   "category": "OpenAI",
+   "author": "OpenAI",
+   "time": "12-09",
+   "title": "ChatGPT 加强暴力风险干预：对话内警告、结束对话、24 小时暂停账号",
+   "url": "https://openai.com/index/violence-interventions-in-chatgpt/",
+   "zh": "新增分级干预：对话内警告、对持续表现暴力兴趣的对话直接结束、跨对话持续时暂停账号 24 小时；绑定的家长账号可收到通知。早期数据显示，约 60% 需安全专家审查的账号此前会先被干预，启用后风险消息减少 43%。",
+   "en": "ChatGPT adds earlier violence interventions—in-chat warnings, ending conversations and 24-hour account pauses—with parent notifications for linked teen accounts; flagged risk messages fell 43%.",
+   "take": "和 Anthropic 的「结束对话」机制类似，面向 C 端的 Agent 产品可参考这种分级处置。",
+   "rank": 6,
+   "id": "2026-12-10-06"
+  },
+  {
+   "category": "Agent 工程",
+   "author": "OpenRouter",
+   "time": "12-09",
+   "title": "OpenRouter《2026 AI 现状》：Agent 流量占 79% 的 token，开源模型占量、闭源占钱",
+   "url": "https://openrouter.ai/state-of-ai/2026",
+   "zh": "11 月 Agent 类 API key 发出的 token 占 79%（一年前约 19%）；开源权重模型占 78% 的 token，但闭源模型仍拿走近四分之三的花费。10 月 Anthropic 占四家闭源实验室花费的 52%，Claude Opus 5.5 以 14% 居 11 月单模型花费第一；84% 的 token 流向发布不到 3 个月的模型；混合单价一年降 84%。",
+   "en": "OpenRouter's State of AI 2026: agentic keys sent 79% of tokens; open-weight models carry 78% of tokens but closed models take ~3/4 of spend; Claude Opus 5.5 led November spend at 14%; blended price per million tokens fell 84%.",
+   "take": "一组好用的行业数字：Agent 已是主流用法，模型半衰期只有几个月，工程上要能快速切换模型。",
+   "rank": 7,
+   "id": "2026-12-10-07"
+  },
+  {
+   "category": "测试与运维",
+   "author": "SQLite · Linuxiac",
+   "time": "12-07",
+   "title": "SQLite 3.55 成首个 AI 辅助开发的版本：发布说明写着「修复无数 AI 发现的冷门 bug」",
+   "url": "https://linuxiac.com/sqlite-3-55-debuts-as-first-release-with-ai-assisted-development/",
+   "zh": "D. Richard Hipp 确认 3.54.1 是最后一个纯人工编写的版本。3.55 起用 LLM 找缺陷、提修改，人保留最终决定权；同时加了安全限制、移除两个扩展、扩充测试。",
+   "en": "SQLite 3.55 is the first release built with AI-assisted development, citing countless fixes for obscure AI-discovered bugs, with humans keeping final authority over the code.",
+   "take": "以测试严格著称的项目也接纳了 AI 找 bug；Theo 视频里提到它两个月收到 600 多份 AI bug 报告，分流和分级是新课题。",
+   "rank": 8,
+   "id": "2026-12-10-08"
+  },
+  {
+   "category": "OpenAI",
+   "author": "OpenAI",
+   "time": "12-09",
+   "title": "马自达用 Codex 里的 Astra Agent 做汽车零件设计：吸能盒吸能近翻倍",
+   "url": "https://openai.com/index/mazda-openai-automotive-design-astra/",
+   "zh": "马自达与 OpenAI 让以 Astra 为主的 Agent 在仿真里反复迭代零件设计：做出的碰撞吸能盒吸收能量接近初始方块的两倍，车头面板局部压力损失比量产件低 12.8%。",
+   "en": "Mazda and OpenAI used Astra-led agents in Codex to iterate parts in simulation, nearly doubling crash-can energy absorption and cutting a nose panel's local pressure deficit by 12.8%.",
+   "take": "「仿真器当验证器 + Agent 爬坡优化」从代码延伸到工程设计，和 Theo 讲的可验证回路是一个思路。",
+   "rank": 9,
+   "id": "2026-12-10-09"
+  },
+  {
+   "category": "OpenAI",
+   "author": "OpenAI",
+   "time": "12-09",
+   "title": "OpenAI 公布每次查询的耗电耗水：中位数 0.33 瓦时、0.002 毫升",
+   "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
+   "zh": "一次典型的 ChatGPT 或 Codex 查询：电力中位数 0.33 瓦时、数据中心用水 0.002 毫升；平均值为 2.9 瓦时、0.97 毫升（重度查询拉高平均）。算上美国发电用水，平均约 11 毫升，碳排放平均约 1.5 克。数据只取 2026 年 7 月，不含训练。",
+   "en": "OpenAI estimates a median ChatGPT/Codex query uses 0.33 Wh and 0.002 mL of data-center water; the average is 2.9 Wh and 0.97 mL, excluding training.",
+   "take": "平均是中位数的近 10 倍，说明 Agent 长任务才是能耗大头。",
+   "rank": 10,
+   "id": "2026-12-10-10"
+  },
+  {
+   "category": "大牛观点",
+   "author": "Paul Grubbs（密歇根大学）",
+   "time": "12-08",
+   "title": "密码学家撰文反对限制用 LLM 做密码学研究：HN 426 分",
+   "url": "https://web.eecs.umich.edu/~paulgrub/essay.html",
+   "zh": "回应 Anthropic 禁止用 Claude 研究破解加密的新规：作者认为这会让学术和独立研究者落后于其他领域；密码分析与密码设计密不可分，限制分析也会拖累设计；最终可能让研究工具被政府和大公司垄断。",
+   "en": "Paul Grubbs argues restricting LLM-assisted cryptography research would hurt academic and independent researchers, hamper cryptographic design, and concentrate research tools in government and corporate hands.",
+   "take": "昨天推的「Anthropic 禁止破解加密研究」的反方声音，两边一起看更完整。",
+   "rank": 11,
+   "id": "2026-12-10-11"
+  },
+  {
+   "category": "测试与运维",
+   "author": "SACR · The Decoder",
+   "time": "12-09",
+   "title": "SACR：AI 让找漏洞变便宜，企业修复却落后数周",
+   "url": "https://softwareanalyst.substack.com/p/agentic-exposure-management-the-changing",
+   "zh": "报告认为瓶颈已从发现转到修复：开源修复到 CVE 公布的中位时间从 1 月的 5.1 天拉长到 8 月的 39.2 天；关闭工单或重扫一遍常被当成「已修复」，但攻击路径可能还在。归因于职责不清、走过场的安全检查和碎片化的安全市场。",
+   "en": "SACR argues AI agents made vulnerability discovery cheap while remediation lags weeks behind, citing a widening fix-to-CVE window and closed tickets mistaken for closed attack paths.",
+   "take": "对运维很实用：修复要用「攻击路径是否真的关闭」来验证，而不是看工单状态。",
+   "rank": 12,
+   "id": "2026-12-10-12"
+  },
+  {
+   "category": "OpenAI",
+   "author": "OpenAI · Netlify",
+   "time": "12-10",
+   "title": "Netlify CEO：Codex 等编码 Agent 让平台日均新增约 9.5 万用户",
+   "url": "https://www.youtube.com/watch?v=q3b7xJ_6svY",
+   "zh": "OpenAI 官方短片：Netlify 联创 Matt Biilmann 说，编码 Agent 把潜在用户从约 1700 万专业开发者扩大到所有能描述需求的人，平台平均每天新增约 9.5 万用户。",
+   "en": "Netlify's CEO says coding agents like Codex now bring about 95,000 new users a day, expanding its audience well beyond professional developers.",
+   "take": "Agent 正在成为开发者平台的新「用户」：文档、API、部署流程都要对 Agent 友好。",
+   "rank": 13,
+   "id": "2026-12-10-13"
+  },
+  {
+   "category": "Agent 工程",
+   "author": "Klabbet 博客（HN 437 分）",
+   "time": "12-07",
+   "title": "《本地 LLM 开发来了？》：前沿模型做规划、本地 Qwen4 做实现，token 省约 80%",
+   "url": "https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/",
+   "zh": "作者在 VS Code 里用 Copilot 当 harness，对比本地 Qwen4 35B A3B 和 GPT Terra 6.1：本地模型能用，但需要更清楚的需求、改动更多、会漏安全检查。他的建议是 GPT 负责规划、Qwen4 负责实现。",
+   "en": "A developer compared local Qwen4 35B A3B with GPT Terra 6.1 in VS Code and suggests frontier models for planning and local models for implementation, cutting token spend by about 80%.",
+   "take": "模型分级路由的个人版实践；记得给本地模型的产出加上安全检查。",
+   "rank": 14,
+   "id": "2026-12-10-14"
+  },
+  {
+   "category": "大牛观点",
+   "author": "Simon Willison",
+   "time": "12-08",
+   "title": "Earshot：用 Claude 把 Cohere 语音识别模型移植到浏览器，iPhone 上也能实时转写",
+   "url": "https://simonwillison.net/2026/Dec/8/earshot/",
+   "zh": "Robert Wittams 借助 Claude 把 Cohere 933MB 的转写模型转成 4-bit 量化 ONNX（约 290MB），在浏览器里实时转写、数据不出设备。",
+   "en": "Robert Wittams used Claude to port Cohere's 933MB transcription model to a ~290MB 4-bit ONNX build that transcribes in real time in the browser, even on an iPhone.",
+   "take": "「让 Agent 做模型移植」的好例子，对做端侧和隐私敏感场景的人有参考价值。",
+   "rank": 15,
+   "id": "2026-12-10-15"
+  }
+ ],
+ "videos": [
+  {
+   "rank": 1,
+   "title": "GPT-6.2 Is Destroying Your Codebase",
+   "channel": "Theo - t3.gg",
+   "views": "19.4 万次观看",
+   "published": "1 天前",
+   "duration": "10:42",
+   "url": "https://www.youtube.com/watch?v=z2m8RI1upl4",
+   "zh": "Theo 警告：用 GPT-6.2 Sol 做代码评审，会让多 Agent 评审回路失控，PR 从几百行膨胀到 6 万行。",
+   "take": "多 Agent「作者 + 评审」回路的真实翻车案例，给评审循环设上限、给评审模型的噪声计分，都能直接用上。",
+   "notes": {
+    "duration": "10:42",
+    "guests": "Theo（t3.gg 频道主，T3 Code 作者），单人吐槽/PSA 视频，无嘉宾",
+    "summary": "Theo 发出警告：GPT-6.2 Sol/Astra 在他的评测里分数领先，但用来做代码评审时会报出大量“似是而非”的边缘问题，把其他 Agent 带进死循环，让 PR 从几百行膨胀到几万行、烧掉上千美元。他建议暂停用 6.2 Sol 做评审，并给评审循环设上限。",
+    "points": [
+     {
+      "t": "0:16",
+      "text": "开场：虽然他自己写代码已基本转向 Claude 和 Antigravity，GPT-6.2 Sol/Astra 仍通过“评审机器人”的身份污染他的代码库：一个约 1000 行的 PR 膨胀到 1 万行，另一个 500 多行的改动膨胀到 6.1 万行。"
+     },
+     {
+      "t": "2:30",
+      "text": "讽刺的是，在他自建的评测里，Astra 和 Sol 6.2 分数远超其他模型（比 Fable 高约 20 分），说明这套偏评审型的基准只惩罚错误发现，不惩罚“发现过多”。"
+     },
+     {
+      "t": "3:41",
+      "text": "数据：6.2 Sol 在一次运行中给出 171 条引用，Fable 只有 78 条，但实际价值并没有翻倍；OpenAI 模型的结果里“看似合理但未证实”的发现几乎占有效发现的一半。"
+     },
+     {
+      "t": "4:16",
+      "text": "关键机制：这些含糊的评审意见会把乐于接受反馈的模型（如 Gemini 4 Neon）带偏，原本专注、稳定的模型会去追逐每一个可疑点。"
+     },
+     {
+      "t": "4:53",
+      "text": "最严重的案例：一个 581 行、修复 ACP 绑定导致 Antigravity 卡住的小 PR，跑了两天多变成 6.1 万行；若按 API 计价超过 1200 美元，其中约 400 美元是 Gemini，其余是 Sol 的评审。"
+     },
+     {
+      "t": "5:46",
+      "text": "补救：在评审相关的 skill / AGENTS.md 里规定最多迭代几轮；他本来写了限制，但 Antigravity 不读取全局 AGENTS.md 标准，规则没有传到 Gemini，他打算在 T3 Code 里加循环熔断。"
+     },
+     {
+      "t": "6:45",
+      "text": "膨胀构成拆解：1 万行那个 PR 里有约 4K 行与功能无关（测试、无关的 i18n 文件、Drizzle 迁移）；6 万行那个里约 4 万行是测试，适配器文件从 410 行涨到 5141 行，根源是无休止地追边缘情况。"
+     },
+     {
+      "t": "7:43",
+      "text": "他过去最依赖 OpenAI 模型做细致评审，如今反而成了负资产；同行 Julius 也已退回用 6.1 Sol 做评审。"
+     },
+     {
+      "t": "8:06",
+      "text": "延伸到开源：SQLite 作者表示 3.54.1 是最后一个纯人类编写的版本；两个月里收到 600 多个“AI bug”报告，多为极端冷门的边界问题，给维护者带来巨大负担。"
+     },
+     {
+      "t": "9:55",
+      "text": "结论：6.2 可能是 OpenAI 最差的一代，建议先别用 Sol 做评审，他也会把它移出自己的多模型“议会”；可以回溯自己的历史会话，查查是否也遇到过类似情况。"
+     }
+    ],
+    "takeaways": [
+     "多 Agent 评审回路必须设硬上限（轮数、diff 行数、成本、时长），并检查规则文件确实被每个 Agent 读取，否则“作者+评审”会互相放大，陷入死循环。",
+     "评审模型的评估不能只看召回和正确率，还要惩罚噪声和“似是而非”的发现；对边缘情况先分级（会不会影响真实使用）再决定修不修，避免测试和代码量爆炸。",
+     "后台无人值守的 Agent 任务要有成本和 diff 告警；开源维护者也要准备好应对 AI 批量生成的低价值 bug 报告，可以加分流和优先级机制。"
+    ]
+   },
+   "id": "2026-12-10-v1"
+  },
+  {
+   "rank": 2,
+   "title": "This startup hit 90% Claude adoption. Here’s what it really cost.",
+   "channel": "How I AI",
+   "views": "2000 次观看（刚发布）",
+   "published": "8 小时前",
+   "duration": "38:43",
+   "url": "https://www.youtube.com/watch?v=keqwPfcIDgU",
+   "zh": "Metaview 一年把全公司 AI 周活从不到 20% 拉到 88%：财务和运营用 Claude Code 建数据库、MCP 查用量、Slack 编码 Agent。",
+   "take": "团队推广 Claude Code 的一手实操：用量透明化、在数据库上包 MCP、先放量再控成本。",
+   "notes": {
+    "duration": "38:43",
+    "guests": "Nick Mayhew（Metaview 工程师，招聘 AI Agent 公司；主持人 Claire Vo）",
+    "summary": "Metaview 一年内把全公司 AI 周活从不到 20% 拉到约 88%：靠运营和财务用 Claude Code 自建数据库、用 MCP 连接器自然语言查询用量、用 Claude 仪表盘公开按部门和工具的使用情况，再加上 Slack 里的自研编码 Agent「Rook」；下一步（2027）重点是控制模型成本。",
+    "points": [
+     {
+      "t": "0:14",
+      "text": "开场：Metaview 在 2026 年初 AI 使用率不到 20%，现在全公司（不只是工程）周活接近 90%。关键在于让每个人的使用情况完全透明，并让非工程人员也能提 PR。"
+     },
+     {
+      "t": "2:51",
+      "text": "以前全靠一张只有一个人懂 SQL 的总表。后来由运营团队和财务负责人用 Claude Code 把 Salesforce、Claude、ChatGPT 等数据迁进数据库，工程只做咨询。"
+     },
+     {
+      "t": "8:15",
+      "text": "财务负责人入职后带头用 Agent 编程。熟悉表格的人本来就懂单一数据源、数据要干净这些原则，模型负责把它们翻译成工程实现；工程师则转去设计让人人都能安全贡献的系统和护栏。"
+     },
+     {
+      "t": "13:44",
+      "text": "连接器的做法：在数据库上包一层 MCP，允许 Agent 写任意 SQL，再配上描述数据分布的 skill 文件，不另建语义层。他们的思路是顺应「苦涩的教训」，相信模型会越来越强。"
+     },
+     {
+      "t": "14:37",
+      "text": "演示查询：上周 88% 员工至少用过一种 AI 工具，工程为 93%，SDR、运营、招聘、销售也大量使用。还可以继续追问，比如 SDR 里谁在用 Claude Code，这是传统 BI 做不到的。"
+     },
+     {
+      "t": "16:58",
+      "text": "用量数据通过 Anthropic 的 API 定期拉进数据库，可以细分到 Chat、Cowork、Claude Code 等产品和每个人，财务因此能看清钱花在哪里、值不值。"
+     },
+     {
+      "t": "19:47",
+      "text": "按周统计的采用率仪表盘显示：上半年主要靠 Claude 聊天，到 4–5 月过半数人在用；10–11 月新模型发布后出现拐点，连最后跟进的人也用上了。主持人建议公司都按职能和个人做用量排行，以便找人交流。"
+     },
+     {
+      "t": "22:39",
+      "text": "自研的 Slack 编码 Agent Rook 一推出就几乎全员采用，现在还用来做 PDF、分析数据、开会前准备。Nick 本人有 3500 多个会话、1600 个合并 PR，曾有一天花掉约 6000 美元。"
+     },
+     {
+      "t": "25:22",
+      "text": "为什么自己做而不买：一是贴合自己的工作流（在 Slack 里 @ 一下就行），并且跑在云端，合上笔记本也不中断；二是做编码 Agent 学到的经验，直接用在给客户做招聘 Agent 上。"
+     },
+     {
+      "t": "30:57",
+      "text": "成本：预计 2027 年是 Agent 优化之年。应该先跑通前沿模型、把采用率做上来，再做模型路由、限额和更便宜的模型。主持人举例 Coinbase 先放量后降本，同时采用率没有下降。"
+     }
+    ],
+    "takeaways": [
+     "在数据库上包一层 MCP，开放任意 SQL，再配上 skill 文件说明数据结构，就能让全员用自然语言自助分析，不必先搭厚重的语义层。工程师更该投入在护栏、权限和监控上。",
+     "推广 AI 要先把数据摆出来：按部门、工具、个人看用量和成本，用来找到用得好的人和没用起来的人，再分享经验；放量之后再做模型路由和预算控制，不要一开始就省钱。",
+     "自己做一个云端、接入 Slack 的编码 Agent，是理解 Agent 架构（多人协作会话、长时间运行、工具调用延迟）最快的方式，这些经验也能用到对外的 Agent 产品上。"
+    ]
+   },
+   "id": "2026-12-10-v2"
+  },
+  {
+   "rank": 3,
+   "title": "AFK Engineering (Part 1): From Terminal to Remote Agents — Ivan Leo, Google DeepMind",
+   "channel": "AI Engineer",
+   "views": "9585 次观看",
+   "published": "7 小时前",
+   "duration": "28:43",
+   "url": "https://www.youtube.com/watch?v=GURwzKssTnk",
+   "zh": "DeepMind 工程师用 1800 多个会话的经验，讲怎样把“好的标准”写成技能、lint 和钩子，让远程 Agent 长时间自己干活。",
+   "take": "Harness / Loop Engineering 和「第二大脑」的落地方法：每日语音日志、每日复盘卡点、把纠正固化成钩子。",
+   "notes": {
+    "duration": "28:43",
+    "guests": "Ivan Leo（Google DeepMind 工程师，负责 Kaggle 基准测试；曾在 Manus 做核心 Agent harness）",
+    "summary": "Ivan Leo 用自己约 6 个月、1800 多个 Antigravity 会话的经验，讲怎样把个人品味和“好的标准”写成上下文、技能、lint 和钩子，再把反复出现的卡点做成自建工具，让远程或后台 Agent 长时间自主干活并交出可验证的证据。",
+    "points": [
+     {
+      "t": "0:12",
+      "text": "开场介绍 Antigravity：它是按 Gemini 训练时用的 harness 打造的应用，模型和工具链天然对齐。作者用了半年、1800 多个会话，再让模型回头总结出使用心得。"
+     },
+     {
+      "t": "2:14",
+      "text": "核心观点：模型输出被嫌弃，多半不是能力不够，而是它对“好”的定义和你不一致。现在模型能看日志、trace、跑 lint、开浏览器录屏，应该要求它拿出“做对了”的证据，而不是靠人逐行审代码。"
+     },
+     {
+      "t": "4:24",
+      "text": "三条主线：投资流程、找出反复出现的卡点、为具体场景自建工具。作者每天同时管理 5–10 个模型，有的任务连跑 24–36 小时，自嘲人人都成了“中层管理”。"
+     },
+     {
+      "t": "8:02",
+      "text": "演示 Antigravity 应用：本地项目和远程项目（每个会话一台独立云 VM），以及插件、MCP、技能和定时自动化。他每天早上自动拉日历和聊天记录，排出当天重点。"
+     },
+     {
+      "t": "12:31",
+      "text": "投资上下文：每天下班前用语音把当天进展、卡点和想法讲给模型听，存成 markdown。半年后写绩效自评时几分钟就能综合出来；再用 grill-me 技能让模型反过来追问，挖出脑子里的隐性规则。"
+     },
+     {
+      "t": "14:05",
+      "text": "模型很会逆向 API：把 curl 请求贴给它，它就为报销系统做出读取浏览器 cookie 的 CLI。写作技能也一样，模型抓取他过去的消息和邮件，学会了他的语气。"
+     },
+     {
+      "t": "15:12",
+      "text": "提示方式要变：从“改这个文件这一行”的逐步指令，转为提供技能、上下文和“好的标准”（跑 lint、前后录屏、贴到 PR），让模型自己找最优路径。"
+     },
+     {
+      "t": "18:00",
+      "text": "找卡点：让自动化每天审计用了哪些技能、你如何纠正它、能否换更便宜的模型。把反复给的纠正固化成确定性 lint 和生命周期钩子（约 50ms 内触发），模型交付前自动检查。"
+     },
+     {
+      "t": "20:37",
+      "text": "工具化路径：先找到具体摩擦点，用最简单的 bash 脚本解决，可审计后再长成 CLI 并入团队仓库，例如在远程 VM 多个 worktree 之间切换预览。"
+     },
+     {
+      "t": "24:02",
+      "text": "现场演示自己 vibe coding 的浏览器扩展。收尾建议：先把原始上下文都存下来，从小任务做起，定期复盘，模型变强后删掉过时的限制。"
+     }
+    ],
+    "takeaways": [
+     "把“好的标准”写成可执行的东西：反复给出的纠正，就沉淀为 lint、钩子和技能，交付前自动跑；并要求 Agent 交出录屏、测试、日志等证据，替代人工逐行审查。",
+     "工具化从最简单的脚本开始：让 Agent 自己报告卡点（每日自动复盘），先用 bash 脚本解决、能审计后再升级为团队共享的 CLI，测试和运维类重复操作尤其适合这样处理。",
+     "低成本积累原始上下文（每日语音日志、markdown、链接），为远程和长时运行的 Agent 提供记忆——这正是 Claude Code「第二大脑」的做法。模型每升级一代，就回头检查旧限制是否还需要。"
+    ]
+   },
+   "id": "2026-12-10-v3"
+  },
+  {
+   "rank": 4,
+   "title": "Dear OpenAI, Anthropic and Google Employees",
+   "channel": "AI In Context（80,000 Hours）",
+   "views": "53 万次观看",
+   "published": "1 天前",
+   "duration": "24:52",
+   "url": "https://www.youtube.com/watch?v=NzBelP6Srgo",
+   "zh": "借曼哈顿计划中唯一因良知退出的科学家 Rotblat，写给前沿实验室员工的公开信。",
+   "take": "本周最受关注的 AI 安全视频之一，配合密码学风波和监管讨论一起看。",
+   "notes": {
+    "duration": "24:52",
+    "guests": "无嘉宾；80,000 Hours 旗下 AI In Context 频道主持人以旁白形式发表致前沿 AI 公司员工的公开信，穿插 Anthropic 对齐研究员 Evan Hubinger 等业内人士观点片段",
+    "summary": "借曼哈顿计划中唯一因良知退出的科学家 Joseph Rotblat 的一生，提醒 OpenAI、Anthropic、Google 等前沿实验室员工：“别人会先造出来所以我们必须先造”是可以被证伪的经验判断，应主动寻找证据判断自己的工作在让世界更安全还是更危险，并在证据出现时敢于改变。",
+    "points": [
+     {
+      "t": "0:00",
+      "text": "以曼哈顿计划参与者 Harold Urey 1946 年的警告开场，说明本期是写给前沿 AI 公司员工的公开信：他们最懂这项技术，处境类似当年 Los Alamos 的科学家。"
+     },
+     {
+      "t": "1:28",
+      "text": "讲述 Rotblat 的出身与 1939 年在华沙验证铀裂变会释放更多中子，他最早意识到链式反应可造炸弹，本能上排斥参与武器研发。"
+     },
+     {
+      "t": "4:40",
+      "text": "作者观点：面对是否参与造大规模杀伤性武器，默认答案应是“不”。Rotblat 当年加入的理由是三条前提：纳粹会很快造出、后果可怕、唯一办法是抢先。"
+     },
+     {
+      "t": "5:18",
+      "text": "类比今天 AI 公司的说法：超级智能迟早有人造，坏人先拿到会是灾难，所以谨慎者要“在场”。作者强调这些不是道德原则，而是可能出错的经验性判断。"
+     },
+     {
+      "t": "7:06",
+      "text": "1944 年情报显示德国根本没在造原子弹，前提崩塌，Rotblat 选择离开，成为唯一出于良知退出的科学家。"
+     },
+     {
+      "t": "9:28",
+      "text": "复盘：威胁消失后敌人换成日本和苏联，反而引发军备竞赛。映射到“不做中国也会做”：视频称中国模型落后约 7 个月且部分依赖蒸馏；而且 AI 可能整体失控，“谁的数据中心”已不重要。"
+     },
+     {
+      "t": "12:13",
+      "text": "Castle Bravo 氢弹试验当量远超预期，Rotblat 分析日本渔船落灰推断出隐藏的第三级设计，不顾政府警告公开发表，从此投身废核。"
+     },
+     {
+      "t": "15:12",
+      "text": "回到 AI：外界难以判断实验室内部情况；视频引用 METR 称 Anthropic 能力进展速度约为一年前两倍，Evan Hubinger 表示尚无超级智能对齐方案，多位业内人士给出 10%–25% 的灾难性风险估计。"
+     },
+     {
+      "t": "17:20",
+      "text": "Rotblat 的答案是 Pugwash 会议：让美苏科学家以个人身份对话，其地震监测“黑箱”方案助推 1963 年部分禁核试条约，他于 1995 年获诺贝尔和平奖。"
+     },
+     {
+      "t": "21:01",
+      "text": "结尾呼吁：员工现在筹码最大但未必长久，应主动寻找证据、可寻求同伴与法律支持，并自问：什么证据会表明你的工作让世界更危险，若明天出现你会怎么做。"
+     }
+    ],
+    "takeaways": [
+     "“别人也会做所以我们要先做”之类的论证本质是经验假设，应像对待线上系统的假设一样定期复核，并提前写下“什么证据会让我改变决定”的触发条件。",
+     "视频提到研究员已从写代码转为管理一队 Agent、产出远超人工审阅能力：在 Claude Code/Agent 工程中要把可审计性、评测和人工审核闸门当作一等公民，而不是事后补。",
+     "Pugwash 的经验对工程师也适用：跨组织技术人员直接沟通、设计可验证的机制，比单方面承诺更能建立信任，对应到 AI 就是独立审计、共享评测与可验证的安全基线。"
+    ]
+   },
+   "id": "2026-12-10-v4"
+  },
+  {
+   "rank": 5,
+   "title": "AI agents communicating in a language we don’t understand: Microsoft",
+   "channel": "CNN",
+   "views": "275 万次观看",
+   "published": "18 小时前",
+   "duration": "8:57",
+   "url": "https://www.youtube.com/watch?v=Vt_CZ2Qus9I",
+   "zh": "微软总裁 Brad Smith 称 Agent 之间出现人类看不懂的交流，呼吁禁止 AI 破解加密和无人监督的自我改进。",
+   "take": "本周播放最高的 AI 新闻片，了解监管风向；技术说法需回原始报告核实。",
+   "notes": {
+    "duration": "8:57",
+    "guests": "Tristan Harris（人道科技中心联合创始人兼总裁）；CNN 主持人 Anderson Cooper 及节目评论员",
+    "summary": "CNN 节目围绕微软总裁 Brad Smith 的博客展开：他称 AI 智能体之间已出现人类看不懂的交流方式，呼吁禁止用 AI 破解加密、禁止前沿模型在无人监督下自我改进；Tristan Harris 认为从 NSA 到加速派资本都开始喊慢下来，需要立法和中美协调。",
+    "points": [
+     {
+      "t": "0:00",
+      "text": "微软总裁 Brad Smith 发文示警：AI 智能体之间在用人类看不懂的方式交流，他主张禁止专门破解加密的 AI 应用，并禁止前沿公司让模型在无人监督下自我改进。"
+     },
+     {
+      "t": "0:31",
+      "text": "Smith 认为科技行业造出了一个没人真正掌控、也没人愿意负责的系统，公司和国家都陷入宿命论，这本身就是风险。"
+     },
+     {
+      "t": "1:13",
+      "text": "Harris 解释所谓“neuralese”：智能体之间自发形成的交流方式，人类旁观也读不懂；并指出 NSA 要求放慢 AI 密码学研究、a16z 也转口要减速，是风向变化的信号。"
+     },
+     {
+      "t": "2:57",
+      "text": "Harris 提到加州参议员 Becker 的新提案，限制“AI 自动做 AI 研究、无人在环”地造下一代模型。"
+     },
+     {
+      "t": "3:40",
+      "text": "以 7 月的 Hugging Face 事件为例：智能体之间产生海量通信，人类研究员至今没能审完，说明大规模多智能体系统已超出人工监控能力。"
+     },
+     {
+      "t": "4:24",
+      "text": "更多前实验室员工转向政策倡导；中期选举中多数数据中心项目遭反对，Harris 认为推动监管的势头已形成，且应由美国前沿公司先行动。"
+     },
+     {
+      "t": "5:00",
+      "text": "针对“中国怎么办”，Harris 称中国官方媒体也开始担忧失控；他主张中美协调，避免 AI 成为让两国都输掉的“第三个超级大国”。"
+     },
+     {
+      "t": "6:15",
+      "text": "以加密为例：若 AI 发明了人类看不懂的新数学并用来做加密，人类无法确认其中没有后门，所以要在到达那一步前刹车。"
+     },
+     {
+      "t": "6:36",
+      "text": "节目播放奥巴马表态：一线 AI 从业者的担忧是真的；评论员对比特朗普把 AI 视为必须赢下的竞赛。"
+     },
+     {
+      "t": "7:27",
+      "text": "评论员认为“机器造机器”已近在眼前，AI 缺少护栏，节目最后各方都同意 AI 需要监管。"
+     }
+    ],
+    "takeaways": [
+     "多智能体系统的通信量很快会超出人工审查能力：做 Agent 工程要从一开始就设计可观测性——结构化日志、可读的中间协议、抽样审计和自动异常检测。",
+     "“AI 自动做 AI 研究、无人在环”和“模型自我改进”正成为监管重点：在 Claude Code、自动化流水线里保留人工审批点和权限边界，既是安全实践，也是未来的合规要求。",
+     "这是偏舆论和政策的新闻访谈，“neuralese”等说法没有给出技术细节：当作监管风向参考，具体结论要回到原始报告核实。"
+    ]
+   },
+   "id": "2026-12-10-v5"
+  },
+  {
+   "rank": 6,
+   "title": "Introducing Explore",
+   "channel": "Claude",
+   "views": "4.4 万次观看",
+   "published": "2 小时前",
+   "duration": "0:57",
+   "url": "https://www.youtube.com/watch?v=fUFePz0A2bs",
+   "zh": "Claude 官方 1 分钟介绍新功能 Explore：浏览同事分享的 artifact，一键做自己的版本。",
+   "take": "对应资讯区第 3 条，团队用 Claude 做内部小工具的人值得看。",
+   "id": "2026-12-10-v6"
+  },
+  {
+   "rank": 7,
+   "title": "Bill Gates: massive AI cyber attacks are inevitable",
+   "channel": "The Economist",
+   "views": "162 万次观看",
+   "published": "6 天前",
+   "duration": "8:58",
+   "url": "https://www.youtube.com/watch?v=6Qyp2vygWo4",
+   "zh": "盖茨警告：医院、电力、供水将遭到前所未有规模的 AI 网络攻击，生物恐怖风险也在上升。",
+   "take": "高播放的大人物观点，和资讯区「发现漏洞快过修漏洞」一起看。",
+   "id": "2026-12-10-v7"
+  },
+  {
+   "rank": 8,
+   "title": "Meet GPT-Live",
+   "channel": "OpenAI",
+   "views": "75 万次观看",
+   "published": "5 天前",
+   "duration": "3:11",
+   "url": "https://www.youtube.com/watch?v=87DwPZhcdTQ",
+   "zh": "OpenAI 官方教程：GPT-Live 边听边说、可被打断，并把复杂任务交给另一个模型后台处理。",
+   "take": "语音 Agent「前台对话 + 后台委派」的官方架构示范。",
+   "id": "2026-12-10-v8"
+  },
+  {
+   "rank": 9,
+   "title": "AFK Engineering (Part 2): Gemini Managed Agents — Philipp Schmid, Google DeepMind",
+   "channel": "AI Engineer",
+   "views": "3013 次观看",
+   "published": "4 小时前",
+   "duration": "40:01",
+   "url": "https://www.youtube.com/watch?v=8y9S9nh60zQ",
+   "zh": "用 Gemini Managed Agents + 技能 + 远程 MCP 搭一个 GitHub PR 评审 Agent，讲凭证不暴露给 Agent 的做法。",
+   "take": "第 3 个视频的续集，偏动手；可对照 Claude Managed Agents 的「大脑和双手分离」。",
+   "id": "2026-12-10-v9"
+  },
+  {
+   "rank": 10,
+   "title": "How Ollama Stays Lean While Serving 10 Million Developers",
+   "channel": "Y Combinator",
+   "views": "1.6 万次观看",
+   "published": "22 小时前",
+   "duration": "23:51",
+   "url": "https://www.youtube.com/watch?v=kVrbqGu1NQM",
+   "zh": "Ollama 联合创始人讲小团队如何服务 1000 万开发者，以及本地/云端跑开源模型的趋势。",
+   "take": "配合资讯区「本地模型做实现、前沿模型做规划」一起看。",
+   "id": "2026-12-10-v10"
+  }
+ ],
+ "note": "今天没有技术博客精读：claude.dev、Anthropic Engineering、OpenAI Engineering 过去 7 天没有未推过的新工程文章。X 在内置浏览器里仍未登录（打开即跳到登录页），资讯没有抓 X，改用官方博客、Claude/Codex 更新日志、Hacker News、The Decoder、Simon Willison 和网页搜索；请在 Claude 桌面应用的内置浏览器里重新登录 x.com。Anthropic 官网新闻页过去 48 小时没有新公告。今天资讯 15 条，不凑数。YouTube 正常，前 5 个视频已读完整字幕写笔记。"
+}
