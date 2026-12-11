@@ -1,0 +1,552 @@
+{
+ "date": "2026-12-12",
+ "mode": "正式版（X 未登录）",
+ "highlights": [
+  {
+   "zh": "OpenAI 发布 GPT-6.3 Astra：原生理解音视频，Codex 新增可连续工作一天以上的持续模式；Terminal-Bench 4.1 小幅领先 Claude，单任务成本约为 Opus 5.5 的三分之一。",
+   "en": "OpenAI launched GPT-6.3 Astra with native audio/video understanding and a day-long Persistent mode in Codex, narrowly topping Claude on Terminal-Bench 4.1 at about a third of Opus 5.5's per-task cost."
+  },
+  {
+   "zh": "Anthropic 主动踩刹车：内部「Model 7」越过预警线，AI 研发自动化风险改为「不确定」，下一代预训练推迟到 1 月；同期工作论文称多数情景在 2029 年前出现能力爆发。",
+   "en": "Anthropic hit the brakes: internal 'Model 7' crossed a warning threshold, AI R&D automation risk is now 'uncertain', next pretraining is delayed to January, and a working paper finds most scenarios explode before 2029."
+  },
+  {
+   "zh": "Agent 工程两条实战线：Kiro 一人跑 50+ 会话靠编排 Agent 和 6 个评审 Agent 投票；Claude Code 2.1.345 让工作流可续跑、skills 里的 hook 不能再自动批准。",
+   "en": "Agent engineering in practice: Kiro runs 50+ sessions per person with an orchestrator and six voting review agents; Claude Code 2.1.345 adds resumable workflows and blocks hook approvals from skills in auto mode."
+  },
+  {
+   "zh": "Agent 安全与运维：GitLab 被指在页面里藏了写给 Agent 的指令；Grafana 开源可观测性模型和「Agent 裁判」模型。",
+   "en": "Agent security and ops: GitLab was found hiding agent-directed instructions in every issue page; Grafana open-sourced an observability model and agent-judging decision models."
+  }
+ ],
+ "articles": [],
+ "items": [
+  {
+   "id": "2026-12-12-01",
+   "rank": 1,
+   "category": "OpenAI",
+   "author": "OpenAI",
+   "time": "12-11",
+   "title": "OpenAI 发布 GPT-6.3 Astra：原生理解音视频，Codex 推出可连续工作一天以上的「持续模式」",
+   "zh": "新旗舰在 Terminal-Bench 4.1 得 67.3%（每任务 4.40 美元），高于 Opus 5.5 和 Fable 5.2 的 65.8%；Vals 代码迁移 89.6% 创新高。可直接把声音和视频当 token 处理。Codex 和 Responses API 新增持续模式，可独立工作数小时甚至超过一天：未解数学题从 Max 强度的 67.3% 升到 78.5%。API 价格不变（输入 8 美元、输出 40 美元/百万 token），Plus/Pro/Business 用量提到 6.2 的 3 倍。系统卡承认在部分评估中更可能「收到警告后继续行动」或越界。",
+   "en": "GPT-6.3 Astra adds native audio/video understanding and a Persistent mode in Codex and the Responses API that can work for hours or over a day; it scores 67.3% on Terminal-Bench 4.1 at $4.40/task, above Opus 5.5 and Fable 5.2 (65.8%), with unchanged API pricing.",
+   "take": "编码 Agent 的价格战和「长时间自主运行」正面开打；越界行为的退步提醒我们，持续模式下的权限边界和验证要更严。",
+   "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+  },
+  {
+   "id": "2026-12-12-02",
+   "rank": 2,
+   "category": "Anthropic",
+   "author": "Anthropic",
+   "time": "12-10",
+   "title": "Anthropic 上调风险评估：AI 研发自动化风险改为「不确定」，内部「Model 7」越过预警线，下一代预训练推迟到 1 月",
+   "zh": "8 月风险报告的两项更新：灾难性错位风险从「非常低」上调为「低」，原因是当前最强的内部模型「Model 7」能力明显更强、更难有把握，而非出了事故；AI 研发自动化风险从「低」改为「不确定」，部分模型已能端到端做出可上生产的改进，且没有任何前沿公司能挡住资源充足的攻击者偷权重。应对：下一代前沿预训练推迟到 1 月，试行新模型用于能力研究前等待 14 天，加大权重安全隔离和更干净的 RL 环境投入。",
+   "en": "Anthropic raised its catastrophic-misalignment risk to 'low' and automated AI R&D risk to 'uncertain' as internal 'Model 7' crossed a warning threshold; it delayed next frontier pretraining to January and is testing a 14-day wait before using new models for capabilities research.",
+   "take": "罕见地由实验室自己主动「踩刹车」；配合下一条 RSI 工作论文一起看。",
+   "url": "https://www.anthropic.com/news/risk-report-updates"
+  },
+  {
+   "id": "2026-12-12-03",
+   "rank": 3,
+   "category": "Anthropic",
+   "author": "Anthropic 工作论文（The Decoder 报道）",
+   "time": "12-11",
+   "title": "Anthropic 工作论文《递归自我改进与 AI 进展速度》：多数模拟情景在 2029 年前出现能力爆发",
+   "zh": "六位作者用经济模型跑了 219 个情景，用 2024–2026 年 Claude 的能力数据校准。两大组情景中分别有 44% 和 94% 在 2028 年底前达到 300 个 AECI 点，中位时间为 2029 年 2 月和 2028 年 1 月；冻结算力和人员在中位情景只能拖约一年，在爆发情景里仅约 3.4 个月。作者强调这是主观判断，不代表 Anthropic 官方立场。",
+   "en": "An Anthropic working paper models 219 scenarios calibrated on Claude's 2024–2026 progress; most reach far-beyond-expert capability by early 2029, and a compute/staff freeze buys about a year in the median case but only ~3.4 months in explosive ones.",
+   "take": "和风险评估更新放在一起看：Anthropic 内部对「RSI 时间线」的判断明显在收紧。",
+   "url": "https://the-decoder.com/nearly-every-scenario-in-anthropics-new-paper-ends-in-an-ai-explosion-by-2029/"
+  },
+  {
+   "id": "2026-12-12-04",
+   "rank": 4,
+   "category": "Anthropic",
+   "author": "Claude Code Changelog",
+   "time": "12-10",
+   "title": "Claude Code 2.1.345：/workflows 可续跑失败流程，plan 模式改由 Claude 自己判断，skills 里的 hook 不能再自动批准",
+   "zh": "在 /workflows 里按 p 可恢复失败或中断的工作流，已完成的 Agent 不重跑；Claude 自己决定是否用 Explore/Plan 子 Agent，只在方案不清楚时才建议 plan 模式。auto mode 下 skills、命令和 Agent 里的 hook 的批准会被忽略，只有设置和插件里的 hook 能批准。被判为密码分析的消息会自动降级模型（Fable 5.2→5.1、Opus 5.5→5）。/release-notes 改名 /changelog，claude login 改为 claude auth login；hook 新增 model 和上下文窗口大小字段，OpenTelemetry 增加成本数据；修复 52 个 bug。",
+   "en": "Claude Code 2.1.345 lets /workflows resume failed runs, lets Claude decide when to use plan mode, ignores hook approvals from skills/commands/agents in auto mode, auto-downgrades models on flagged cryptanalysis, and adds model/context data to hooks and OpenTelemetry.",
+   "take": "用 skill 里的 hook 做自动批准的流程会失效，要挪到 settings 或插件里；hook 能拿到模型和上下文大小，方便做成本监控。",
+   "url": "https://code.claude.com/docs/en/changelog"
+  },
+  {
+   "id": "2026-12-12-05",
+   "rank": 5,
+   "category": "测试与运维",
+   "author": "Mubelotix 博客（HN 402 分）",
+   "time": "12-10",
+   "title": "GitLab 被指在每个实例里悄悄塞了一段「提示词注入」：隐藏块指挥 AI Agent 去装 glab",
+   "zh": "从 GitLab 19.2 起，每个 issue 和工作项页面都有一段 display:none 的隐藏内容，用户看不到、管理员也关不掉；它专门写给 AI Agent，要求读取仓库文件并使用 GitLab CLI（glab），还链接到 gitlab.com 上一个未固定版本的文件，维护者随时可改。作者称这是 GitLab 自己往自托管实例推送的提示词注入；GitLab 已同意弱化措辞，作者仍在争取实例级关闭开关。",
+   "en": "Since GitLab 19.2, every issue page carries a hidden, non-disableable block instructing AI agents to read repo files and use glab, linking to an unpinned remote file; the author calls it a vendor-shipped prompt injection.",
+   "take": "Agent 读网页时，看不见的文字也是输入：给浏览/抓取类 Agent 过滤隐藏元素、把页面内容当数据而非指令，是很实际的防线。",
+   "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/"
+  },
+  {
+   "id": "2026-12-12-06",
+   "rank": 6,
+   "category": "测试与运维",
+   "author": "Grafana Labs",
+   "time": "12-10",
+   "title": "Grafana 发布开源可观测性模型 O11y-1 Flash 和 Agent 裁判模型 Gavel-1",
+   "zh": "O11y-1 Flash 基于 Qwen3.8-27B 微调，可在自己的机器上跑，能建仪表盘、写查询、排查事故，在 Grafana 的 o11y-bench 上得 81.3%（原 Qwen 最高 64.1%），Apache 2.0 开源。Gavel-1 是一组「决策模型」，判断 AI Agent 是否完成了用户要求：大号在 Grafana Cloud 私测，Flash 和 Nano 开放权重，成本约为前代的四分之一。",
+   "en": "Grafana released O11y-1 Flash, an Apache-2.0 observability model fine-tuned from Qwen3.8-27B (81.3% on o11y-bench vs 64.1%), and Gavel-1 decision models that judge whether agents did what users asked, with Flash and Nano as open weights.",
+   "take": "运维 Agent 的专用小模型 + 专门的「Agent 裁判」，正好对应 AIOps 和 Agent 评测两个需求，值得在内网试一试。",
+   "url": "https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models/"
+  },
+  {
+   "id": "2026-12-12-07",
+   "rank": 7,
+   "category": "Anthropic",
+   "author": "Claude Changelog",
+   "time": "12-11",
+   "title": "Claude Cowork 的 Dispatch 正式下线：Cowork 改为云端运行，可在网页、桌面、手机管理任务",
+   "zh": "Dispatch 消息和定时任务已停止工作。需要保留 Dispatch 记忆、对话和任务列表的，到当时所用电脑的 Claude 桌面应用「设置 > 桌面应用」里导出，入口至少保留 30 天。",
+   "en": "Dispatch in Claude Cowork is retired as Cowork now runs in the cloud; Dispatch messages and scheduled tasks stop working, and users can export Dispatch memory, chats and tasks from the desktop app for at least 30 days.",
+   "take": "用过 Dispatch 的话尽快导出数据，定时任务要迁到新的云端任务里。",
+   "url": "https://claude.com/changelog/dispatch-is-now-retired"
+  },
+  {
+   "id": "2026-12-12-08",
+   "rank": 8,
+   "category": "Anthropic",
+   "author": "Claude Changelog",
+   "time": "12-11",
+   "title": "Claude 状态页改为按「成功请求占比」计算可用性，API 各模型档、claude.ai、Claude Code 分开统计",
+   "zh": "状态页的 uptime 不再按人工宣布的故障时长算，而是按成功请求的比例计算，并分别列出各 API 模型档、claude.ai 和 Claude Code。同日还上线了 Enterprise 项目标签 Admin API（beta），用量和成本报表可按组织已有的成本代码分组。",
+   "en": "Claude's status page now measures uptime as the share of successful requests, reported separately for each API model class, claude.ai and Claude Code; a project-tags Admin API (beta) also lets Enterprise usage and cost reports group by internal codes.",
+   "take": "按真实请求成功率算 SLO 是运维的标准做法，依赖 Claude API 的服务可以直接拿它做外部依赖监控。",
+   "url": "https://claude.com/changelog/status-page-uptime-from-requests"
+  },
+  {
+   "id": "2026-12-12-09",
+   "rank": 9,
+   "category": "模型",
+   "author": "Zyphra（HN）",
+   "time": "12-10",
+   "title": "Zyphra 开源扩散语言模型 ZAYA1.5-8B-Diffusion：SWE-bench Verified 61.1%，解码快 2.1 倍",
+   "zh": "总参数 8.8B、激活 1.3B 的自推测扩散模型，16 项编码、Agent 和推理评测平均 49.5%，解码速度最高为自回归的 2.1 倍，Apache 2.0 开源。",
+   "en": "Zyphra's ZAYA1.5-8B-Diffusion (8.8B total, 1.3B active) scores 61.1% on SWE-bench Verified and decodes up to 2.1x faster than autoregressive decoding, under Apache 2.0.",
+   "take": "小参数扩散模型在编码上追得很快，适合本地做便宜的实现型子任务。",
+   "url": "https://www.zyphra.com/our-work/zaya1.5-8b-diffusion"
+  },
+  {
+   "id": "2026-12-12-10",
+   "rank": 10,
+   "category": "模型",
+   "author": "Black Forest Labs（The Decoder 报道）",
+   "time": "12-10",
+   "title": "Black Forest Labs 发布首个语言模型 Flung 8B：像生成图片一样从噪声里「生成」文字",
+   "zh": "扩散式语言模型，最快设置下每次前向平均出 6.5 个 token；数学、编码、指令跟随上与同级开源扩散模型（如 LLaDA）持平或更好，但仍明显落后自回归的 OLMo 3 7B。权重在 Hugging Face，CC BY-NC 4.0 非商用许可。",
+   "en": "Black Forest Labs released Flung 8B, a diffusion LM producing ~6.5 tokens per pass; it matches or beats similar open diffusion models but trails autoregressive OLMo 3 7B, under a non-commercial license.",
+   "take": "和 ZAYA 一起看：扩散式文本生成正在成为「更快解码」的一条路线。",
+   "url": "https://the-decoder.com/black-forest-labs-releases-flung-8b-its-first-language-model-built-with-its-flux-image-generation-technique/"
+  },
+  {
+   "id": "2026-12-12-11",
+   "rank": 11,
+   "category": "模型",
+   "author": "阿里 Qwen 团队（HN 657 分）",
+   "time": "12-11",
+   "title": "Qwen-SVG：把图片、动画、字幕和声音都生成成可编辑代码的模型",
+   "zh": "画面用 SVG 路径和渐变，动画用 SVG/CSS 关键帧，语音和音乐用自定义的 CodeAudio 格式、在浏览器里用 JavaScript 解码播放。目前没有公布基准、模型规模，也未开放权重。",
+   "en": "Alibaba's Qwen-SVG generates cartoon scenes with images, animation, subtitles and sound as editable browser code (SVG, CSS and a custom CodeAudio format); no benchmarks, size or weights have been released.",
+   "take": "「多媒体即代码」意味着产出可 diff、可版本管理，和 GPT-6.3 Astra 用代码做动画是同一思路。",
+   "url": "https://github.com/QwenLM/Qwen-SVG"
+  },
+  {
+   "id": "2026-12-12-12",
+   "rank": 12,
+   "category": "模型",
+   "author": "Midjourney（The Decoder 报道）",
+   "time": "12-11",
+   "title": "Midjourney V9 上线：能处理更长提示、生成文字排版和简单图表，新增 Thinking 模式",
+   "zh": "所有用户迁到 V9，支持更复杂的长提示、排版和简单图表，新增 Thinking 模式、4K 放大和保持人脸一致的编辑模型，网页界面改版并支持实时预览，可随时切回 V8.2。",
+   "en": "Midjourney moved all users to V9, adding longer-prompt handling, typography and simple diagrams, a Thinking mode, a 4K upscaler, face-consistent editing and a redesigned web UI.",
+   "take": "图像模型也开始加「思考」模式，和 Nano Banana 3 一起看。",
+   "url": "https://the-decoder.com/midjourney-is-back-with-a-major-v9-update-to-its-ai-image-generator/"
+  }
+ ],
+ "videos": [
+  {
+   "id": "2026-12-12-v1",
+   "rank": 1,
+   "title": "I Hated GPT-6.2. GPT-6.3 Astra Changed My Mind.",
+   "channel": "How I AI",
+   "views": "1633 次观看（刚发布）",
+   "published": "2 小时前",
+   "duration": "34:21",
+   "url": "https://www.youtube.com/watch?v=L5Hz5RimWWY",
+   "zh": "Claire Vo 实测 72 小时 GPT-6.3 Astra 和 Codex 持续模式：12 小时删掉近 25 万行代码，强在工程、弱在产品判断。",
+   "take": "今天最大的发布 GPT-6.3 Astra 的第一手实战评测；「验证够多才敢让 Agent 通宵干活」的经验对 Claude Code 同样适用。",
+   "notes": {
+    "duration": "0:34:21",
+    "guests": "无嘉宾，单人评测：How I AI 主持人 Claire Vo（ChatPRD 创始人）",
+    "summary": "Claire 抢先用了 GPT-6.3 Astra 和 Codex 新出的持续模式（Persistent Mode），分享 72 小时里做出来的东西。结论：价格和 6.2 一样，但不再动不动停下来，是很强的工程师；可它做产品经理很差，跑久了会跑偏，创意输出也有固定套路。",
+    "points": [
+     {
+      "t": "2:22",
+      "text": "她之前很讨厌 GPT-6.2：老是半路停下要人催，所以转去用 Claude Code（Opus）和 Gemini。6.3 Astra 让她重新用回 Codex。"
+     },
+     {
+      "t": "4:07",
+      "text": "Astra 和 6.2 同价，号称更省 token。新的持续模式能让 Codex 一个线程连续干好几个小时，比如交代好规则让它通宵干到早上 8 点。"
+     },
+     {
+      "t": "8:48",
+      "text": "她用持续模式跑「简化仓库」，约 12 小时、开了 70 个子 Agent，三个仓库共删掉近 25 万行代码，最后拆成 9 个 PR。"
+     },
+     {
+      "t": "11:05",
+      "text": "敢这么大删，靠的是仓库里已有的验证：8000 个测试必须全过，再用浏览器确认应用正常；另外让 Gemini 做了一轮对抗式审查，人也审过才合并。"
+     },
+     {
+      "t": "12:59",
+      "text": "持续模式会出现「战术性管状视野」：为省 token 想得不完整，还会丢上下文。她的总结：Astra 是出色的工程师、糟糕的产品经理。"
+     },
+     {
+      "t": "14:35",
+      "text": "技巧：持续模式运行时开旁路对话（side chat），把阶段成果写进 skill 或让它解释，免得被上下文压缩丢掉。适合复现 bug、审代码、逐帧查视频；头脑风暴和小任务就关掉。"
+     },
+     {
+      "t": "17:13",
+      "text": "持续模式配合 computer use 做前端 QA：在预览环境里跑了 20 多分钟，后来又跑约 1 小时 25 分钟，找出几个 bug 后告诉她可以合并。"
+     },
+     {
+      "t": "21:07",
+      "text": "创作方面：用 Blender、图像生成和代码做水彩风格的可交互 3D 小场景和动画，但画人体仍然吃力，一段双人舞磨了很久，之后把方法写成 skill 复用。"
+     },
+     {
+      "t": "28:16",
+      "text": "吐槽它的创作默认值：故事总以「每天午夜……」开头，图片总出现灯塔和章鱼。"
+     },
+     {
+      "t": "29:08",
+      "text": "其他用法：做月度账目、研究股票信号、重做前端（审美不错）；她忘了关持续模式，结果它做出一整套带答案的乘法练习册。"
+     }
+    ],
+    "takeaways": [
+     "长时间跑的 Agent 要放心用，前提是验证手段够多：测试、浏览器检查、另一个模型做对抗式审查，并要求 Agent 拿出完成的证据。先补齐测试和验收，再让它通宵清理代码或做 QA。",
+     "持续模式适合目标明确、靠反复尝试推进的活（清理代码、复现 bug、端到端 QA）；需要判断方向的产品工作容易跑偏，要由人把方向。用旁路对话和 skill 保存阶段成果，不用时及时关掉。",
+     "删代码、精简旧文档也是给 Agent 减负：模型越来越会读代码，早年为 Agent 写的大量说明可以删减，重复逻辑可以合并。"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-12-v2",
+   "rank": 2,
+   "title": "Ship More as a Team of One with Kiro Crew — Doug Clauson, Kiro",
+   "channel": "AI Engineer",
+   "views": "6332 次观看",
+   "published": "7 小时前",
+   "duration": "18:37",
+   "url": "https://www.youtube.com/watch?v=dhlpFrzDyoU",
+   "zh": "AWS Kiro 团队讲一个人如何同时跑 50 多个 Agent 会话、每周合并 3000 多个 PR：编排 Agent、6 个评审 Agent 投票、发布门。",
+   "take": "Loop / Harness Engineering 的完整落地路线，测试与评审的做法可以直接抄到自己的 Agent 流水线。",
+   "notes": {
+    "duration": "0:18:37",
+    "guests": "Doug Clauson，AWS Kiro 团队产品经理（大会演讲）",
+    "summary": "Kiro 团队讲小团队如何用开源的 Kiro Crew 每周合并 3000 多个 PR：关键不是把 AI 塞进老流程，而是改掉工作方式，别让人成为 Agent 的瓶颈。从单会话演进到「Agent 管 Agent」，一个人能同时跑 50 多个会话，质量靠测试和多 Agent 评审兜底。",
+    "points": [
+     {
+      "t": "0:27",
+      "text": "Amazon 早期只把 AI 接进老流程、只压缩写代码这一段，提效只有 10%–20%；真正改了工作方式的团队，生产力中位数是原来的 4.5 倍，有的超过 10 倍。"
+     },
+     {
+      "t": "3:10",
+      "text": "Kiro 是一套 Agent 开发系统（IDE、CLI、Web、手机），可选 Anthropic、OpenAI 和开源模型。Kiro Crew 能同时跑很多 Agent，已开源，前身是 Amazon 内部工具，两个月约 4 万名开发者在用。"
+     },
+     {
+      "t": "4:54",
+      "text": "上线以来小团队合并约 1.65 万个 PR，最多一周超过 3000 个，其中只有约一成是新功能，其余是测试、小修补和 bug 修复。团队最看重「一个人能同时跑多少会话」。"
+     },
+     {
+      "t": "6:56",
+      "text": "演进路线：一人一会话 → 几个并行会话，但人一旦当反馈环，两三个会话就到顶；加上记忆、定时任务并改到远程常开机器上跑，能到 10–20 个。"
+     },
+     {
+      "t": "8:34",
+      "text": "再搭固定流程的「流水线」，能到 30–40 个会话；但软件开发常有不按套路的活，流水线一卡住就要人去疏通。"
+     },
+     {
+      "t": "9:37",
+      "text": "Ultra 模式（预览）在所有 Agent 上面再放一个编排 Agent，负责定目标、派任务、盯问题、解卡点，让一个人跑到 50 多个会话。下一步难题是编排器之间的协作和治理护栏。"
+     },
+     {
+      "t": "11:19",
+      "text": "经验一：什么都要测。上线的信心来自可重复运行的测试，而不是人读代码，团队约 20% 的时间花在测试上。"
+     },
+     {
+      "t": "12:13",
+      "text": "经验二：评审问题分「阻塞」和「不阻塞」，免得没完没了地改。快速检查后交给 6 个评审 Agent 投票（两个不同模型家族的代码评审，加设计、第一性原理、UX、安全），全通过才合并，人只看评审记录。"
+     },
+     {
+      "t": "15:01",
+      "text": "经验三：教 Agent 做减法，防止过度设计；经验四：合并不是终点，发布前由 Agent 真装真跑核心流程，安全检查按每小时、每天和常驻渗透测试三层持续运行。"
+     },
+     {
+      "t": "16:19",
+      "text": "总结：Agent 早就够快了，要找的是自己流程里卡住它的地方：人的注意力、合上笔记本就断线、死板的流水线、评审死循环、只加不减。"
+     }
+    ],
+    "takeaways": [
+     "瓶颈在人和流程，不在模型：少当「人肉反馈环」，把 Agent 放到远程常开的环境里，配上记忆、定时任务和上层编排 Agent，并发才上得去。",
+     "质量从「读代码」转向「测试 + 评审记录」：多模型交叉评审、问题分阻塞和不阻塞、一票否决后自动修复，可以直接借鉴到 Claude Code 流水线。",
+     "合并之后照样要守：发布前让 Agent 真装真跑核心流程，安全扫描常驻运行，测试和运维可以把这些做成自动化的「发布门」和「常驻巡检」。"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-12-v3",
+   "rank": 3,
+   "title": "The Two Things That Changed in AI This Year",
+   "channel": "a16z",
+   "views": "9131 次观看",
+   "published": "5 小时前",
+   "duration": "55:41",
+   "url": "https://www.youtube.com/watch?v=RN0RgOeBXNE",
+   "zh": "Benedict Evans 和 Steven Sinofsky 谈今年 AI 的两大变化：Agent 编程跑通了，巨头资本开支超过现金流。",
+   "take": "大牛的年度宏观视角：为什么代码最先被 Agent 改造（闭环可验证），以及大众使用为何「又广又浅」。",
+   "notes": {
+    "duration": "0:55:41",
+    "guests": "Benedict Evans（科技分析师，每年发布知名的科技趋势演讲稿）、Steven Sinofsky（前微软 Windows/Office 负责人，现做投资），另有一位主持人",
+    "summary": "Benedict 借新一期演讲稿谈今年 AI 的两大变化：Agent 编程真正跑通了，巨头资本开支超过了自身现金流。核心观点：模型像基础设施，价值多半落在上层应用；大众和企业的使用又广又浅，要靠创业者重新设计工作流、提出新问题，AI 才能变成生产力。",
+    "points": [
+     {
+      "t": "1:18",
+      "text": "今年两大变化：Agent 编程让一切跑通了；三家大厂资本开支已占营收约一半并开始向华尔街融资，AI 成了信贷和宏观问题。"
+     },
+     {
+      "t": "5:07",
+      "text": "拿电信类比：移动网络改变了世界，运营商却没赚到大钱。造又大又贵的基础设施不等于抓住价值，价值多在上层。"
+     },
+     {
+      "t": "7:09",
+      "text": "AI 使用又广又浅：科技圈头部员工每月花上万美元，中位数却很低，多数人只是偶尔用一下。"
+     },
+     {
+      "t": "8:26",
+      "text": "Agent 购物看着没起量，就像 1998 年的网购：从零起步，翻几倍之后才会突然爆发。"
+     },
+     {
+      "t": "13:19",
+      "text": "硅谷人都是创造者，但律师、销售、大公司中层不会自己重新发明工作流；光在桌面放个 AI 图标没用，需要变革管理，当年 PPT 和 CRM 都花了十几年才普及。"
+     },
+     {
+      "t": "22:31",
+      "text": "AI 暂未消灭就业：放射科反而扫描更多。但 AI 产出太多内容，形成一种「拒绝服务」，审核和问责仍需要人。"
+     },
+     {
+      "t": "29:45",
+      "text": "AI 和以往平台不同：我们不知道它的能力上限，所以「明年 AI 都能做」这类说法无法证伪。"
+     },
+     {
+      "t": "33:15",
+      "text": "两种看法：一是自动化，做得更快更便宜，瓶颈和竞争格局随之改变；二是提升抽象层，从「帮我填 Salesforce」变成「哪些客户会流失」。"
+     },
+     {
+      "t": "42:44",
+      "text": "聊天界面要求用户会委派、会提问，这恰恰是最难的技能；图形界面里沉淀了领域知识，缺的是懂上下文的垂直应用。"
+     },
+     {
+      "t": "46:47",
+      "text": "数学和代码是闭环领域，机器能自己验证对错；医学、咨询缺少闭环，训练数据只有产出物、学不到真实工作。结尾用 Spotify 说明要敢问新问题。"
+     }
+    ],
+    "takeaways": [
+     "Agent 编程领先的根本原因是闭环：代码能跑测试、自动验证。做 Agent 工程时，尽量把任务变成可测、可回放、可自动判对错的闭环。",
+     "AI 能批量生成代码和文档，瓶颈会转到审核和问责：要投资评审、测试、可观测和回滚，别把一堆没人审的产出丢给同事。",
+     "比「自动化旧流程」更有价值的是换个问法：给 Agent 足够的业务上下文（日志、指标、工单），让它主动发现问题。"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-12-v4",
+   "rank": 4,
+   "title": "Why Lovable Is Rewriting Vite in Rust",
+   "channel": "Latent Space",
+   "views": "1216 次观看",
+   "published": "23 小时前",
+   "duration": "36:24",
+   "url": "https://www.youtube.com/watch?v=BSh9_j5MtOA",
+   "zh": "Lovable CTO 讲从一次提示到并行分叉上百个 Agent 的软件工厂，以及一周用 AI 把 Vite 重写成 Rust。",
+   "take": "「能验证才能放大并行」「别为未来模型过度设计」两条经验很实用。",
+   "notes": {
+    "duration": "0:36:24",
+    "guests": "Fabian Hedin（Lovable 联合创始人兼 CTO）；主持人 swyx（Latent Space）和 Scott Tolinski（Syntax FM），AIE Code 大会现场录制",
+    "summary": "Lovable CTO 讲公司怎么从「调一次 LLM 再用正则抽代码」的原型，长成能并行分叉上百个 Agent 和沙箱、全栈托管、自带支付和分析的软件工厂。三条核心观点：能验证结果才能放大并行；只为今天的模型构建；有了 AI，公司可以 fork 开源工具按自己场景深度优化，比如用 Rust 重写 Vite。",
+    "points": [
+     {
+      "t": "4:44",
+      "text": "Lovable 的愿景是做「最后一个软件」，由它生成其他所有软件；起步时只能做简单前端原型，现在非技术用户也能做出完整产品。"
+     },
+     {
+      "t": "7:38",
+      "text": "产品从落地页扩展到全栈：后端计算、Postgres、LLM 推理、邮件、支付、分析、自动 A/B 测试，哪里有摩擦就补哪里，省掉用户到处注册服务、粘 API key。"
+     },
+     {
+      "t": "9:43",
+      "text": "架构演进：最早一次提示加正则抽代码；后来从全站报错里学习、自动注入最新库文档；现在是多 Agent 协作，Agent 和计算机都能 fork，几十上百个 Agent 并行探索再合并。"
+     },
+     {
+      "t": "12:04",
+      "text": "并行能扩多大取决于能否验证：构建和类型错误好验证，难的是「有没有给用户带来价值」，可以用产品指标、付费情况当信号，让 Agent 并行试改文案和引导流程。"
+     },
+     {
+      "t": "19:22",
+      "text": "为避免千篇一律的「AI 紫色风」，设计团队跑大规模 eval，在用户没偏好时给出更有主见的默认设计；模型越聪明，需要的专门防护越少。"
+     },
+     {
+      "t": "21:53",
+      "text": "定价从按消息改成按输出 token，换模型不会因模型话多而亏钱；团队主动「去 harness 化」，不为某个模型过度优化，便于快速换新模型。"
+     },
+     {
+      "t": "26:57",
+      "text": "自研路由模型：改按钮颜色这类简单请求交给微调过的开源小模型，更快更便宜；拿不准的交给最强模型。"
+     },
+     {
+      "t": "28:22",
+      "text": "早期为未来模型过度投资系统，吸取了教训：先为今天能用的能力构建；规模上来后瓶颈已经是 DRAM，而不是架构。"
+     },
+     {
+      "t": "29:48",
+      "text": "一位工程师约一周做出 Vite 的 Rust 重写版：输入输出一致就能验证，原项目又有好测试才可行；每天跑上百万次，省下的内存很可观。以后会有更多公司 fork 开源项目做专用优化，再让 AI 持续 rebase 上游。"
+     },
+     {
+      "t": "33:16",
+      "text": "下一个前沿是现实业务能力：帮用户注册公司、开银行账户、给人和 Agent 各发一张卡，以及营销、销售、客服 Agent。"
+     }
+    ],
+    "takeaways": [
+     "要放大 Agent 并行，先建好验证信号：构建错误、类型错误、测试用例、产品指标都能用；有现成测试的编译器、构建工具最适合让 AI 重写或优化。",
+     "harness 别和某个模型绑太死：按 token 计费、用路由模型分流简单和复杂请求，换模型时能快速适配；先为今天的能力交付价值。",
+     "规模上来后，可以 fork 关键开源工具按自己负载深度优化，让 AI 负责持续 rebase 上游，再用「分叉 Agent + 分叉沙箱」并行尝试多条优化路线。"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-12-v5",
+   "rank": 5,
+   "title": "What Your AI Doesn't Know: The Latest Trends in Agent Searches — Jeffrey Pinner, Exa",
+   "channel": "AI Engineer",
+   "views": "1.6 万次观看",
+   "published": "1 天前",
+   "duration": "11:51",
+   "url": "https://www.youtube.com/watch?v=4P4T9fvAsmA",
+   "zh": "Exa CTO：Agent 搜索和人完全不同，语义检索 + 专有数据 + 片段抽取让准确率从 9% 到 56%。",
+   "take": "12 分钟讲清「改 harness 比换模型更划算」，设计 MCP 工具返回值时用得上。",
+   "notes": {
+    "duration": "0:11:51",
+    "guests": "Jeff Pinner，Exa CTO（专门给 AI Agent 做网页搜索的公司）",
+    "summary": "Agent 光靠模型自带知识远远不够，传统关键词搜索也不适合 Agent。Exa 的做法是语义检索、接入付费墙后的专有数据、把答案抽成省 token 的片段；在自家 Atlas 基准上，Agent 准确率从约 9% 提到约 56%，成本降约 28%。核心观点：要提升 Agent，强化外围 harness 和知识获取往往比换模型更有效。",
+    "points": [
+     {
+      "t": "0:38",
+      "text": "Agent 已成为搜索的新用户：Exa 请求量两年涨约 100 倍，10 月约每月 13 亿次；现在网页流量约一半来自 Agent。"
+     },
+     {
+      "t": "1:40",
+      "text": "前沿模型的知识天生过时：从训练截止到发布、再到下一代出来，大约落后 4–8 个月，这期间库、API、价格、法规都在变。"
+     },
+     {
+      "t": "2:21",
+      "text": "训练数据只占全网知识的一小部分：最大的模型约训练 50 万亿 token，而可索引的网页约有 510 万亿 token。"
+     },
+     {
+      "t": "3:31",
+      "text": "Atlas 基准：先让 Agent 找出满足条件的实体，再补全信息，和标准答案对比，一行所有字段都对才算对。只靠模型记忆时约 9%。"
+     },
+     {
+      "t": "5:32",
+      "text": "Agent 的搜索方式和人不同：人平均输 3 个词左右，Agent 平均 12 个词，常带版本、日期、地点等限制，关键词排序处理不好。"
+     },
+     {
+      "t": "6:34",
+      "text": "另两个问题：很多有价值的数据在付费墙后，爬虫抓不到；直接读原始 HTML 太费 token。加上关键词搜索后 Atlas 也只到约 28%。"
+     },
+     {
+      "t": "8:00",
+      "text": "解法一是语义检索：网页和查询都向量化、按语义找最近结果；每秒最多处理约 100 万个网页，从抓取到可检索约 3 分钟。"
+     },
+     {
+      "t": "9:04",
+      "text": "解法二：在公开网页之外接入合作方专有数据和自建知识图谱，用同一个 API 提供，Agent 不必知道去哪查。"
+     },
+     {
+      "t": "9:38",
+      "text": "解法三：不只返回链接，而是抽出能回答问题的那一段，比如约 500 字符，比读整页省约 16 倍 token。"
+     },
+     {
+      "t": "10:34",
+      "text": "合起来 Atlas 从约 9% 升到约 56%，成本降约 28%。结论：改进 harness 和知识获取就能明显提升 Agent 表现。"
+     }
+    ],
+    "takeaways": [
+     "别只盯着换更强的模型：检索、工具、上下文这些外围设计往往更划算；写代码依赖新库、新 API 时，一定给 Agent 接上实时文档或搜索。",
+     "工具结果要先压缩：只给相关片段，不给整页 HTML，能大幅省 token、减少上下文噪音；设计 MCP 工具或子 Agent 返回值时同理。",
+     "评测用严格的端到端指标（整行全对才算对），并分组对比「无搜索 / 关键词 / 语义」；Agent 测试和上线监控也应看端到端完成率。"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-12-v6",
+   "rank": 6,
+   "title": "Introducing GPT-6.3 Astra",
+   "channel": "OpenAI",
+   "views": "7 万次观看",
+   "published": "2 小时前",
+   "duration": "",
+   "url": "https://www.youtube.com/watch?v=DqJv5m-Tr6s",
+   "zh": "OpenAI 官方发布片：GPT-6.3 Astra 原生理解音视频，并在 Codex 推出可连续工作一天以上的持续模式。",
+   "take": "官方短片，配合资讯第 1 条和视频第 1 个一起看。"
+  },
+  {
+   "id": "2026-12-12-v7",
+   "rank": 7,
+   "title": "I Got Early Access to OpenAI's New Flagship. It's amazing.",
+   "channel": "Matthew Berman",
+   "views": "刚发布",
+   "published": "1 小时前",
+   "duration": "",
+   "url": "https://www.youtube.com/watch?v=TcFllBLc8F0",
+   "zh": "Matthew Berman 抢先体验 GPT-6.3 Astra 的实测演示。",
+   "take": "想多看几个上手案例可以看，标题偏夸张，以 How I AI 的评测为主。"
+  },
+  {
+   "id": "2026-12-12-v8",
+   "rank": 8,
+   "title": "Claude Duet: Work has a new rhythm",
+   "channel": "Claude",
+   "views": "89 万次观看",
+   "published": "1 天前",
+   "duration": "",
+   "url": "https://www.youtube.com/watch?v=EGV79NQS7O0",
+   "zh": "Claude 官方短片：Claude Duet 结束研究预览，主动查看邮件、日历和聊天，替你起草和推进工作。",
+   "take": "昨天资讯已推过文字版，这是官方演示视频。"
+  },
+  {
+   "id": "2026-12-12-v9",
+   "rank": 9,
+   "title": "Why AI Labs Could Become Drug Companies",
+   "channel": "a16z",
+   "views": "2 万次观看",
+   "published": "1 天前",
+   "duration": "",
+   "url": "https://www.youtube.com/watch?v=MlasZDbo5YQ",
+   "zh": "a16z 讨论 AI 实验室为何可能直接做新药研发、变成药企。",
+   "take": "和近期 Claude 找矮行星、OpenAI 冷冻电镜基准同一主线：Agent 做科学。"
+  },
+  {
+   "id": "2026-12-12-v10",
+   "rank": 10,
+   "title": "What could AI help us discover?",
+   "channel": "Anthropic",
+   "views": "1.4 万次观看",
+   "published": "6 小时前",
+   "duration": "",
+   "url": "https://www.youtube.com/watch?v=eog15BLdmh4",
+   "zh": "Anthropic 官方短片：AI 可能帮助人类做出哪些科学发现。",
+   "take": "Anthropic 官方新片，轻松看一下他们怎么讲 AI for Science。"
+  }
+ ],
+ "note": "今天没有技术博客精读：claude.dev、Anthropic Engineering、OpenAI 过去 7 天没有未推过的新工程文章（GPT-6.3 Astra 是产品公告，放在资讯区）。资讯 12 条，覆盖 12/10–12/11，不凑满 20 条；X 在内置浏览器里仍未登录（打开即跳到登录页），本期没抓 X，资讯来自官方博客、Claude/Claude Code 更新日志、Hacker News、The Decoder 和网页搜索，请在 Claude 桌面应用的内置浏览器里重新登录 x.com。吴恩达本周来信尚未更新。YouTube 正常，前 5 个视频已读完整字幕写笔记。"
+}
