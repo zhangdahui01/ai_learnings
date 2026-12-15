@@ -47,13 +47,22 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 .tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:6px;padding:0 6px;color:var(--sub);white-space:nowrap}
 .tag.ok{color:var(--ok);border-color:var(--ok)}
 footer{margin-top:48px;font-size:13px;color:var(--sub)}
+
+.hero{position:relative;margin:14px 0 18px;border-radius:18px;overflow:hidden}
+.hero img{display:block;width:100%;height:min(58vw,360px);object-fit:cover}
+.hero div{position:absolute;inset:auto 0 0 0;padding:48px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff}
+.hero h1{margin:0;color:#fff}.hero p{margin:6px 0 0;color:#fff;opacity:.92}
+.ph{display:grid;gap:8px;margin:12px 0 14px}.ph.two{grid-template-columns:1fr 1fr}
+.ph figure{margin:0;position:relative;border-radius:12px;overflow:hidden}
+.ph img{display:block;width:100%;height:min(46vw,260px);object-fit:cover}.ph.two img{height:min(34vw,200px)}
+.ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 7px;font-size:12px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+.credits{font-size:11px;line-height:1.7;color:var(--sub);margin-top:22px}
 </style>
 </head>
 <body>
 <main>
 <a class="back" href="../../">← AI Learnings Hub</a>
-<h1>首尔元旦 4 天 3 晚</h1>
-<p class="lead">2027 年 1 月 1 日（周五）下午到，1 月 4 日（周一）晚上走。宫殿、逛街、米其林、宫廷菜和医美都排进去了。</p>
+<div class="hero"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Hyangwonjeong_%28Winter%2C_2013%29.jpg/1280px-Hyangwonjeong_%28Winter%2C_2013%29.jpg" alt="景福宫香远亭的冬天"><div><h1>首尔元旦 4 天 3 晚</h1><p>1 月 1 日（周五）下午到，1 月 4 日（周一）晚上走。宫殿、逛街、看灯、米其林、宫廷菜和医美。</p></div></div>
 <p class="note">更新日期：2026-12-15，已按你订好的航班重排 · 韩元粗略按 ₩10,000 ≈ ¥50 换算 · 带“待确认”“待订”的地方我确定后会再更新</p>
 <nav class="nav"><a href="#days">每天行程</a><a href="#food">三顿重点饭</a><a href="#beauty">医美</a><a href="#flight">航班</a><a href="#pack">带什么</a></nav>
 
@@ -63,9 +72,11 @@ footer{margin-top:48px;font-size:13px;color:var(--sub)}
 <span class="d">第 1 天 · 1/1 周五（韩国公休日）</span>
 <h3>落地、韩牛、石村湖夜景</h3>
 <p class="theme">到得晚，只在家附近活动</p>
+<div class="ph"><figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Lotte_World_night_view_2.jpg/1280px-Lotte_World_night_view_2.jpg" alt="石村湖边的夜景" loading="lazy"><figcaption>石村湖边的夜景</figcaption></figure></div>
+
 <ol class="tl">
 <li><time>16:40</time><div><b>到首尔</b><span>出关后回蚕室放行李，预计 19 点前到</span></div></li>
-<li><time>19:30</time><div><b>韩牛烧烤</b><span>松坡韩牛精肉食堂，松坡区三学士路 83。柜台自己挑部位和克数 <i class="tag">公休日是否营业待确认</i></span><a href="https://www.google.com/maps/search/?api=1&query=송파한우정육식당">地图</a></div></li>
+<li><time>19:30</time><div><b>韩牛：MUU 韩牛 Dining 石村湖店</b><span>松坡区梧琴路 18 街 12，2 层，离住处走路几分钟。套餐形式，店员在桌边帮烤，环境适合慢慢吃 <i class="tag">价格和元旦营业待确认</i></span><a href="https://www.google.com/maps/search/?api=1&query=MUU한우다이닝+석촌호수">地图</a></div></li>
 <li><time>21:30</time><div><b>石村湖散步，看乐天世界塔夜景</b><span>松坡区奥林匹克路 300 旁。饭后走一圈就回去休息</span><a href="https://www.google.com/maps/search/?api=1&query=석촌호수">地图</a></div></li>
 </ol>
 </section>
@@ -74,6 +85,8 @@ footer{margin-top:48px;font-size:13px;color:var(--sub)}
 <span class="d">第 2 天 · 1/2 周六</span>
 <h3>宫殿、韩屋、汉南洞、米其林二星</h3>
 <p class="theme">最适合拍照的一天，穿暖和</p>
+<div class="ph two"><figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/KOCIS_Korea_Snowfall_in_Gyeongbokgung_19_%2811318862306%29.jpg/1280px-KOCIS_Korea_Snowfall_in_Gyeongbokgung_19_%2811318862306%29.jpg" alt="下雪的景福宫" loading="lazy"><figcaption>下雪的景福宫</figcaption></figure><figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Bukchon-ro_11-gil_street_with_hanok_houses_at_blue_hour_in_Bukchon_Hanok_Village_Seoul.jpg/1280px-Bukchon-ro_11-gil_street_with_hanok_houses_at_blue_hour_in_Bukchon_Hanok_Village_Seoul.jpg" alt="北村韩屋村的坡道" loading="lazy"><figcaption>北村韩屋村的坡道</figcaption></figure></div>
+
 <ol class="tl">
 <li><time>10:00</time><div><b>景福宫，穿韩服</b><span>钟路区社稷路 161。穿韩服免门票，宫门口就有租借店</span><a href="https://www.google.com/maps/search/?api=1&query=경복궁">地图</a></div></li>
 <li><time>11:30</time><div><b>青瓦台外观</b><span>从景福宫北门“神武门”出去就能看到蓝色屋顶。总统已搬回去办公，内部从 2025 年 8 月起停止参观</span></div></li>
@@ -85,19 +98,25 @@ footer{margin-top:48px;font-size:13px;color:var(--sub)}
 
 <section class="day">
 <span class="d">第 3 天 · 1/3 周日</span>
-<h3>圣水洞、乐天塔日落、宫廷菜</h3>
-<p class="theme">上午逛街，傍晚回蚕室</p>
+<h3>圣水洞、露天滑冰、清溪川灯节、宫廷菜</h3>
+<p class="theme">白天逛街，傍晚去市中心看冬天才有的夜景</p>
+<div class="ph"><figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Seongsu_seoul_4.jpg/1280px-Seongsu_seoul_4.jpg" alt="圣水洞街头" loading="lazy"><figcaption>圣水洞街头</figcaption></figure></div>
 <ol class="tl">
 <li><time>11:00</time><div><b>圣水洞（성수동）</b><span>城东区延武场街（연무장길）一带。旧工厂改的潮流区，快闪店、买手店、咖啡馆，午饭就在这里吃</span><a href="https://www.google.com/maps/search/?api=1&query=연무장길+성수동">地图</a></div></li>
-<li><time>16:30</time><div><b>乐天世界塔 Seoul Sky 观景台</b><span>松坡区奥林匹克路 300。售票在地下 1 层，观景台在 117 到 123 层。赶在日落前上去，白天和夜景一次看完</span><a href="https://www.google.com/maps/search/?api=1&query=서울스카이">地图</a></div></li>
-<li><time>18:30</time><div><b>韩式宫廷菜：Bloom in the Palace</b><span>乐天世界 Mall 6 层，和观景台在同一片楼里。全包间的韩式套餐，订能看石村湖的房间 <i class="tag">待订</i></span></div></li>
+<li><time>15:30</time><div><b>首尔广场露天滑冰场</b><span>中区世宗大路 110，市厅站 5 号口出来就是。门票 ₩1,000，含冰鞋和头盔。四周是高楼和灯饰，不会滑也可以扶着栏杆玩</span><a href="https://www.google.com/maps/search/?api=1&query=서울광장+스케이트장">地图</a></div></li>
+<li><time>17:30</time><div><b>光化门灯光秀</b><span>钟路区世宗大路 172，光化门广场北侧。整面城门和城墙变成投影幕，17:30 开始，办到 1 月 10 日</span><a href="https://www.google.com/maps/search/?api=1&query=광화문">地图</a></div></li>
+<li><time>18:15</time><div><b>清溪川灯节</b><span>从清溪广场沿河走到三一桥，约 1.2 公里，水面上全是韩纸灯笼和灯光装置。18:00 亮灯，免费</span><a href="https://www.google.com/maps/search/?api=1&query=청계광장">地图</a></div></li>
+<li><time>19:45</time><div><b>韩式宫廷菜：Bloom in the Palace</b><span>乐天世界 Mall 6 层。从乙支路入口站坐 2 号线到蚕室站约 30 分钟。全包间的韩式套餐 <i class="tag">待订</i></span></div></li>
 </ol>
+<div class="ph two"><figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Seoul_Plaza_IceSatingRink_20150106_04_%2815598454063%29.jpg/1280px-Seoul_Plaza_IceSatingRink_20150106_04_%2815598454063%29.jpg" alt="首尔广场露天滑冰场" loading="lazy"><figcaption>首尔广场露天滑冰场</figcaption></figure><figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Lantern_Festival_Boaters_at_Cheonggyecheon_Stream.jpg/1280px-Lantern_Festival_Boaters_at_Cheonggyecheon_Stream.jpg" alt="清溪川灯节（往年）" loading="lazy"><figcaption>清溪川灯节（往年）</figcaption></figure></div>
 </section>
 
 <section class="day">
 <span class="d">第 4 天 · 1/4 周一</span>
 <h3>医美、COEX、回程</h3>
 <p class="theme">上午做项目，晚上的飞机</p>
+<div class="ph"><figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Seoul%2C_Gangnam_District%2C_COEX_Mall%2C_Starfield_Library.jpg/1280px-Seoul%2C_Gangnam_District%2C_COEX_Mall%2C_Starfield_Library.jpg" alt="COEX 星空图书馆" loading="lazy"><figcaption>COEX 星空图书馆</figcaption></figure></div>
+
 <ol class="tl">
 <li><time>10:30</time><div><b>医美：丽珠兰（Rejuran）</b><span>首选 Gold J（宣陵站），备选 CNP 皮肤科（良才站，江南大路 248，3 层）。详见下面“医美”一节 <i class="tag">已发邮件预约，等诊所回复</i></span></div></li>
 <li><time>13:00</time><div><b>午饭 + COEX 星空图书馆</b><span>江南区永东大路 513，COEX Mall 地下 1 层。离诊所一站地铁，全程室内不吹风</span><a href="https://www.google.com/maps/search/?api=1&query=별마당도서관">地图</a></div></li>
@@ -110,14 +129,16 @@ footer{margin-top:48px;font-size:13px;color:var(--sub)}
 <ul>
 <li>喜欢可爱、甜美风的小店：把汉南洞换成延南洞，饰品、甜品店更多，价格也更亲民。</li>
 <li>想多拍照：加一站益善洞，韩屋巷子里的咖啡馆和复古照相馆。</li>
-<li>想看灯光秀：明洞新世界百货本店外墙（中区小公路 63），每天 17 点到 24 点循环播放，播到 1 月 31 日。</li>
+<li>想从高处看首尔：乐天世界塔 Seoul Sky 观景台（松坡区奥林匹克路 300，售票在地下 1 层），就在住处旁边，哪天有空都能上。</li>
+<li>韩牛想换一家：碧蹄排骨（벽제갈비）方夷店，米其林指南收录的老牌韩牛店，方夷站附近，有包间，店员代烤。</li>
 <li>想体验汗蒸幕：只能排在医美之前，比如第 3 天晚上。</li>
 </ul></div>
 
 <h2 id="food">三顿重点饭</h2>
+<div class="ph"><figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Korean_royal_court_cuisine-Sinseollo-Casserole-02.jpg/1280px-Korean_royal_court_cuisine-Sinseollo-Casserole-02.jpg" alt="宫廷菜里的神仙炉" loading="lazy"><figcaption>宫廷菜里的神仙炉</figcaption></figure></div>
 <div class="scroll"><table>
 <tr><th>哪一顿</th><th>店</th><th>在哪</th><th>人均</th><th>状态</th></tr>
-<tr><td>1/1 晚</td><td>韩牛烧烤<br>松坡韩牛精肉食堂</td><td>松坡区三学士路 83</td><td class="n">待确认</td><td>公休日营业待确认</td></tr>
+<tr><td>1/1 晚</td><td>MUU 韩牛 Dining 石村湖店<br>韩牛套餐，桌边代烤</td><td>松坡区梧琴路 18 街 12，2 层</td><td class="n">待确认</td><td>元旦营业待确认</td></tr>
 <tr><td>1/2 晚</td><td>Restaurant Allen<br>米其林二星法餐</td><td>江南区德黑兰路 231，Centerfield 2 层</td><td class="n">₩370,000<br>约 ¥1,850</td><td>18:30 有位，待订</td></tr>
 <tr><td>1/3 晚</td><td>Bloom in the Palace<br>韩式宫廷套餐</td><td>乐天世界 Mall 6 层</td><td class="n">待确认</td><td>待订</td></tr>
 </table></div>
@@ -155,6 +176,7 @@ footer{margin-top:48px;font-size:13px;color:var(--sub)}
 <li><b>签证</b>：出发前确认韩国签证在有效期内。</li>
 </ul>
 
+<p class="credits">照片来自 Wikimedia Commons：<a href="https://commons.wikimedia.org/wiki/File:Hyangwonjeong_(Winter,_2013).jpg">景福宫香远亭的冬天</a>（Cultural Heritage Administration，KOGL Type 1）；<a href="https://commons.wikimedia.org/wiki/File:Lotte_World_night_view_2.jpg">石村湖边的夜景</a>（kallerna，CC BY-SA 4.0）；<a href="https://commons.wikimedia.org/wiki/File:KOCIS_Korea_Snowfall_in_Gyeongbokgung_19_(11318862306).jpg">下雪的景福宫</a>（Korea.net，CC BY-SA 2.0）；<a href="https://commons.wikimedia.org/wiki/File:Bukchon-ro_11-gil_street_with_hanok_houses_at_blue_hour_in_Bukchon_Hanok_Village_Seoul.jpg">北村韩屋村的坡道</a>（Basile Morin，CC BY-SA 4.0）；<a href="https://commons.wikimedia.org/wiki/File:Seongsu_seoul_4.jpg">圣水洞街头</a>（Sgroey，CC BY-SA 4.0）；<a href="https://commons.wikimedia.org/wiki/File:Seoul_Plaza_IceSatingRink_20150106_04_(15598454063).jpg">首尔广场露天滑冰场</a>（首尔市政府，CC BY-SA 2.0）；<a href="https://commons.wikimedia.org/wiki/File:Lantern_Festival_Boaters_at_Cheonggyecheon_Stream.jpg">清溪川灯节（往年）</a>（Ken Eckert，CC BY-SA 4.0）；<a href="https://commons.wikimedia.org/wiki/File:Seoul,_Gangnam_District,_COEX_Mall,_Starfield_Library.jpg">COEX 星空图书馆</a>（Dr. Thomas Liptak，CC BY-SA 4.0）；<a href="https://commons.wikimedia.org/wiki/File:Korean_royal_court_cuisine-Sinseollo-Casserole-02.jpg">宫廷菜里的神仙炉</a>（World to Table，CC BY-SA 3.0）。</p>
 <footer>这份行程是 12 月 15 日的版本，订位和预约确定后会更新。</footer>
 </main>
 </body>
