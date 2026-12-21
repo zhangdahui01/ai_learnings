@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>美股观察日报 12-22</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* layout idea: one narrow column, a ticker-tape of facts first, then charts, then per-stock notes */
+:root{
+  --bg:#f3f5f7; --card:#ffffff; --ink:#14212e; --muted:#5d6b79; --line:#dde3e9;
+  --accent:#0b5c7a; --track:#e8edf1;
+  --red:#d2383a; --green:#0b8a3c;
+  --up:var(--red); --down:var(--green);
+  --f-body:"IBM Plex Sans","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+  --f-num:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0f161d; --card:#17212b; --ink:#e8eef3; --muted:#93a1ae; --line:#2a3744;
+    --accent:#6cc3e0; --track:#223040; --red:#ee6a6b; --green:#35b866;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0f161d; --card:#17212b; --ink:#e8eef3; --muted:#93a1ae; --line:#2a3744;
+  --accent:#6cc3e0; --track:#223040; --red:#ee6a6b; --green:#35b866;
+}
+:root[data-updown="us"]{ --up:var(--green); --down:var(--red); }
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.6;-webkit-text-size-adjust:100%}
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px;display:flex;flex-direction:column;gap:18px}
+h1{font-size:24px;line-height:1.25;margin:0;text-wrap:balance;letter-spacing:.01em}
+h2{font-size:17px;margin:0 0 10px;text-wrap:balance}
+h3{font-size:15px;margin:0}
+p{margin:0}
+a{color:var(--accent);text-underline-offset:2px}
+.num{font-family:var(--f-num);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+.up{color:var(--up)} .down{color:var(--down)}
+header .eyebrow{font-family:var(--f-num);font-size:12px;color:var(--accent);letter-spacing:.08em}
+header .meta{margin-top:6px;color:var(--muted);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.lead{border-left:4px solid var(--accent)}
+.lead ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tile .k{font-size:12px;color:var(--muted)}
+.tile .v{font-family:var(--f-num);font-size:16px;font-weight:600}
+.tile .d{font-family:var(--f-num);font-size:12.5px}
+@media (max-width:520px){.tiles{grid-template-columns:repeat(2,1fr)}}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:8px 8px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{font-weight:500;color:var(--muted);font-size:12px}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--card)}
+tr:last-child td{border-bottom:0}
+td .tk{font-family:var(--f-num);font-weight:600}
+td .nm{display:block;font-size:11.5px;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.seg button{font:inherit;font-size:13px;padding:6px 12px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--card);font-weight:600}
+.seg button:focus-visible,.toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.bars{display:flex;flex-direction:column;gap:6px}
+.bar-row{display:grid;grid-template-columns:48px 1fr 64px;align-items:center;gap:8px}
+.bar-row .tk{font-family:var(--f-num);font-size:12.5px;font-weight:600}
+.bar-track{position:relative;height:16px;background:var(--track);border-radius:4px}
+.bar-zero{position:absolute;top:-2px;bottom:-2px;width:1px;background:var(--muted)}
+.bar-fill{position:absolute;top:0;bottom:0;border-radius:3px}
+.bar-val{font-family:var(--f-num);font-size:12.5px;text-align:right}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (max-width:520px){.grid2{grid-template-columns:1fr 1fr}}
+.spark{border:1px solid var(--line);border-radius:8px;padding:10px;min-width:0}
+.spark .top{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.spark .tk{font-family:var(--f-num);font-weight:600;font-size:13px}
+.spark svg{display:block;width:100%;height:46px;margin-top:4px;touch-action:none}
+.spark .read{font-family:var(--f-num);font-size:11.5px;color:var(--muted);min-height:18px}
+.rng-row{display:grid;grid-template-columns:48px 1fr 86px;align-items:center;gap:8px;margin-bottom:10px}
+.rng-track{position:relative;height:6px;background:var(--track);border-radius:3px}
+.rng-dot{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--card);transform:translate(-50%,-50%)}
+.rng-ends{display:flex;justify-content:space-between;font-family:var(--f-num);font-size:11px;color:var(--muted);margin-top:3px}
+.stock{display:flex;flex-direction:column;gap:8px}
+.stock .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.stock .hd .px{font-family:var(--f-num);font-size:14px}
+.stock ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.tag{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-left:6px}
+.cal{display:grid;grid-template-columns:86px 1fr;gap:6px 12px;font-size:14px}
+.cal .d{font-family:var(--f-num);color:var(--accent)}
+.toggle{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:5px 10px;cursor:pointer}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+footer{font-size:12.5px;color:var(--muted)}
+
+.tabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--bg);padding:8px 0;margin:-6px 0}
+.tabs button{font:inherit;font-size:14px;padding:9px 4px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--muted);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--card);font-weight:600}
+.tabs button:focus-visible,.chips button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+section[hidden]{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px 2px}
+.chips button{font-family:var(--f-num);font-size:12.5px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer}
+.sub{font-size:12px;font-weight:600;color:var(--accent);letter-spacing:.06em;margin-top:4px}
+.bias{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);white-space:nowrap}
+.scen{display:flex;flex-direction:column;gap:8px}
+.scen .s{display:grid;grid-template-columns:54px 1fr;gap:10px;align-items:start;border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-size:14px}
+.scen .s .k{font-weight:600;font-size:13px}
+.scen .s .lv{font-family:var(--f-num);font-size:12.5px;color:var(--muted);display:block;margin-top:2px}
+.watch{font-size:13.5px;color:var(--muted)}
+#biasT td:nth-child(n+2),#biasT th:nth-child(n+2),#reviewT td:nth-child(n+2),#reviewT th:nth-child(n+2){text-align:left}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="eyebrow">DAILY STOCK BRIEF</div>
+  <h1>美股观察日报 2026-12-22（周二）</h1>
+  <div class="meta">截至 12 月 21 日（周一）美股收盘（美东 16:00）。消息截至首尔时间 12/22 早上 7 点，这时离收盘只过了一个多小时，个别股票没有取到正式收盘价，见该股票的卡片和页尾说明。</div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="报告分页">
+  <button type="button" role="tab" data-go="overview">总览</button>
+  <button type="button" role="tab" data-go="charts">图表</button>
+  <button type="button" role="tab" data-go="stocks">个股分析</button>
+  <button type="button" role="tab" data-go="outlook">展望预测</button>
+</nav>
+
+<section data-tab="overview" class="card lead">
+  <h2>今天最值得知道的 4 件事</h2>
+  <ul id="lead"></ul>
+</section>
+
+<section data-tab="overview">
+  <div class="tiles" id="tiles"></div>
+</section>
+
+<section data-tab="overview" class="card">
+  <div class="row"><h2>10 只股票总览</h2><button class="toggle" id="updown" type="button">切换为 绿涨红跌</button></div>
+  <div class="scroll"><table id="overview"></table></div>
+  <p class="small muted" style="margin-top:8px" id="basis"></p>
+</section>
+
+<section data-tab="charts" class="card">
+  <h2>涨跌幅对比</h2>
+  <div class="seg" role="group" aria-label="时间范围">
+    <button type="button" data-k="d1" aria-pressed="true">1 日</button>
+    <button type="button" data-k="d5" aria-pressed="false">5 日</button>
+    <button type="button" data-k="m1" aria-pressed="false">1 个月</button>
+    <button type="button" data-k="ytd" aria-pressed="false">年内</button>
+  </div>
+  <div class="bars" id="bars"></div>
+</section>
+
+<section data-tab="charts" class="card">
+  <h2 id="sparkH">近一个月走势</h2>
+  <div class="grid2" id="sparks"></div>
+  <p class="small muted" style="margin-top:8px">每张小图各自缩放，只看形状不比高低。手指按住或鼠标移上去看当日收盘价。</p>
+</section>
+
+<section data-tab="charts" class="card">
+  <h2>现价在 52 周区间的位置</h2>
+  <div id="ranges"></div>
+</section>
+
+<section data-tab="charts" class="card">
+  <h2>估值与分析师目标价</h2>
+  <div class="scroll"><table id="val"></table></div>
+  <p class="small muted" style="margin-top:8px">目标价为分析师一致预期均值，只是市场观点的汇总，不代表会到达。PE 取自 StockAnalysis 与 Yahoo Finance，部分按最新收盘价换算。</p>
+</section>
+
+<section data-tab="stocks">
+  <h2 style="margin-left:2px">逐只情报、分析与预测</h2>
+  <div class="chips" id="chips"></div>
+  <div id="stocks" style="display:flex;flex-direction:column;gap:12px"></div>
+</section>
+
+<section data-tab="outlook" class="card lead">
+  <h2>整体判断</h2>
+  <ul id="mview"></ul>
+</section>
+
+<section data-tab="outlook" class="card">
+  <h2>未来 1 至 2 周的三种情景</h2>
+  <div id="mscen" class="scen"></div>
+  <p class="small muted" style="margin-top:8px">概率是基于目前公开信息的主观估计，用来表达倾向，不是统计结果。下一期会回看这些判断是否兑现。</p>
+</section>
+
+<section data-tab="outlook" class="card">
+  <h2>10 只股票的短期倾向一览</h2>
+  <div class="scroll"><table id="biasT"></table></div>
+  <p class="small muted" style="margin-top:8px">倾向指未来 1 至 2 周相对现价的方向判断。把握度低表示消息面主导、随时可能反转。</p>
+</section>
+
+<section data-tab="outlook" class="card" id="reviewS" data-empty="1">
+  <h2>上期预测回看</h2>
+  <div class="scroll"><table id="reviewT"></table></div>
+  <p class="small muted" style="margin-top:8px" id="reviewN"></p>
+</section>
+
+<section data-tab="outlook" class="card">
+  <h2>接下来看什么</h2>
+  <div class="cal" id="cal"></div>
+</section>
+
+<footer class="card">
+  <p><strong>数据说明</strong>：发稿时（首尔时间 12/22 早上 7 点）离美股收盘只过了一个多小时，StockAnalysis、MarketScreener、Yahoo Finance 的个股页都还停在 12/18 或盘中，收盘价主要来自当天的收盘报道，并用“涨跌幅 × 上一交易日收盘价”逐个核对。有两处来源或两个口径互相一致的：Nvidia 141.44（Aktiencheck、The Company Chronicle）、Apple 342.01、Microsoft 458.76、Amazon 269.62（Aktiencheck 的道指收盘一览、首尔新闻、24/7 Wall St.）、Meta 722.49（首尔新闻、24/7 Wall St.）、Tesla 391.54（24/7 Wall St. 的行情栏，首尔新闻的 -0.46% 与之吻合）、Broadcom 399.79（Aktiencheck、24/7 Wall St.）、Salesforce 155.35（Aktiencheck 的两篇稿件，同一网站）。推算值两个：台积电 ADR 只取到涨跌幅 +0.84%（首尔新闻一处来源），358.04 是用 355.06 乘出来的；Coupang 没有取到收盘价，也没有取到收盘涨跌幅，表里的 18.48 是 Robinhood 周一午盘的报价（另一处 Kraken 的延时报价是 18.30），不是收盘价，它的 1 日涨跌幅只能当作参考，明天的日报会换成正式收盘价。查过但没有取到这两只收盘价的来源：StockAnalysis 的概览、历史和 statistics 页，MarketScreener，Yahoo Finance，Investing.com，Morningstar，MarketBeat，Massive，台湾和韩国的收盘报道。口径不一的：Broadcom 的涨幅，按上周五收盘价算是 +2.24%，按除息后的基准价算是 +2.42%，正文用前者；Coupang 12/18 的收盘，MarketBeat 写 18.07，沿用此前两处来源一致的 18.05；VIX 收盘用首尔新闻的 17.00，Yahoo Finance 盘中页面是 17.02；10 年期美债收益率，Edaily 写约 5.02%，Aktiencheck 写 5.01%；Anthropic 盘中最大跌幅，各家写 10% 到 11% 不等。估值栏（市值、市盈率、52 周高低）沿用上期，只更新了 Nvidia 和台积电的平均目标价（231.21、592.09）。众议院表决的具体时间（收盘前还是收盘后）几家报道都没有写；白宫的立场没有查到正式表态；法案原文没有读。没有取到的：MarketAlleys 的收盘稿、美联社指数稿的几处转载（页面打不开）、消费者信心的一致预期、Coupang 周一的任何公司公告、Meta 周一是否已向以色列法庭提交答复。日历里注明只有一处来源的条目没有再核实。</p>
+  <p style="margin-top:8px"><strong>免责声明</strong>：本报告整理公开信息并给出情景分析。分析与预测是基于当前信息的判断，可能出错，不构成投资建议，也不是买卖推荐。作者不是持牌投资顾问。</p>
+</footer>
+</main>
+
+<script>
+const DATA = {"date":"2026-12-22","weekday":"周二","headline":"周一美股四连涨：标普 500 收 7,349.16（+0.66%），纳指重回 25,000 点上方。众议院 331 比 0 通过芯片出口管制法案，送交总统签署，Nvidia 几乎没动（+0.16%），跌的是设备股；Anthropic 入指首日收跌 4.24%；Broadcom 涨到 399.79，Salesforce 再跌 1.47%。周三看 11 月 PCE，周四提前收盘、周五休市","asof":"截至 12 月 21 日（周一）美股收盘（美东 16:00）。消息截至首尔时间 12/22 早上 7 点，这时离收盘只过了一个多小时，个别股票没有取到正式收盘价，见该股票的卡片和页尾说明。","dates":["11/18","11/19","11/20","11/23","11/24","11/25","11/27","11/30","12/1","12/2","12/3","12/4","12/7","12/8","12/9","12/10","12/11","12/14","12/15","12/16","12/17","12/18","12/21"],"lead":["美股周一连涨第四天：标普 500 收 7,349.16，涨 47.83 点（+0.66%）；道指 49,799.83（+0.45%）；纳指 25,017.28（+0.52%），重回 25,000 点上方；VIX 收 17.00（-2.24%）。标普四天累计涨了 6% 以上，是 2025 年 4 月以来最大的四日涨幅（Edaily 转述彭博、《华尔街日报》）。领涨的是大型科技和平台股：Alphabet +2.72%、Amazon +1.98%、Microsoft +1.46%、Meta +1.41%、Apple +1.26%。成交 177.5 亿股，低于近 20 日平均的 204 亿股。","众议院周一以 331 比 0 通过芯片出口管制法案（S. 6088，《出口管制现代化法》），文本与参议院周日通过的一致，已送交总统。特朗普没有表态，议长约翰逊说没和他谈过；法案还不是法律。市场的反应分得很开：Nvidia 盘中从涨 3.3% 回到平盘附近，收 141.44（+0.16%）；被 MATCH 法案点到的设备股下跌，KLA -3.78%、应用材料 -3.20%、Lam Research -3.07%、ASML ADR -1.80%，费城半导体指数跌 0.68%。","Anthropic 进入纳指 100 的第一天收 148.50 美元，跌 4.24%，盘中最多跌约 11%（到 137.70 美元附近），结束六连涨；成交额约 325 亿美元，和 Nvidia 的 329 亿美元差不多。Amazon 没有受拖累，收 269.62（+1.98%），是本期 23 个交易日里的最高收盘。Broadcom 在《金融时报》报道它为 OpenAI 定制芯片融资兜底之后仍涨 2.24%，收 399.79；Salesforce 收 155.35（-1.47%），是道指当天最弱的成分股。","利率还在往上：10 年期美债收益率升到约 5.02%，两周来第一次回到 5% 以上；CME FedWatch 显示市场对 1 月再加息 25 个基点的定价是 82.7%。本周只剩两个半交易日：周二美东 10:00 消费者信心；周三 8:30 公布 11 月 PCE（Trading Economics 列的预测：整体环比持平、核心环比 +0.2%）、三季度 GDP 终值（预计维持年化 4.3%）和耐用品订单（预计 -0.5%）；周四 13:00 提前收盘，周五圣诞节休市。"],"market":[{"k":"道指","v":"49,799.83","d":0.45},{"k":"标普 500","v":"7,349.16","d":0.66},{"k":"纳指","v":"25,017.28","d":0.52},{"k":"VIX 波动率","v":"17.00","d":-2.24}],"mview":["前三期一直在等的两道检验，周一都过了，而且过得比预期平静。出口管制法案在众议院全票通过，芯片股没有整体回吐，跌的只是做设备的几家；Anthropic 入指首日回落 4.24%，但没有拖累纳指，也没有拖累 Amazon。上期给下行情景 30% 的概率，现在看偏高了。","法案的影响正在被市场拆开来算。对 Nvidia，最先进的芯片本来就不能卖给中国，法案把这条写进法律，并要求放行 H200 这类较旧的芯片前提前 15 天通知国会，眼前的订单没有变化，所以股价不动。对设备商是新的限制：MATCH 法案管的是卖设备给中国厂商，摩根大通 11 月估计它会让 ASML 不能再向中国出货和维护 DUV 设备。还没落地的有三件事：总统签不签、商务部怎么写细则、北京怎么反制（外交部已说会采取“坚决措施”）。这三件事里任何一件出意外，都可能让周一的平静不作数，这是推断。","涨势的质量要打折扣。四天涨 6% 以上，但周一成交比 20 日均量低一成多，领涨的是几只最大的股票，费城半导体指数和防御性消费股是跌的。10 年期收益率回到 5% 以上、1 月加息的定价在八成以上，股市是顶着利率在涨。周三的 PCE 是 1/27 议息之前分量最重的数据，核心环比如果高于 +0.2%，最先受影响的会是估值高的那几只，这是推断。","位置上，标普 500 离 10/6 的收盘纪录 7,818.93 还有约 6%。下方的收盘参考位是 7,301.33（12/18）和 7,258.07（12/9）。节前两个半交易日成交会更清淡，价格容易被少量资金推动，涨跌的参考意义都有限。清单里周一有 8 只上涨（其中一只的收盘价没有取到正式数字），下跌的是 Tesla 和 Salesforce。"],"mscen":[["基准","约 50%","节前成交清淡，在四连涨之后高位整理；总统签署或暂不表态都在预期内，PCE 没有大的意外。标普在 7,258.07（12/9 收盘）到 7,420 之间（上沿是按再涨约 1% 粗略给的，不是有出处的价位），VIX 在 16 到 19。"],["上行","约 25%","核心 PCE 低于预期，10 年期收益率回到 5% 以下，大型科技股继续领涨，圣诞行情延续。标普站稳 7,349.16 之上并继续向 10/6 的纪录 7,818.93 靠近；VIX 降到 16 以下。"],["下行","约 25%","核心 PCE 高于预期、10 年期收益率继续走高；或中国对法案出台反制、总统否决引发新的不确定；或 Anthropic 继续回落并带动 AI 相关股票。标普跌回 7,301.33（12/18 收盘）和 7,258.07（12/9 收盘）以下，回测 7,196.60（12/17 收盘）；VIX 回到 20.38（12/17 收盘）以上。"]],"cal":[["12/22 周二","Paychex 盘前财报；美东 10:00 世界大型企业联合会 12 月消费者信心、里士满联储制造业指数；KB Home 盘后财报；Apple 在 Epic 一案中作出答复的期限；芯片出口管制法案等待总统签署（没有公布时间）"],["12/23 周三","美东 8:30：11 月个人收入与支出（含 PCE 物价；Trading Economics 列的预测是整体环比持平、核心环比 +0.2%，收入和支出各 +0.3%）、三季度 GDP 终值（预计维持年化 4.3%）、11 月耐用品订单（预计 -0.5%）；10:00 新屋销售（预计回落近 6%）"],["12/24 周四","美股美东 13:00 提前收盘；“圣诞行情”的 7 个交易日统计窗口从这天开始（Edaily 口径）；以色列法庭就 WhatsApp 限制第三方 AI 一案开庭"],["12/25 周五","圣诞节，美股休市"],["12/28 至 1/1","年内最后四个交易日，成交清淡；12/30 美联储会议纪要（只有一处来源）；12/31 前 Nvidia 须答复参议院银行委员会是否派董事作证（只有一处来源）；1/1 元旦按惯例休市（没有查到交易所日历原文）"],["更远","1/3 新一届国会开幕（法案若被否决，众议员米克斯表示会重新提出）；1 月初 Tesla 四季度交付量；1 月：欧盟委员会就 Tesla 辅助驾驶的型式批准作决定；1/5 美国对韩 301 关税书面意见截止，1/25 听证；1/10 美中贸易休战和“关联公司规则”缓期同日到期；1/12 Braze 股东就并入 Salesforce 投票；1/27 美联储议息，Meta、Tesla 盘后财报；1/28 前后 Apple 财报；2/4 前后 Amazon 四季报（24/7 Wall St. 的估计）；2 月 Nvidia 财报；3/3 前后 Broadcom 财报；2027 年上半年韩国公平委对 Coupang 捆绑销售案作最终决定"]],"review":[{"t":"NVDA","bias":"震荡","range":"130 到 146","actual":"$141.44","result":"在区间内"},{"t":"CPNG","bias":"中性偏多","range":"17.4 到 18.4","actual":"约 $18.48（午盘报价）","result":"正式收盘价未取到，暂不判定；午盘报价略高于区间上沿"},{"t":"META","bias":"中性偏多","range":"690 到 725","actual":"$722.49","result":"在区间内，接近上沿"},{"t":"TSM","bias":"中性偏多","range":"340 到 365","actual":"约 $358.04","result":"在区间内（按涨跌幅推算）"},{"t":"AMZN","bias":"中性偏多","range":"256 到 268","actual":"$269.62","result":"高于区间，判断偏保守"},{"t":"AAPL","bias":"震荡","range":"326 到 342","actual":"$342.01","result":"高出上沿 0.01 美元，按越过算，判断略偏保守"},{"t":"MSFT","bias":"震荡偏多","range":"438 到 460","actual":"$458.76","result":"在区间内，接近上沿"},{"t":"TSLA","bias":"震荡偏多，高波动","range":"378 到 402","actual":"$391.54","result":"在区间内"},{"t":"AVGO","bias":"中性偏多","range":"372 到 398","actual":"$399.79","result":"高于区间，判断偏保守"},{"t":"CRM","bias":"偏弱","range":"150 到 162","actual":"$155.35","result":"在区间内，方向与“偏弱”一致"}],"reviewNote":"上一期（12/21）的判断周一第一次被检验：10 个基准区间里 6 个落在区间内（Nvidia、Meta、台积电、Microsoft、Tesla、Salesforce），3 个收在区间上方（Amazon、Broadcom，以及只高出 0.01 美元的 Apple），Coupang 没有取到正式收盘价，不计入。偏差的方向一致：上期对出口管制法案和 Anthropic 入指这两件事估得偏悲观，给下行情景的 30% 偏高，实际上大型科技股继续上涨。整体上，标普收 7,349.16，在基准情景的 7,196.60 到 7,380 之间，VIX 17.00 也在 16 到 20 之内。","stocks":[{"t":"NVDA","n":"Nvidia","base":186.5,"lo":118.25,"hi":243.37,"cap":"3.39T","pe":13.7,"fpe":8.8,"tgt":231.21,"px":[150.96,145.98,125.53,165.05,155.38,149.3,150.49,152.55,156.67,151.72,150.57,138.81,130.87,129.86,132.82,125.57,127.53,123.62,119.22,123.28,137.77,141.22,141.44],"notes":[["12/21 收 141.44，涨 0.22 美元（+0.16%）；盘中最多涨 3.3%，之后回到平盘附近，盘后变化不大（Aktiencheck 的收盘稿；The Company Chronicle、道指收盘一览同样写 141.44）。","https://aktiencheck.de/en/artikel/nvidia-aktie-chip-exportgesetz-repraesentantenhaus-331-0"],["众议院周一以 331 比 0 通过《出口管制现代化法》（S. 6088），需要的三分之二多数轻松过关，法案送交总统。特朗普没有直接表态，议长约翰逊说没有和他谈过这件事；如果被否决，众议员米克斯打算在新一届国会重新提出。中方在表决前指责美国滥用出口管制（Aktiencheck）。","https://aktiencheck.de/en/artikel/nvidia-aktie-chip-exportgesetz-repraesentantenhaus-331-0"],["法案把芯片分两档：Blackwell 这类“受限”芯片，商务部不得向中国境内的公司发许可；H200 这类“涵盖”芯片仍可获批，但要提前 15 天通知国会。另外要求出口的数据中心 AI 芯片可追踪，并针对中国公司通过云服务商租用美国芯片的做法（ABC News）。","https://abcnews.com/Politics/house-vote-senate-passed-chip-export-control-package/story?id=139093252"],["美联社的背景：这些条款原本想放进年度国防授权法案，因伊朗经费等分歧受阻后改成一份 98 页的单独法案，周一是众议院在 1/3 新国会开幕前最后一个预定的开会日；法案还提高了违规罚款、延长了追诉时效（The Company Chronicle 转述美联社）。","https://thecompanychronicle.com/story/house-passes-ai-chip-export-controls-331-0-december-21-2026"]],"bias":"震荡","conf":"低","view":"上期的区间是 130 到 146，周一收 141.44，在区间内；上期说下行情景的可能性升高，结果没有发生。众议院全票通过法案，它只动了 0.16%，说明这件事在前两个交易日已经算进了价格：最先进的芯片本来就不能卖给中国，公司自己也说不再推 H200。盘中涨 3.3% 后全部回吐，则说明 146 上方有人在卖，前两天 14.6% 的涨幅还没消化完，这是推断。接下来的变数从国会转到白宫和北京：总统签不签、中方怎么反制。清单里它年内仍跌 24% 左右，是最弱的两只之一。倾向维持震荡，把握度低。","sc":[["总统签署后没有新的反制，芯片股继续回补","越过约 145.9（12/21 盘中高点，按盘中最多涨 3.3% 折算），再往上是 150.57（12/3 收盘）和 151.72（12/2 收盘）"],["消化上周的涨幅，等白宫和北京的动作","132 到 148"],["中方出台针对性的反制，或调查出现新的起诉","跌回 137.77（12/17 收盘）和 134.57（12/18 盘中低点）以下，再往下是 132.82（12/9 收盘）"]],"watch":"总统是否签署、何时签署；中方的反制措施；137.77（12/17 收盘）能否守住；Nvidia 对参议院作证要求的答复（12/31 前）。"},{"t":"CPNG","n":"Coupang","base":23.59,"lo":13.35,"hi":26.21,"cap":"31.4B","pe":null,"fpe":66.6,"tgt":22.53,"px":[14.28,14.06,14.27,14.74,16.01,16.09,16.33,16.35,16.29,16.59,16.68,16.19,16.4,17.36,17.5,17.15,17.34,17.47,17.39,17.71,17.52,18.05,18.48],"notes":[["12/21 的正式收盘价没有取到。表里填的 18.48 是 Robinhood 页面在周一午盘的报价（当时全天区间 18.10 到 18.55，开盘 18.24），不是收盘价，按推算值处理；按这个价格算比 12/18 的收盘 18.05 高约 2.4%。","https://robinhood.com/us/en/stocks/CPNG/"],["韩国自由企业院 12/21 办了一场讨论“捆绑销售”监管的研讨会。几位学者认为，消费者不加入 Wow 会员也能分别使用 Coupang 和 Coupang Eats，55.4% 的 Wow 会员并不用 Coupang Eats，很难说存在强制购买；也有人担心平台监管的争议会演变成韩美之间的关税报复（Supple、女性经济新闻）。","https://supple.kr/news/cmxwy3czl306yztcex16k704n"],["同一批报道披露了案子的进度：公平交易委员会 11/9 以“主商品”范围的解释有分歧为由下令重新审查，违法性尚未认定，预计 2027 年上半年决定最终处罚。相关销售额约 5.27 万亿韩元，按 2.4% 到 4.0% 的基准率粗算，罚款约 1,265 亿到 2,108 亿韩元；这是研讨会材料的估算，不是公平委的决定。","https://www.womaneconomy.co.kr/news/articleView.html?idxno=262607"],["背景：此前公平委就“最惠待遇”行为对 Coupang Eats 罚了约 3,008 亿韩元；美国对韩 301 关税的书面意见 1/5 截止、1/25 听证（上期口径）。","https://supple.kr/news/cmxwy3czl306yztcex16k704n"]],"bias":"中性偏多","conf":"低","view":"上期的区间是 17.4 到 18.4。周一的正式收盘价没有取到，午盘的报价在 18.48，比区间上沿略高，方向上是继续走强，但这期不把它算作一次检验。新的消息是监管案子的时间表：捆绑销售一案被退回重审，最终处罚要到明年上半年，罚款的粗算上限约 2,108 亿韩元，比此前两笔合计约 9,255 亿韩元的罚款小。这让最近一个月的上涨多了一点依据，短期内不会有新的大额罚单落地，这是推断；不过学界的研讨会不代表公平委的态度。它一个月涨了两成多，年内仍跌两成左右，本周没有它自己的催化剂。倾向维持中性偏多，把握度低。","sc":[["资金继续流向消费股，韩国监管没有新的处罚","越过 18.55（12/21 午盘时的盘中高点，Robinhood 口径）；更远是分析师平均目标价 22.53"],["在一个月的高位附近整理","17.6 到 18.8"],["公平委的重审结果提前出来且偏重，或 301 关税出现不利进展，大盘回落","跌回 18.05（12/18 收盘）和 17.71（12/16 收盘）以下，再往下是 17.52（12/17 收盘）"]],"watch":"先补上 12/21 的正式收盘价；18.05（12/18 收盘）能否守住；公平委重审的进展；1/5 的 301 关税意见截止。","approx":true},{"t":"META","n":"Meta","base":660.09,"lo":520.26,"hi":779.82,"cap":"1.80T","pe":23.2,"fpe":18.5,"tgt":841.31,"px":[616.38,596.22,560.84,597.6,589.82,609.89,628.96,633.47,647.97,646.3,627.51,625.7,650.6,660.62,651.17,649.34,687.34,659.14,657.72,677.91,703.8,712.46,722.49],"notes":[["12/21 收 722.49，涨 1.41%，连涨四天，是本期 23 个交易日里的最高收盘（首尔新闻的收盘数据表；24/7 Wall St. 的行情栏同为 722.49、+1.41%）。盘中最高到过 731.09 附近（Benzinga 口径）。","https://seoul.co.kr/news/economy/securities/2026/12/22/20261222500006"],["Benzinga 把周一的上涨归因于市场对 Muse 这套 AI 产品的乐观：Sensor Tower 的数据显示 Muse 应用 40 天内在美国下载超过 1,000 万次；Evercore 估计 Muse 从 2030 年起每年可带来至少 450 亿美元收入，法国巴黎银行估计到 2028 年新增 80 多亿美元。通信服务板块当天涨 1.69%，是各板块里最多的（Longbridge 转载 Benzinga）。","https://longbridge.com/en/news/309405969"],["同一篇文章里的另一面：Counterpoint 的数据显示 Meta 三季度的 AI 助手月活约 14.5 亿，高于 OpenAI 的 13 亿，但它只拿到全球大模型收入的 0.1%（Anthropic 约 46%、OpenAI 26.8%）；RBC 的分析师提醒，大笔 AI 支出可能加大现金消耗，甚至需要股权融资。","https://longbridge.com/en/news/309405969"],["RBC 把它列为 2027 年的首选，理由是 Muse 的使用量先于变现在增长；摩根大通的目标价是 775 美元，预计 2027 年营收增长 23%。三季度含融资租赁的资本开支 349.1 亿美元，约占营收的 54%，自由现金流为 -21.2 亿美元（FinanceFeeds）。","https://financefeeds.com/meta-stock-at-712-rbc-names-it-a-best-idea-for-2027-a-week-after-jpmorgan/"]],"bias":"中性偏多","conf":"中低","view":"上期的区间是 690 到 725，周一收 722.49，在区间内、接近上沿。上期担心的调仓被动卖出没有形成压力，它反而和 Alphabet 一起领涨。推动力是卖方对 Muse 的乐观，下载量和月活的数字确实好看，但同一份数据也说明它几乎还没从中赚到钱，而三季度的自由现金流已经是负的；市场现在愿意先看用户数，1/27 财报给出的 2027 年资本开支指引才是真正的考验，这是推断。出口管制法案和它没有直接关系。离 52 周高点 779.82 还有约 8%。倾向维持中性偏多，把握度中低。","sc":[["大盘延续反弹，Muse 的数据继续好，监管没有进一步动作","越过 731.09（12/21 盘中高点，Benzinga 口径），往 52 周高点 779.82 的方向走；中间没有近期的收盘参考位"],["在高位整理，等 1/27 财报","700 到 740"],["利率走高压估值，或 WhatsApp 的监管出现不利裁定，大盘回落","跌回 712.46（12/18 收盘）和 703.80（12/17 收盘）以下，再往下是 687.34（12/11 收盘）"]],"watch":"712.46（12/18 收盘）能否守住；12/24 以色列法庭的开庭；周三 PCE 之后的 10 年期美债收益率；Anthropic 的走势对 AI 相关股票情绪的影响。"},{"t":"TSM","n":"台积电 ADR","base":303.89,"lo":273.08,"hi":487.47,"cap":"1.77T","pe":23.2,"fpe":15.3,"tgt":592.09,"px":[362.62,352.09,318.71,363.6,349.2,342.34,353.34,365.37,378.32,370.61,376.05,358.41,340.8,337.64,341.43,324.26,330.97,323.2,317.41,333.4,357.07,355.06,358.04],"notes":[["12/21 ADR 涨 0.84%（首尔新闻的收盘数据表只给了涨跌幅）。表里的 358.04 是用 12/18 的收盘 355.06 乘以这个涨幅算出来的，是推算值，正式收盘价可能差一两美分。盘中区间到美东下午 2 点为止是 353.84 到 363.14，开盘 361.11（Massive 的延时报价）。","https://seoul.co.kr/news/economy/securities/2026/12/22/20261222500006"],["台北周一先大涨：加权指数收 39,521 点，涨 1,083 点（+2.82%），成交约 7,250 亿元新台币，比前一交易日的一万亿以上缩小；台积电收 2,195 元，涨 70 元（+3.29%），连涨四天（ETtoday）。","https://finance.ettoday.net/news/3292378"],["美国这边芯片股是分化的：费城半导体指数跌 0.68%，设备股领跌（KLA -3.78%、应用材料 -3.20%、Lam Research -3.07%、ASML ADR -1.80%），AMD -1.54%、美光 -0.79%，台积电 ADR 逆势小涨（首尔新闻、Aktiencheck）。","https://aktiencheck.de/en/artikel/nvidia-aktie-chip-exportgesetz-repraesentantenhaus-331-0"],["众议院通过的法案里，MATCH 法案要求联邦机构与盟国协调，不让芯片制造设备流向受关注国家；摩根大通 11 月估计它会让 ASML 不能再向中国出货和维护 DUV 光刻机，中国是 ASML 2025 年最大的销售来源（The Company Chronicle 转述美联社）。报道没有提到台积电。","https://thecompanychronicle.com/story/house-passes-ai-chip-export-controls-331-0-december-21-2026"]],"bias":"中性偏多","conf":"低","view":"上期的区间是 340 到 365，周一按涨跌幅推算收在 358 附近，在区间内。它周一的表现验证了上期的一个推断：法案里限制设备出口的部分打击的是设备商和它的大陆竞争对手，不是它自己，所以设备股跌 3% 的时候它是涨的。台北周一涨了 3.29%，ADR 只涨 0.84%，两边的价差在收窄，美股这边此前已经先涨过了。短期的风险还是情绪：盘中高点 363.14 没有守住，说明 365 一带有压力；中方如果对法案作出反制，芯片股会一起受影响，这是推断。倾向维持中性偏多，把握度低。","sc":[["台北续涨、外资续买，芯片股对法案继续反应平淡","越过 363.14（12/21 盘中高点，Massive 口径）和 365.37（11/30 收盘），再往上是 370.61（12/2 收盘）"],["继续消化上周 7% 的涨幅","342 到 366"],["中方出台反制，或芯片股整体回吐","跌回 355.06（12/18 收盘）和 341.43（12/9 收盘）以下，再往下是 337.64（12/8 收盘）"]],"watch":"先补上 12/21 的正式收盘价；台北周二的走势和加权指数能否站上 4 万点；365.37（11/30 收盘）能否越过；中方对法案的反应。","approx":true},{"t":"AMZN","n":"Amazon（AWS）","base":230.82,"lo":196,"hi":287.2,"cap":"2.81T","pe":20.6,"fpe":23.9,"tgt":327.2,"px":[267.74,257.37,246.82,255.39,252.29,244.43,254.12,258.74,262.48,262.47,258.78,254.52,255.26,259.43,257.55,249.89,252.39,253.28,250.87,250.29,259.43,264.38,269.62],"notes":[["12/21 收 269.62，涨 1.98%，是本期 23 个交易日里的最高收盘，越过了 11/18 的 267.74（Aktiencheck 的道指收盘一览；24/7 Wall St. 的行情栏同为 269.62、+1.98%）。","https://aktiencheck.de/en/artikel/dow-jones-check-handelsschluss-21-12-2026-boeing-alphabet-salesforce"],["Anthropic 入指首日收 148.50 美元，跌 4.24%，盘中最多跌约 11%（24/7 Wall St. 的行情栏、Edaily）。BNN Bloomberg 引述盈透证券的索斯尼克：上周五的涨幅“明显就是纳入指数造成的”，回吐大部分并不奇怪；摩根大通估计它在指数里的权重约 2.78%，被动买盘约 128 亿美元。","https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/12/21/anthropic-slumps-on-first-day-in-nasdaq-100-as-index-driven-support-put-to-test/"],["Trefis 的测算：Amazon 持有约 19 亿股 Anthropic，上周五约值 3,000 亿美元；上市后这部分股份按市价计入“其他收益”，直接影响税前利润。假设 Anthropic 从周五的价位跌三分之一，持股价值少约 1,000 亿美元，相当于 Amazon 约四个季度的税前利润（9 月季度约 270 亿美元）。","https://www.trefis.com/stock/amzn/articles/637132/amazon-s-300-billion-anthropic-stake-now-swings-its-profit/2026-12-21"],["公司自己的两条消息：与 Vistra 签了 20 年的供电协议，彭博报道 Amazon 计划在 Vistra 的 Beaver Valley 核电站建最多 12 座小型模块化反应堆、最多 960 兆瓦（Vistra 当天涨 6.46%）；另外把自己的 AI 购物助手向外部的 AI 代理开放，并带赞助广告（Aktiencheck、Yahoo Finance 直播）。","https://aktiencheck.de/en/artikel/dow-jones-check-handelsschluss-21-12-2026-boeing-alphabet-salesforce"]],"bias":"中性偏多","conf":"中低","view":"上期的区间是 256 到 268，周一收 269.62，高于区间上沿，判断偏保守。上期担心 Anthropic 入指后回落会拖累它，结果 Anthropic 跌了 4.24%，它反而涨了近 2%，市场看的是它自己的消息：核电供电协议说明 AWS 的扩张在落实电力，购物助手向外部代理开放则是把 AI 购物变成广告位。Anthropic 的持股是双向的：按 Trefis 的算法，它每跌 10%，Amazon 的账面利润少约 300 亿美元，但这是账面数字，不是现金，这是对文章的转述加一点推断。股价越过了 11/18 的收盘高点，上方到 52 周高点 287.20 之间没有近期的收盘参考位。倾向维持中性偏多，把握度中低。","sc":[["假日销售数据好于预期，Anthropic 企稳","站稳 269.62 之上，往 52 周高点 287.20 的方向走；中间没有近期的收盘参考位"],["在 11/18 的收盘高点附近整理","260 到 275"],["Anthropic 继续回吐并带动 AI 相关股票，大盘回落","跌回 267.74（11/18 收盘）和 264.38（12/18 收盘）以下，再往下是 259.43（12/17 收盘）"]],"watch":"267.74（11/18 收盘）能否守住；Anthropic 能否守住 137.50 美元（12/17 收盘，周一盘中低点在 137.70 附近）；假日销售的数据。"},{"t":"AAPL","n":"Apple","base":271.86,"lo":243.42,"hi":360.83,"cap":"4.92T","pe":37.2,"fpe":36.7,"tgt":350.33,"px":[352.45,349.21,342.56,349.08,354.07,355.58,358.54,354.0,351.19,350.95,346.85,345.87,349.46,354.05,352.27,341.43,338.65,332.67,327.68,326.57,328.73,337.76,342.01],"notes":[["12/21 收 342.01，涨 1.26%，连涨三天，收回了 12/10、12/11 两天的收盘价（341.43、338.65）；全天区间到美东 15:33 为止是 336.00 到 341.92（Aktiencheck 的道指收盘一览；StockAnalysis 的盘中页面；24/7 Wall St. 的行情栏同为 342.01）。","https://aktiencheck.de/en/artikel/dow-jones-check-handelsschluss-21-12-2026-boeing-alphabet-salesforce"],["摩根大通 12/21 重申买入评级、目标价 355 美元；花旗 12/14 把目标价从 365 上调到 400 美元，Evercore 380 美元，巴克莱和 KeyBanc 是卖出评级，目标价 261 和 250 美元。均线位置：20 日 341.33、50 日 347.06、200 日 327.23（Blockchain.News 12/21 的梳理）。","https://blockchain.news/news/20261221-price-prediction-target-aapl-400-citi-meets-a-shallow-pullback"],["12/21 是 2.5 亿美元 Siri 和解案的申领截止日（《纽约邮报》，见 StockAnalysis 的新闻栏）。同一栏里上周的消息：MoffettNathanson 对它 2027 年的前景表示担心；零售员工透露 Vision Pro 在收尾；Apple 与美光签了 85 亿美元的内存供应协议。","https://stockanalysis.com/stocks/aapl/"],["今天（12/22）是 Apple 在 Epic 一案中作出答复的期限。周一没有查到其他会影响股价的公司消息。","https://stockanalysis.com/stocks/aapl/"]],"bias":"震荡偏多","conf":"中低","view":"上期的区间是 326 到 342，周一收 342.01，贴着上沿、高出 0.01 美元，按越过算，判断略偏保守。上期提到 BTIG 认为它可能带着纳指再跌，周一的走势相反：它连涨第三天，收回了 12/10 大跌当天的收盘价，也回到 20 日均线 341.33 之上。周一没有它自己的消息，上涨主要是跟着大型科技股的回补，这是推断。它的问题没有变：预估市盈率 36 倍左右，10 年期收益率又回到 5% 以上，周三的 PCE 对它的影响会比对其他几只大。上方是 50 日均线 347.06 和 12/3、12/4 的收盘价。倾向从震荡上调到震荡偏多，把握度中低。","sc":[["收益率回落，大型科技股继续回补","站上 345.87（12/4 收盘）和 347.06（50 日均线，Blockchain.News 口径），再往上是 349.46（12/7 收盘）"],["在 20 日和 50 日均线之间整理","332 到 347"],["核心 PCE 高于预期，10 年期收益率继续走高","跌回 338.65（12/11 收盘）和 337.76（12/18 收盘）以下，再往下是 332.67（12/14 收盘）"]],"watch":"341.43（12/10 收盘）能否守住、347.06（50 日均线）能否站上；周三 PCE 之后的 10 年期美债收益率；Apple 今天在 Epic 一案中的答复。"},{"t":"MSFT","n":"Microsoft","base":483.62,"lo":349.2,"hi":559.15,"cap":"3.26T","pe":22.0,"fpe":21.9,"tgt":634.14,"px":[508.29,498.3,484.52,492.5,496.13,489.93,492.85,487.2,475.46,476.54,467.11,450.0,458.57,476.88,457.89,441.6,439.91,428.19,422.28,422.29,439.2,452.15,458.76],"notes":[["12/21 收 458.76，涨 1.46%，三天累计涨 8.6%，站回 12/9 的收盘价 457.89 之上（Aktiencheck 的道指收盘一览；首尔新闻的收盘数据表同为 458.76、+1.46%）。盘中最高到过 465.74（Fox Business 的午盘报价），收盘比高点低约 7 美元。","https://aktiencheck.de/en/artikel/dow-jones-check-handelsschluss-21-12-2026-boeing-alphabet-salesforce"],["卖方目标价的最新情况：花旗 12/18 把目标价从 680 下调到 650 美元，维持买入，但对 12 月这个季度更谨慎；摩根士丹利 650、KeyBanc 630、摩根大通 625 美元，58 位分析师的平均目标价 634.14 美元。均线位置：20 日 449.23、200 日 469.52、50 日 486.69（Blockchain.News 12/21）。","https://blockchain.news/news/20261221-price-prediction-target-msft-shares-reclaim-460-as-citi-trims"],["同一篇梳理提到，补丁过程中的一次网络故障预计会让 2027 财年第二财季的 Microsoft 365 商业云指标少 1 到 2 个百分点；Jefferies 12/14 的报告则说 E7 套件的采用好于预期、Azure 需求持续。","https://blockchain.news/news/20261221-price-prediction-target-msft-shares-reclaim-460-as-citi-trims"],["OpenAI 融资方面，周一 24/7 Wall St. 转述《金融时报》的细节：贷款方希望把以芯片作抵押的贷款期限从通常的五年缩短到最短三年；OpenAI 计划到 2030 年支出 6,000 亿美元，9 月底持有现金约 1,300 亿美元，今年预计亏损约 450 亿美元，没有信用评级。","https://247wallst.com/investing/2026/12/21/why-broadcom-is-stepping-in-as-lenders-tighten-the-leash-on-openai/"]],"bias":"震荡偏多","conf":"低","view":"上期的区间是 438 到 460，周一收 458.76，在区间内、接近上沿。它三天涨了 8.6%，把 12/10 以来的跌幅收回了一大半，周一站回了 12/9 的收盘价。推动力还是卖方那句话：估值从 27 倍掉到 21 倍，担心被夸大了。但盘中 465.74 的高点没有守住，上方不远就是 200 日均线 469.52，这是第一道真正的阻力。两个没解决的问题还在：OpenAI 的贷款条件在收紧，而它占 Microsoft 商业订单积压的四成多；Microsoft 365 的故障会拖累本季度的指标。这两件事不影响短期走势，但会限制反弹的高度，这是推断。倾向维持震荡偏多，把握度低。","sc":[["大盘延续反弹，卖方继续把它列为超跌首选","越过 465.74（12/21 盘中高点，Fox Business 口径）和 469.52（200 日均线，Blockchain.News 口径），再往上是 476.88（12/8 收盘）"],["在 200 日均线下方整理","445 到 468"],["OpenAI 融资的担心发酵，或再出故障，大盘回落","跌回 457.89（12/9 收盘）和 452.15（12/18 收盘）以下，再往下是 441.60（12/10 收盘）"]],"watch":"457.89（12/9 收盘）能否守住、469.52（200 日均线）能否越过；OpenAI 融资条件的后续报道；其他软件公司的业绩预警。"},{"t":"TSLA","n":"Tesla","base":449.72,"lo":297.38,"hi":498.83,"cap":"1.38T","pe":405,"fpe":193,"tgt":406.72,"px":[383.72,374.41,345.82,385.46,384.68,380.14,400.0,413.73,424.46,424.59,424.76,410.65,368.12,364.7,349.02,347.87,349.17,362.57,366.18,363.56,376.03,393.33,391.54],"notes":[["12/21 收 391.54，跌 0.46%，是清单里周一下跌的两只之一。盘前一度到 402 附近，开盘 398.83，之后一路回落（24/7 Wall St. 的行情栏 391.54、-0.46%，首尔新闻的收盘数据表同为 -0.46%；盘前和开盘价来自 Tickeron）。","https://247wallst.com/investing/2026/12/21/tesla-is-back-near-400-after-a-14-run-is-the-rally-real/"],["Seaport Global 把目标价从 475 上调到 483 美元，维持买入，预计到 2027 年底 Robotaxi 收入达到十亿美元级别的低位；摩根士丹利（持股观望、目标价 440 美元）把四季度交付预测从 41.1 万上调到 48.5 万辆；Baird 则把评级降到中性、目标价 375 美元（Tickeron、24/7 Wall St.）。","https://tickeron.com/blogs/why-is-tesla-inc-tsla-stock-up-0-96-today-71250/"],["柏林工厂负责人蒂里希说，工厂会再招人数为“可观的四位数”的员工，与约 30 亿欧元、目标 2029 年投产的 Cybercab 厂房有关。Tickeron 列的风险包括 12/15 得州一辆无人的 Cybercab 发生的事故；50 日均线约 382 美元、200 日约 379 美元，400 到 402 美元是阻力。","https://tickeron.com/blogs/why-is-tesla-inc-tsla-stock-up-0-96-today-71250/"],["24/7 Wall St. 的梳理：FSD 有效订阅 174 万，一年前是 104 万；三季度营业利润下降 55.79%，自由现金流下降 61.63%，研发支出从 16.3 亿升到 27.6 亿美元；今年资本开支约 200 亿美元。加州的无安全员测试许可仍在审查中。","https://247wallst.com/investing/2026/12/21/tesla-is-back-near-400-after-a-14-run-is-the-rally-real/"]],"bias":"震荡，高波动","conf":"低","view":"上期的区间是 378 到 402，周一收 391.54，在区间内。它上周涨了 12.65%，周一盘前摸到 402 之后回落收跌，400 这个整数位和 11/27 的收盘价重合，第一次试探没有过去。消息面是卖方各说各的：Seaport 和摩根士丹利在上调预期，Baird 在下调评级，分歧的焦点是 Robotaxi 什么时候能变成收入。基本面的数字不支持急涨：三季度营业利润和自由现金流都降了一半以上，这是事实；股价靠的是对明年的预期，这是推断。下一个硬数据是 1 月初的四季度交付量。节前成交清淡，它的波动通常比大盘大。倾向从震荡偏多调回震荡、高波动，把握度低。","sc":[["加州批出测试许可，或四季度交付预期继续上调","站上 400.00（11/27 收盘）和约 402（12/21 盘前高位，Tickeron 口径），回补缺口到 410.65（12/4 收盘）"],["在 400 下方震荡","376 到 402"],["大盘回落，或事故调查升级","跌回约 382（50 日均线，Tickeron 口径）和 376.03（12/17 收盘）以下，再往下是 368.12（12/7 收盘）"]],"watch":"400.00（11/27 收盘）能否站上；加州机动车管理局对测试许可的答复；1 月初的四季度交付数；欧盟委员会 1 月的决定。"},{"t":"AVGO","n":"Broadcom（Avago）","base":346.1,"lo":278,"hi":495,"cap":"1.87T","pe":42.0,"fpe":19.8,"tgt":502.07,"px":[354.05,346.65,304.41,313.55,301.08,300.86,312.34,324.3,341.86,340.36,344.08,317.18,310.22,312.04,316.37,322.66,350.8,348.12,349.95,360.68,389.05,391.05,399.79],"notes":[["12/21 收 399.79，比上周五的 391.05 高 2.24%（Aktiencheck 的收盘稿；24/7 Wall St. 的行情栏同为 399.79、+2.24%）。当天是除息日，每股 0.72 美元，韩国媒体按除息后的基准价算是 +2.42%，两个数字是同一个收盘价。盘中 9:58 到过 399.83（Benzinga）。","https://aktiencheck.de/en/artikel/broadcom-aktie-insiderverkauf-hock-tan-dezember-2026"],["《金融时报》报道，Broadcom 同意为 OpenAI 定制芯片（代号 Jalapeño）所需融资的大部分兜底，规模没有披露，文章只说部署需要“数百亿美元”；贷款方希望把芯片抵押贷款的期限从通常的五年缩到最短三年。两家公司都没有确认（24/7 Wall St.、Benzinga）。","https://247wallst.com/investing/2026/12/21/why-broadcom-is-stepping-in-as-lenders-tighten-the-leash-on-openai/"],["24/7 Wall St. 补充的数字：Broadcom 的残值担保 11/1 时是 15 亿美元，管理层预计到 2027 财年末约 500 亿美元，披露的两家客户之一是 Anthropic；公司 2026 财年自由现金流 452.8 亿美元，2027 财年 AI 收入指引 1,250 亿美元。以芯片作抵押的借款总额已超过 2,300 亿美元。","https://247wallst.com/investing/2026/12/21/why-broadcom-is-stepping-in-as-lenders-tighten-the-leash-on-openai/"],["周一提交的 144 表格显示三位高管合计出售 28,813 股、约 1,130 万美元：首席执行官陈福阳 18,836 股（约 740 万美元，约占他 4 月披露持股的 2%），半导体业务总裁卡瓦斯 9,190 股，财务总监 787 股（按预设交易计划）。联合创始人萨缪里 12 月中旬按固定计划卖出 2.5 亿美元（Aktiencheck）。","https://aktiencheck.de/en/artikel/broadcom-aktie-insiderverkauf-hock-tan-dezember-2026"]],"bias":"中性偏多","conf":"中低","view":"上期的区间是 372 到 398，周一收 399.79，高于区间上沿，判断偏保守。上期把出口管制法案和 OpenAI 融资收紧都看成偏负面，市场的读法不一样：法案通过它照涨，因为它的定制芯片客户主要是美国的云公司；为 OpenAI 兜底的报道出来，股价也涨，市场把它理解成订单有保障，而不是风险在转移。后一种读法有它的道理，但担保预计一年内从 15 亿增加到约 500 亿美元，相当于一年多的自由现金流，OpenAI 的贷款方越谨慎，这笔担保越值得盯，这是推断。高管减持的金额相对持股很小。从 11/20 的 304.41 算起它已涨了三成多，400 是整数关口。倾向维持中性偏多，把握度中低。","sc":[["芯片股继续回补，市场把兜底理解为订单保障","站稳 400 之上，越过 407.50（Benzinga 列的阻力位）；更远是分析师平均目标价 502.07"],["在 400 关口附近消化涨幅","380 到 408"],["OpenAI 融资和担保的担心发酵，或芯片股回吐","跌回 391.05（12/18 收盘）和 389.05（12/17 收盘）以下，再往下是 381.96（12/18 盘中低点）和 368.58（200 日均线，Benzinga 口径）"]],"watch":"400 整数关口能否站稳；Broadcom 或 OpenAI 是否回应兜底的报道；OpenAI 贷款条件的后续；中方对法案的反应。"},{"t":"CRM","n":"Salesforce","base":264.91,"lo":146.32,"hi":269.11,"cap":"125.5B","pe":14.2,"fpe":10.3,"tgt":244.93,"px":[190.4,183.31,180.62,185.46,193.26,197.21,198.21,193.56,194.49,192.37,182.88,180.23,180.21,183.38,174.77,169.42,164.55,164.5,161.1,156.77,159.24,157.66,155.35],"notes":[["12/21 收 155.35，跌 1.47%，是道指 30 只成分股里当天最弱的；盘中最高到过 160.80，随后回吐了约 3.4%（Aktiencheck 的收盘稿和道指收盘一览，两处一致）。年内跌约 41%，收盘价比 52 周低点 146.32 高约 6%。","https://aktiencheck.de/en/artikel/salesforce-aktie-hinkt-tech-erholung-hinterher"],["Aktiencheck 的归因：周一没有公司消息，也没有新的降级。这轮科技股反弹由芯片和 AI 基础设施带动，应用软件被看作 AI 代理取代按人头收费许可之后的潜在输家；富国银行上周五在一轮软件股目标价调整里把它从 200 降到 170 美元，它没有出现在该行调查 100 位 IT 决策者得出的“预算赢家”名单里。","https://aktiencheck.de/en/artikel/salesforce-aktie-hinkt-tech-erholung-hinterher"],["KeyBanc 上周把评级降到减持、目标价 145 美元，是华尔街最低；理由是一项 IT 主管调查显示，为了给 AI、安全和硬件腾预算，Salesforce 和 ServiceNow 是企业最先考虑削减的名字。摩根士丹利同一周把目标价从 235 降到 185 美元。分析师平均目标价约 250 美元，区间 145 到约 300 美元。","https://aktiencheck.de/en/artikel/salesforce-aktie-hinkt-tech-erholung-hinterher"],["基本面没有变化：上季调整后每股收益 4.14 美元、营收约 116 亿美元，都高于预期；2027 财年调整后每股收益指引 17.31 到 17.33 美元，按上周五的价格算市盈率约 9 倍（Aktiencheck）。","https://aktiencheck.de/en/artikel/salesforce-aktie-hinkt-tech-erholung-hinterher"]],"bias":"偏弱","conf":"中低","view":"上期的区间是 150 到 162，周一收 155.35，在区间内，方向也和“偏弱”一致。它在大盘四连涨的四天里跌了三天，周一盘中冲到 160.80 又全部回吐，说明反弹就有人卖。没有新的坏消息，跌的原因是市场给整个应用软件板块重新定价：担心的不是今年的利润，而是 AI 代理会不会减少企业要买的席位数，这个问题一两个季度内证伪不了。估值到了 9 到 10 倍，离 52 周低点只有约 6%，再往下的空间按价位看有限，但便宜本身不是上涨的理由，这是推断。1 月财报季之前缺少能改变看法的事件。倾向维持偏弱，把握度中低。","sc":[["软件股补涨，公司披露 AI 产品的客户数据或加大回购","收回 157.66（12/18 收盘）和 159.24（12/17 收盘），再往上是 160.80（12/21 盘中高点）"],["在 52 周低点上方低位整理","148 到 160"],["更多卖方下调，或大盘回落","跌破 153.53（12/16 盘中低点），再往下是 6 月的收盘低点约 150.12 到 150.19 和 52 周低点 146.32"]],"watch":"153.53（12/16 盘中低点）是否守住；能否收回 159.24（12/17 收盘）；其他卖方是否继续下调、软件同行是否有业绩预警。"}],"dataNotes":"发稿时（首尔时间 12/22 早上 7 点）离美股收盘只过了一个多小时，StockAnalysis、MarketScreener、Yahoo Finance 的个股页都还停在 12/18 或盘中，收盘价主要来自当天的收盘报道，并用“涨跌幅 × 上一交易日收盘价”逐个核对。有两处来源或两个口径互相一致的：Nvidia 141.44（Aktiencheck、The Company Chronicle）、Apple 342.01、Microsoft 458.76、Amazon 269.62（Aktiencheck 的道指收盘一览、首尔新闻、24/7 Wall St.）、Meta 722.49（首尔新闻、24/7 Wall St.）、Tesla 391.54（24/7 Wall St. 的行情栏，首尔新闻的 -0.46% 与之吻合）、Broadcom 399.79（Aktiencheck、24/7 Wall St.）、Salesforce 155.35（Aktiencheck 的两篇稿件，同一网站）。推算值两个：台积电 ADR 只取到涨跌幅 +0.84%（首尔新闻一处来源），358.04 是用 355.06 乘出来的；Coupang 没有取到收盘价，也没有取到收盘涨跌幅，表里的 18.48 是 Robinhood 周一午盘的报价（另一处 Kraken 的延时报价是 18.30），不是收盘价，它的 1 日涨跌幅只能当作参考，明天的日报会换成正式收盘价。查过但没有取到这两只收盘价的来源：StockAnalysis 的概览、历史和 statistics 页，MarketScreener，Yahoo Finance，Investing.com，Morningstar，MarketBeat，Massive，台湾和韩国的收盘报道。口径不一的：Broadcom 的涨幅，按上周五收盘价算是 +2.24%，按除息后的基准价算是 +2.42%，正文用前者；Coupang 12/18 的收盘，MarketBeat 写 18.07，沿用此前两处来源一致的 18.05；VIX 收盘用首尔新闻的 17.00，Yahoo Finance 盘中页面是 17.02；10 年期美债收益率，Edaily 写约 5.02%，Aktiencheck 写 5.01%；Anthropic 盘中最大跌幅，各家写 10% 到 11% 不等。估值栏（市值、市盈率、52 周高低）沿用上期，只更新了 Nvidia 和台积电的平均目标价（231.21、592.09）。众议院表决的具体时间（收盘前还是收盘后）几家报道都没有写；白宫的立场没有查到正式表态；法案原文没有读。没有取到的：MarketAlleys 的收盘稿、美联社指数稿的几处转载（页面打不开）、消费者信心的一致预期、Coupang 周一的任何公司公告、Meta 周一是否已向以色列法庭提交答复。日历里注明只有一处来源的条目没有再核实。"};
+const pct=(a,b)=>(a==null||b==null)?null:(a/b-1)*100;
+const fmtP=(v,ap)=>v==null?"n/a":(ap?"≈":"")+(v>0?"+":"")+v.toFixed(v>-10&&v<10?2:1)+"%";
+const cls=v=>v==null?"muted":(v>=0?"up":"down");
+const last=a=>a[a.length-1];
+DATA.stocks.forEach(s=>{
+  const p=s.px, n=p.length;
+  s.close=p[n-1]; s.first=p.find(v=>v!=null);
+  s.d1=pct(p[n-1],p[n-2]); s.d5=pct(p[n-1],p[n-6]); s.m1=pct(p[n-1],s.first); s.ytd=pct(p[n-1],s.base);
+  s.up=pct(s.tgt,s.close);
+});
+
+// lead
+document.getElementById("lead").innerHTML=DATA.lead.map(x=>`<li>${x}</li>`).join("");
+// tiles
+document.getElementById("tiles").innerHTML=DATA.market.map(m=>`<div class="tile"><div class="k">${m.k}</div><div class="v">${m.v}</div><div class="d ${cls(m.d)}">${(m.d>0?"+":"")+m.d.toFixed(1)}%</div></div>`).join("");
+
+// sparkline
+function sparkSVG(s,w=160,h=46){
+  const pts=s.px.map((v,i)=>v==null?null:[i,v]).filter(Boolean);
+  const vs=pts.map(p=>p[1]), mn=Math.min(...vs), mx=Math.max(...vs), n=s.px.length-1, pad=5;
+  const X=i=>pad+i/n*(w-2*pad), Y=v=>pad+(1-(v-mn)/(mx-mn||1))*(h-2*pad);
+  const d=pts.map((p,i)=>(i?"L":"M")+X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)).join(" ");
+  const e=last(pts), col=s.m1>=0?"var(--up)":"var(--down)";
+  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="${s.t} 近一个月走势"><path d="${d}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><circle class="end" cx="${X(e[0]).toFixed(1)}" cy="${Y(e[1]).toFixed(1)}" r="3.5" fill="${col}" stroke="var(--card)" stroke-width="1.5"/><line class="cur" x1="0" x2="0" y1="0" y2="${h}" stroke="var(--muted)" stroke-width="1" visibility="hidden" vector-effect="non-scaling-stroke"/></svg>`;
+}
+
+// overview table
+document.getElementById("overview").innerHTML=
+ `<thead><tr><th>代码</th><th>收盘价</th><th>1 日</th><th>5 日</th><th>1 个月</th><th>年内</th></tr></thead><tbody>`+
+ DATA.stocks.map(s=>`<tr><td><span class="tk">${s.t}</span><span class="nm">${s.n}</span></td><td class="num">${s.approx?"≈":""}$${s.close.toFixed(2)}</td><td class="num ${cls(s.d1)}">${fmtP(s.d1,s.approx)}</td><td class="num ${cls(s.d5)}">${fmtP(s.d5,s.approx)}</td><td class="num ${cls(s.m1)}">${fmtP(s.m1,s.approx)}</td><td class="num ${cls(s.ytd)}">${fmtP(s.ytd,s.approx)}</td></tr>`).join("")+`</tbody>`;
+
+// bars
+function drawBars(k){
+  const rows=DATA.stocks.filter(r=>r[k]!=null).sort((a,b)=>b[k]-a[k]);
+  const vs=rows.map(r=>r[k]), mn=Math.min(0,...vs), mx=Math.max(0,...vs), span=(mx-mn)||1, z=(0-mn)/span*100;
+  document.getElementById("bars").innerHTML=rows.map(r=>{
+    const v=r[k], w=Math.abs(v)/span*100, left=v>=0?z:z-w;
+    return `<div class="bar-row" title="${r.n} ${fmtP(v)}"><span class="tk">${r.t}</span><div class="bar-track"><div class="bar-fill" style="left:${left}%;width:${Math.max(w,0.6)}%;background:${v>=0?"var(--up)":"var(--down)"}"></div><div class="bar-zero" style="left:${z}%"></div></div><span class="bar-val ${cls(v)}">${fmtP(v,r.approx)}</span></div>`;
+  }).join("");
+}
+drawBars("d1");
+document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  drawBars(b.dataset.k);
+}));
+
+// sparks
+const sp=document.getElementById("sparks");
+sp.innerHTML=DATA.stocks.map((s,i)=>`<div class="spark" data-i="${i}"><div class="top"><span class="tk">${s.t}</span><span class="num small ${cls(s.m1)}">${fmtP(s.m1,s.approx)}</span></div>${sparkSVG(s)}<div class="read">$${s.first.toFixed(2)} → $${s.close.toFixed(2)}</div></div>`).join("");
+sp.querySelectorAll(".spark").forEach(el=>{
+  const s=DATA.stocks[+el.dataset.i], svg=el.querySelector("svg"), cur=el.querySelector(".cur"), read=el.querySelector(".read");
+  const rest=read.textContent;
+  const move=ev=>{
+    const r=svg.getBoundingClientRect(), n=s.px.length-1;
+    let i=Math.round(((ev.clientX-r.left)/r.width*160-5)/150*n); i=Math.max(0,Math.min(n,i));
+    while(s.px[i]==null&&i>0)i--;
+    const x=5+i/n*150; cur.setAttribute("x1",x);cur.setAttribute("x2",x);cur.setAttribute("visibility","visible");
+    read.textContent=DATA.dates[i]+" 收 $"+s.px[i].toFixed(2);
+  };
+  svg.addEventListener("pointermove",move); svg.addEventListener("pointerdown",move);
+  svg.addEventListener("pointerleave",()=>{cur.setAttribute("visibility","hidden");read.textContent=rest;});
+});
+
+// ranges
+document.getElementById("ranges").innerHTML=DATA.stocks.map(s=>{
+  const pos=Math.max(0,Math.min(100,(s.close-s.lo)/(s.hi-s.lo)*100)), off=pct(s.close,s.hi);
+  return `<div class="rng-row"><span class="num" style="font-weight:600;font-size:12.5px">${s.t}</span><div><div class="rng-track"><div class="rng-dot" style="left:${pos}%"></div></div><div class="rng-ends"><span>${s.lo.toFixed(2)}</span><span>${s.hi.toFixed(2)}</span></div></div><span class="num small muted" style="text-align:right">距高点 ${off.toFixed(0)}%</span></div>`;
+}).join("");
+
+// valuation
+const f1=v=>v==null?"亏损":v.toFixed(1);
+document.getElementById("val").innerHTML=
+ `<thead><tr><th>代码</th><th>市值</th><th>PE(TTM)</th><th>远期 PE</th><th>目标价</th><th>较现价</th></tr></thead><tbody>`+
+ DATA.stocks.map(s=>`<tr><td><span class="tk">${s.t}</span></td><td class="num">$${s.cap}</td><td class="num">${f1(s.pe)}</td><td class="num">${s.fpe==null?"n/a":s.fpe.toFixed(1)}</td><td class="num">$${s.tgt.toFixed(2)}</td><td class="num">${fmtP(s.up,s.approx)}</td></tr>`).join("")+`</tbody>`;
+
+// stock notes + analysis
+const KS=["上行","基准","下行"];
+document.getElementById("stocks").innerHTML=DATA.stocks.map(s=>`<article class="card stock" id="s-${s.t}"><div class="hd"><h3>${s.n}<span class="tag num">${s.t}</span></h3><span class="px">${s.approx?"≈":""}$${s.close.toFixed(2)} <span class="${cls(s.d1)}">${fmtP(s.d1,s.approx)}</span></span></div>
+<div class="sub">情报</div><ul>${s.notes.map(n=>`<li>${n[0]} <a class="small" href="${n[1]}" target="_blank" rel="noopener">来源</a></li>`).join("")}</ul>
+<div class="sub">分析</div><p>${s.view}</p>
+<div class="sub">预测（未来 1 至 2 周）</div><div><span class="bias">${s.bias}</span> <span class="small muted">把握度 ${s.conf}</span></div>
+<div class="scen">${s.sc.map((c,i)=>`<div class="s"><span class="k">${KS[i]}</span><span>${c[0]}<span class="lv">${c[1]}</span></span></div>`).join("")}</div>
+<p class="watch">观察信号：${s.watch}</p></article>`).join("");
+document.getElementById("chips").innerHTML=DATA.stocks.map(s=>`<button type="button" data-t="${s.t}">${s.t}</button>`).join("");
+document.querySelectorAll("#chips button").forEach(b=>b.addEventListener("click",()=>document.getElementById("s-"+b.dataset.t).scrollIntoView({behavior:"smooth",block:"start"})));
+
+// outlook
+document.getElementById("mview").innerHTML=DATA.mview.map(x=>`<li>${x}</li>`).join("");
+document.getElementById("mscen").innerHTML=DATA.mscen.map(c=>`<div class="s"><span class="k">${c[0]}<span class="lv">${c[1]}</span></span><span>${c[2]}</span></div>`).join("");
+document.getElementById("biasT").innerHTML=`<thead><tr><th>代码</th><th>倾向</th><th>把握度</th><th>基准情景下的区间</th></tr></thead><tbody>`+DATA.stocks.map(s=>`<tr><td><span class="tk">${s.t}</span></td><td><span class="bias">${s.bias}</span></td><td>${s.conf}</td><td class="num">${s.sc[1][1]}</td></tr>`).join("")+`</tbody>`;
+
+// dynamic captions + review
+{const d=DATA.dates,n=d.length;
+ document.getElementById("basis").textContent=`5 日 = 相对 ${d[n-6]} 收盘；1 个月 = 相对 ${d[0]} 收盘；年内 = 相对上一年最后一个交易日收盘。带 ≈ 的数字为间接来源推算。`;
+ document.getElementById("sparkH").textContent=`近一个月走势（${d[0]} 至 ${d[n-1]} 收盘）`;
+ const rv=DATA.review||[], rs=document.getElementById("reviewS");
+ if(rv.length){rs.removeAttribute("data-empty");
+  document.getElementById("reviewT").innerHTML=`<thead><tr><th>代码</th><th>上期倾向</th><th>上期基准区间</th><th>最新收盘</th><th>结果</th></tr></thead><tbody>`+rv.map(r=>`<tr><td><span class="tk">${r.t}</span></td><td>${r.bias}</td><td class="num">${r.range}</td><td class="num">${r.actual}</td><td>${r.result}</td></tr>`).join("")+`</tbody>`;
+  document.getElementById("reviewN").textContent=DATA.reviewNote||"";}
+ else rs.remove();}
+
+// tabs
+const TABS=["overview","charts","stocks","outlook"];
+function show(t){ if(!TABS.includes(t))t="overview";
+  document.querySelectorAll("section[data-tab]").forEach(x=>x.hidden=x.dataset.tab!==t);
+  document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.go===t)); }
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{show(b.dataset.go);try{history.replaceState(null,"","#"+b.dataset.go);}catch(e){location.hash=b.dataset.go;}window.scrollTo(0,0);}));
+window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+
+// calendar
+document.getElementById("cal").innerHTML=DATA.cal.map(c=>`<div class="d">${c[0]}</div><div>${c[1]}</div>`).join("");
+
+// up/down colour convention
+const root=document.documentElement, btn=document.getElementById("updown");
+function setUD(v){root.setAttribute("data-updown",v);btn.textContent=v==="us"?"切换为 红涨绿跌":"切换为 绿涨红跌";}
+let ud="cn"; try{ud=localStorage.getItem("updown")||"cn";}catch(e){}
+setUD(ud);
+btn.addEventListener("click",()=>{ud=ud==="cn"?"us":"cn";setUD(ud);try{localStorage.setItem("updown",ud);}catch(e){}});
+</script>
+</body>
+</html>
