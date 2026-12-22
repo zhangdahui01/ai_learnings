@@ -1,0 +1,22 @@
+# What a reviewer checks in {{REPO_NAME}}
+
+Written by the code owners. The Reviewer role reads it on every pull request.
+
+## A change fails review when
+
+- (list what a real failure looks like here: the bugs that have hurt before)
+- the pull request has no run evidence (command + output, report link or recording)
+- a test was weakened, skipped or deleted to make the change pass
+
+## Do not report
+
+- style, naming and formatting (the linter owns them)
+- paths: `docs/`, generated files, lock files
+
+## Rules for findings
+
+- Every finding names a file and a line and says what breaks, for whom.
+- At most 3 nits per review. Start the summary with the count: "2 important, 1 nit".
+- Tag each finding `Important`, `Nit` or `Pre-existing` (old code is not the author's fault).
+- After 3 rounds stop adding findings: ask the author to reconsider the approach and tell the owner.
+- From round 2 on, review only the new diff. Name the class of bug so all instances get fixed at once.

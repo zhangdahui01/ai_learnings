@@ -1,0 +1,39 @@
+# {{REPO_NAME}}: instructions for every agent
+
+{{ONE_LINE}}
+
+## Start of every session (do this before the task)
+
+1. Read this file, then `docs/map.md` (which directory owns what).
+2. Read the knowledge repo index `{{BRAIN_PATH}}/index.md` and the last three entries of
+   `{{BRAIN_PATH}}/journal/` that mention this repository.
+3. Read `agents/<your role>.md` if you were started in a role, and `REVIEW.md` if you review.
+
+## How to check your work
+
+```bash
+{{TEST_COMMAND}}
+```
+
+A task is done only with evidence: the command you ran and its output, a report link, a screenshot or a
+recording. "It should work" is not evidence. End-to-end changes are verified with `skills/verify`
+(or the repository's own chain check) and the result card goes into the pull request.
+
+## Conventions
+
+- (add a rule here only after an agent actually got it wrong; keep this file under 100 lines)
+
+## Not goals
+
+- (what this repository deliberately does not do)
+
+## End of every session
+
+Write the handoff with `skills/handoff`: three lines in `{{BRAIN_PATH}}/journal/` (done, not done,
+learned). A session without a handoff is not finished.
+
+## Limits
+
+- Never write secrets to files, logs, pull requests or the knowledge repo. Say where to get them.
+- Changes to guardrails (lint rules, CI workflows, `REVIEW.md`, `agents/`) are high risk: two people approve.
+- An agent's approval never counts as a person's approval.
