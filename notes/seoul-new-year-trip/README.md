@@ -11,3 +11,11 @@
 - 2026-12-19：新增 `docs/reports/seoul-new-year-trip/day2/index.html`，第 2 天（景福宫、青瓦台、北村、汉南洞）的手绘 SVG 路线图和详细走法；车费、时间为估算，餐厅地址未逐一核实。
 - 2026-12-19：day2 页面加入 14 段导游词，点地图上的红色数字或下方按钮弹出浮层阅读；内容为常见历史说法的整理，未逐条查证出处。
 - 2026-12-25：第 3 天改为圣水洞证件照、狎鸥亭逛街、蚕室剪发、宫廷菜，南山移到备选；新增 `hanbok-makeup/` 页（7 家化妆和韩服店对比，结论首选 hanokhanbok）；诊所页 `seoul-clinic-picks` 加入“1 月 4 日怎么约”一节。未核实：各店 1/2、1/3 的空位，hanokhanbok 的现价，K-beauty 工作室的电话。
+
+## 2026-12-25 (2)
+
+- Main page: photos are now swipeable carousels (scroll-snap) per day; Seongsu photo replaced.
+- Day 1: added Seoul Sky after dinner (Fri/Sat open to 23:00, last entry 22:00) with a timing note.
+- New `day3/` page: hand-drawn map of Seongsu and Apgujeong/Dosan with 16 tap-to-open shop cards, timetable and transit.
+- Day 4: direct links to the clinic page `#jan4`.
+- Shop hours and coordinates from Google Maps on 2026-12-25; Seoul Sky hours and price from third-party summaries of the official calendar, not the official site.
