@@ -19,3 +19,9 @@
 - New `day3/` page: hand-drawn map of Seongsu and Apgujeong/Dosan with 16 tap-to-open shop cards, timetable and transit.
 - Day 4: direct links to the clinic page `#jan4`.
 - Shop hours and coordinates from Google Maps on 2026-12-25; Seoul Sky hours and price from third-party summaries of the official calendar, not the official site.
+
+## 2026-12-26
+
+- New `indoor/` page: four half-day indoor places and four short experiences (jjimjilbang, perfume, ring making, photo booth) with transit, how-to and prices.
+- Day 2 gained two indoor museum stops; haircut dropped from day 3; booked tags only on the three restaurants.
+- Prices on the indoor page come from booking platforms and third-party round-ups, not official sites.
