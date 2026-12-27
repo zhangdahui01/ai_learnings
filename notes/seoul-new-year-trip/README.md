@@ -25,3 +25,9 @@
 - New `indoor/` page: four half-day indoor places and four short experiences (jjimjilbang, perfume, ring making, photo booth) with transit, how-to and prices.
 - Day 2 gained two indoor museum stops; haircut dropped from day 3; booked tags only on the three restaurants.
 - Prices on the indoor page come from booking platforms and third-party round-ups, not official sites.
+
+## 2026-12-27
+
+- New `indoor-plan/` page: the four days with no outdoor sightseeing. Day 2 is Leeum, lunch in Hannam, The Hyundai Seoul, then Restaurant Allen. Day 3 is the National Museum and Shinsegae Gangnam.
+- Jjimjilbang removed from every page.
+- Day 3 on the main page was already switched to the museum and Shinsegae on 2026-12-26; the main page still shows the palace version of day 2.
