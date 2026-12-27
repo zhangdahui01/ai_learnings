@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>首尔元旦 4 天 3 晚 · 室内版</title>
+<meta name="description" content="2027 年 1 月 1 日到 1 月 4 日的首尔行程：每天去哪、吃什么、医美怎么排、机票怎么选。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a friend's hand-made trip card, warm and unhurried, winter evening in Seoul
+   IDEA: four day "tickets" you can read on a phone in the taxi, then the practical bits
+   COLOUR and TYPE: warm paper ground, plum ink, one persimmon accent; system CJK sans
+   LAYOUT: one column, timeline per day, tables scroll sideways */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbf7f2,#17131a);--ink:light-dark(#2b1f2e,#f1e9ee);--sub:light-dark(#7a6a78,#b3a4b1);
+ --line:light-dark(#eadfd6,#322a35);--card:light-dark(#ffffff,#201a24);
+ --acc:light-dark(#d2552b,#ff9a6b);--soft:light-dark(#fdeee4,#2c2027);--ok:light-dark(#2f7d5b,#6fd0a4)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+main{max-width:820px;margin:0 auto;padding:24px max(4vw,16px) 80px}
+a{color:var(--acc)}
+.back{font-size:14px;color:var(--sub)}
+h1{font-size:clamp(30px,7vw,46px);line-height:1.1;margin:14px 0 8px;text-wrap:balance}
+.lead{font-size:17px;color:var(--sub);max-width:60ch}
+h2{font-size:clamp(21px,4.4vw,27px);margin:44px 0 10px;padding-top:20px;border-top:1px solid var(--line)}
+h3{font-size:18px;margin:0 0 2px}
+p{margin:.5em 0}
+.note{font-size:13px;color:var(--sub)}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.nav a{font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--ink);background:var(--card)}
+.day{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 18px 8px;margin:16px 0}
+.day .d{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:var(--acc);border-radius:999px;padding:2px 12px}
+.day .theme{color:var(--sub);font-size:14px;margin:2px 0 10px}
+ol.tl{list-style:none;margin:0;padding:0}
+ol.tl li{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px dashed var(--line)}
+ol.tl time{font-weight:700;font-variant-numeric:tabular-nums;color:var(--acc)}
+ol.tl b{display:block}
+ol.tl span{display:block;font-size:14px;color:var(--sub)}
+ol.tl a{font-size:13px}
+.scroll{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--card);border-radius:12px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{white-space:nowrap;color:var(--sub);font-weight:600}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.box{background:var(--soft);border-radius:14px;padding:14px 16px;margin:14px 0}
+.box ul,ul.plain{margin:6px 0;padding-left:1.2em}
+.box li,ul.plain li{margin:4px 0}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:6px;padding:0 6px;color:var(--sub);white-space:nowrap}
+.tag.ok{color:var(--ok);border-color:var(--ok)}
+footer{margin-top:48px;font-size:13px;color:var(--sub)}
+
+.hero{position:relative;margin:14px 0 18px;border-radius:18px;overflow:hidden}
+.hero img{display:block;width:100%;height:min(58vw,360px);object-fit:cover}
+.hero div{position:absolute;inset:auto 0 0 0;padding:48px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff}
+.hero h1{margin:0;color:#fff}.hero p{margin:6px 0 0;color:#fff;opacity:.92}
+.ph{display:grid;gap:8px;margin:12px 0 14px}.ph.two{grid-template-columns:1fr 1fr}
+.ph figure{margin:0;position:relative;border-radius:12px;overflow:hidden}
+.ph img{display:block;width:100%;height:min(46vw,260px);object-fit:cover}.ph.two img{height:min(34vw,200px)}
+.ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 7px;font-size:12px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+
+.swp{margin:12px 0 14px}.sw{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;border-radius:14px}
+.sw::-webkit-scrollbar{display:none}.sw figure{flex:0 0 86%;margin:0;position:relative;border-radius:14px;overflow:hidden;scroll-snap-align:center;background:#d9cdb8}
+.sw figure:only-child{flex-basis:100%}.sw img{display:block;width:100%;height:min(62vw,380px);object-fit:cover}
+.sw figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;font-size:13px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+.swi{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:12.5px;color:var(--sub)}
+.dots{display:flex;gap:5px;flex-wrap:wrap}.dots i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .2s,transform .2s}.dots i.on{background:var(--red,var(--acc));transform:scale(1.35)}
+.swi .cnt{font-variant-numeric:tabular-nums}.swi .tip{margin-left:auto}
+.go{display:block;margin:8px 0;padding:10px 14px;border:1.5px solid var(--acc);border-radius:12px;text-decoration:none;font-weight:600;background:var(--soft)}
+.hmap{display:block;position:relative;margin:12px 0;background:#fbf4e2;border:2px solid #3b2f2a;border-radius:14px;overflow:hidden;box-shadow:4px 5px 0 rgba(59,47,42,.18);text-decoration:none}
+.hmap svg{display:block;width:100%;height:auto}
+.hmap span{display:block;text-align:center;font-size:14px;font-weight:600;padding:9px;background:#fff8d6;border-top:2px solid #3b2f2a;color:#b5402a}
+.hmap svg text{font-family:"ZCOOL XiaoWei","Noto Serif SC","Songti SC",serif;fill:#3b2f2a}
+.hmap .ttl{font:400 46px "Ma Shan Zheng","ZCOOL XiaoWei",cursive}.hmap .ttl2{font:400 40px "Ma Shan Zheng","ZCOOL XiaoWei",cursive;fill:#e4572e}
+.hmap .sub{font-size:16px;fill:#7a6a5c}.hmap .big{font:400 26px "Ma Shan Zheng","ZCOOL XiaoWei",cursive}
+.hmap .lb{font-size:17px}.hmap .sm{font-size:14px;fill:#6b5b4e}.hmap .rd{font-size:13px;fill:#8a7450;letter-spacing:2px}
+.hmap .nt{font-size:14.5px}.hmap .num{font:700 19px Georgia,serif;fill:#fff}.hmap .m{font:700 14px Arial,sans-serif;fill:#2a6f4e}
+.hmap .r{fill:#b5402a}.hmap .g{fill:#4d7346}.hmap .b{fill:#2f6fb0}
+.mh{margin:14px 0 0;font-size:15px}
+.icg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0}
+.ic{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink)}
+.ic img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--line)}
+.ic b{padding:8px 10px 0;font-size:15px;line-height:1.3}.ic span{padding:2px 10px 0;font-size:12.5px;color:var(--sub);line-height:1.45}
+.ic em{padding:6px 10px 10px;font-style:normal;font-size:12.5px;color:var(--acc);font-weight:600;margin-top:auto}
+.credits{font-size:11px;line-height:1.7;color:var(--sub);margin-top:22px}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../">← 原版行程（含景福宫、北村）</a>
+<div class="hero"><img src="https://images.unsplash.com/photo-1777969664339-e60fb94a07a6?auto=format&fit=crop&w=1200&q=70" alt="乐天世界塔倒映在石村湖上"><div><h1>首尔元旦 4 天 3 晚 · 室内版</h1><p>1 月 1 日（周五）下午到，1 月 4 日（周一）晚上走。天太冷，这一版全程在室内：美术馆、百货、博物馆、逛街，加三顿订好的饭和医美。</p></div></div>
+<p class="note">更新日期：2026-12-27 · 韩元粗略按 ₩10,000 ≈ ¥50 换算</p>
+<nav class="nav"><a href="#days">每天行程</a><a href="#food">三顿重点饭</a><a href="#beauty">医美</a><a href="#flight">航班</a><a href="#pack">带什么</a><a href="#indoor">还想加点什么</a></nav>
+<div class="box"><b>为什么改成室内版</b>
+<ul>
+<li>预报 1 月 1 日晴，最高 -2°、最低 -11°；1 月 2 日和 3 日都有雪，最高 -6° 和 -4°，最低 -11°。</li>
+<li>所以去掉了景福宫和北村，换成美术馆和百货。每天在室外的时间只有上下车那几步。</li>
+</ul></div>
+<div class="box" id="pages"><b>相关页面</b>
+<ul>
+<li><a href="../indoor/">室内去处的详细玩法：博物馆、百货、乐天世界、调香水、做戒指、四格自拍</a></li>
+<li><a href="../../seoul-clinic-picks/#jan4">医美：三家诊所怎么约、多少钱</a></li>
+<li><a href="../">原版行程：天气好时的景福宫、北村路线</a></li>
+</ul></div>
+
+
+<h2 id="days">每天行程</h2>
+
+<section class="day">
+<span class="d">第 1 天 · 1/1 周五（韩国公休日）</span>
+<h3>落地、韩牛、乐天世界塔夜景</h3>
+<p class="theme">到得晚，只在家附近活动</p>
+<div class="swp "><div class="sw" tabindex="0" aria-label="照片，左右滑动"><figure><img src="https://images.unsplash.com/photo-1777969664339-e60fb94a07a6?auto=format&fit=crop&w=1200&q=70" alt="乐天世界塔倒映在石村湖上" loading="lazy"><figcaption>乐天世界塔倒映在石村湖上</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1777969607930-6fdc0d765d8f?auto=format&fit=crop&w=1200&q=70" alt="傍晚的石村湖和乐天世界塔" loading="lazy"><figcaption>傍晚的石村湖和乐天世界塔</figcaption></figure><figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Lotte_World_night_view_2.jpg/1280px-Lotte_World_night_view_2.jpg" alt="石村湖边的乐天世界夜景" loading="lazy"><figcaption>石村湖边的乐天世界夜景</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1703838078830-c639058d9522?auto=format&fit=crop&w=1200&q=70" alt="塔身的夜间灯光，观景台在最顶上" loading="lazy"><figcaption>塔身的夜间灯光，观景台在最顶上</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1797890225532-1032d1b8252a?auto=format&fit=crop&w=1200&q=70" alt="乐天世界塔和汉江上的桥" loading="lazy"><figcaption>乐天世界塔和汉江上的桥</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1581158044435-97fbb76c5642?auto=format&fit=crop&w=1200&q=70" alt="从远处看，它比周围所有楼高出一大截" loading="lazy"><figcaption>从远处看，它比周围所有楼高出一大截</figcaption></figure></div><div class="swi"><span class="dots"></span><span class="cnt">1 / 6</span><span class="tip">左右滑动 →</span></div></div>
+
+<ol class="tl">
+<li><time>16:40</time><div><b>到首尔</b><span>出关后回蚕室放行李，预计 19 点前到</span></div></li>
+<li><time>19:30</time><div><b>韩牛：MUU 韩牛 Dining 石村湖店</b><span>松坡区梧琴路 18 街 12，2 层，离住处走路几分钟。套餐形式，店员在桌边帮烤，环境适合慢慢吃 <i class="tag ok">已订</i></span><a href="https://www.google.com/maps/search/?api=1&query=MUU한우다이닝+석촌호수">地图</a></div></li>
+<li><time>21:10</time><div><b>去乐天世界塔</b><span>打车几分钟。走路约 10–15 分钟，要经过湖边，当晚最低 -11°，怕冷就别走</span></div></li>
+<li><time>21:30</time><div><b>Seoul Sky 观景台（乐天世界塔 117–123 层）</b><span>松坡区奥林匹克路 300，售票和入口在乐天世界塔地下 1 层。周五、周六开到 23:00，<b style="display:inline">最晚 22:00 入场</b>。成人票约 ₩33,000，网上提前买更便宜。500 米高，能看到整条汉江的灯</span><a href="https://www.google.com/maps/search/?api=1&query=서울스카이">地图</a></div></li>
+<li><time>22:45</time><div><b>下塔回家</b><span>走路几分钟</span></div></li>
+</ol>
+<div class="box"><b>晚饭和登塔会不会冲突</b>
+<ul>
+<li>不冲突，但没有多少余量。19:30 开吃，韩牛套餐约一个半小时，21:10 前要结账出门，21:30 进场，离 22:00 截止入场还有半小时。</li>
+<li>想从容一点：把韩牛订到 19:00。</li>
+<li>当天太累或者阴天看不远：吃完直接回家。登塔可以挪到 1/2 晚上，那天是周六，同样开到 23:00，但米其林那顿结束可能已经 21:00 以后，打车回蚕室要 20 分钟，会更赶。</li>
+</ul></div>
+</section>
+
+<section class="day">
+<span class="d">第 2 天 · 1/2 周六</span>
+<h3>Leeum 美术馆、The Hyundai Seoul、米其林二星</h3>
+<p class="theme">上午在汉南洞看美术馆，下午在汝矣岛逛首尔最红的百货，晚上江南吃饭。全天打车，不在外面走</p>
+<div class="swp "><div class="sw" tabindex="0" aria-label="照片，左右滑动"><figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Museums_of_Seoul_-_SeoulMuseums2380.jpg/1280px-Museums_of_Seoul_-_SeoulMuseums2380.jpg" alt="Leeum 美术馆里的旋转楼梯" loading="lazy"><figcaption>Leeum 美术馆里的旋转楼梯</figcaption></figure><figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Hannam-dong%2C_where_art_and_culture_meet.jpg/1280px-Hannam-dong%2C_where_art_and_culture_meet.jpg" alt="汉南洞，Leeum 美术馆外" loading="lazy"><figcaption>汉南洞，Leeum 美术馆外</figcaption></figure><figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Leeum%2C_Samsung_Museum_of_Art.jpg/1280px-Leeum%2C_Samsung_Museum_of_Art.jpg" alt="Leeum 美术馆的夜晚" loading="lazy"><figcaption>Leeum 美术馆的夜晚</figcaption></figure><figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/%EB%B0%B1%EC%9E%90_%EC%B2%AD%ED%99%94%EB%A7%A4%EC%A3%BD%EB%AC%B8_%ED%95%AD%EC%95%84%EB%A6%AC.jpg/1280px-%EB%B0%B1%EC%9E%90_%EC%B2%AD%ED%99%94%EB%A7%A4%EC%A3%BD%EB%AC%B8_%ED%95%AD%EC%95%84%EB%A6%AC.jpg" alt="馆藏的朝鲜青花白瓷罐" loading="lazy"><figcaption>馆藏的朝鲜青花白瓷罐</figcaption></figure><figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Avalokite%C5%9Bvara_Leeum_Museum_of_Art.jpg/1280px-Avalokite%C5%9Bvara_Leeum_Museum_of_Art.jpg" alt="馆藏的金铜观音像" loading="lazy"><figcaption>馆藏的金铜观音像</figcaption></figure><figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/The_Hyundai_Seoul_Yeoui-dong_3.jpg/1280px-The_Hyundai_Seoul_Yeoui-dong_3.jpg" alt="The Hyundai Seoul 的楼层内部" loading="lazy"><figcaption>The Hyundai Seoul 的楼层内部</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1666147833233-799a9c6224c4?auto=format&fit=crop&w=1200&q=70" alt="汝矣岛的天际线，百货就在这片高楼中间" loading="lazy"><figcaption>汝矣岛的天际线，百货就在这片高楼中间</figcaption></figure></div><div class="swi"><span class="dots"></span><span class="cnt">1 / 7</span><span class="tip">左右滑动 →</span></div></div>
+<a class="go" href="../indoor/#hyundai">→ The Hyundai Seoul 怎么逛：每一层看什么</a>
+<ol class="tl">
+<li><time>09:30</time><div><b>蚕室打车去汉南洞</b><span>约 25 分钟。给司机看 <b style="display:inline">리움미술관</b></span></div></li>
+<li><time>10:00</time><div><b>Leeum 美术馆（리움미술관）</b><span>龙山区梨泰院路 55 街 60。三星文化财团的美术馆，周六 10:00–18:00。一栋楼看韩国古美术：高丽青瓷、朝鲜白瓷、金铜佛像，沿着白色旋转楼梯一层层往下走；另一栋看当代艺术。三栋楼分别出自三位国际建筑师。逛 2 小时</span><a href="https://www.google.com/maps/search/?api=1&query=리움미술관">地图</a></div></li>
+<li><time>12:10</time><div><b>午饭：Summer Lane</b><span>龙山区梨泰院路 55ga 街 49，从美术馆走 3 分钟。澳式早午餐，三文鱼华夫班尼迪克蛋、可颂法式吐司，咖啡好。在柜台点单</span><a href="https://www.google.com/maps/search/?api=1&query=Summer+Lane+한남">地图</a></div></li>
+<li><time>13:30</time><div><b>打车去汝矣岛</b><span>约 20–25 分钟。给司机看 <b style="display:inline">더현대 서울</b></span></div></li>
+<li><time>14:00</time><div><b>The Hyundai Seoul（더현대 서울）</b><span>永登浦区汝矣大路 108。先上 5 层的室内花园，头顶是整片玻璃天窗；再看 1 层的 12 米瀑布；地下 2 层是年轻品牌和快闪店；最后在地下 1 层的美食街吃甜品。周六开到 20:30</span><a href="https://www.google.com/maps/search/?api=1&query=더현대+서울">地图</a></div></li>
+<li><time>17:40</time><div><b>打车去江南</b><span>周六傍晚约 30–40 分钟，这个时间必须上车</span></div></li>
+<li><time>18:30</time><div><b>米其林二星：Restaurant Allen</b><span>江南区德黑兰路 231，Centerfield 2 层。当代韩式法餐，一套吃 2.5–3 小时 <i class="tag ok">已订</i></span><a href="https://www.google.com/maps/search/?api=1&query=레스토랑+알렌">地图</a></div></li>
+<li><time>21:30</time><div><b>打车回蚕室</b><span>约 20 分钟</span></div></li>
+</ol>
+<div class="box"><b>这一天怎么坐车</b>
+<ul>
+<li>三段都建议打车，Kakao T 或 Uber 都行，全天车费估 ₩70,000–90,000。</li>
+<li>想坐地铁去 Leeum：蚕室坐 2 号线到新堂，换 6 号线 3 站到汉江镇，1 号口出来上坡走 8 分钟，全程约 45 分钟。</li>
+<li>汝矣岛去江南堵车时：汝矣岛站坐 9 号线急行 4 站到新论岘，出站再打车 5 分钟到 Centerfield。</li>
+</ul></div>
+<div class="box"><b>要知道的</b>
+<ul>
+<li>Leeum 官网可以提前 14 天预约，也能现场买票。特展单独收费。</li>
+<li>The Hyundai Seoul 周六人多，地下 1 层的网红甜品店要排队。</li>
+</ul></div>
+</section>
+
+<section class="day">
+<span class="d">第 3 天 · 1/3 周日</span>
+<h3>国立中央博物馆、新世界江南逛街、宫廷菜</h3>
+<p class="theme">天冷，这一天全程在室内：上午看博物馆，中午到下午在江南吃饭、逛街，晚上回蚕室</p>
+<div class="swp "><div class="sw" tabindex="0" aria-label="照片，左右滑动"><figure><img src="https://images.unsplash.com/photo-1685455928918-85b207d59a77?auto=format&fit=crop&w=1200&q=70" alt="国立中央博物馆的中庭" loading="lazy"><figcaption>国立中央博物馆的中庭</figcaption></figure><figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Pensive_Bodhisattva_01.jpg/1280px-Pensive_Bodhisattva_01.jpg" alt="“思惟空间”里的金铜半跏思惟像" loading="lazy"><figcaption>“思惟空间”里的金铜半跏思惟像</figcaption></figure><figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Main_hall_of_the_National_Museum_of_Korea.jpg/1280px-Main_hall_of_the_National_Museum_of_Korea.jpg" alt="博物馆里贯穿三层的长廊" loading="lazy"><figcaption>博物馆里贯穿三层的长廊</figcaption></figure><figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/%EA%B5%AD%EB%A6%BD%EC%A4%91%EC%95%99%EB%B0%95%EB%AC%BC%EA%B4%803%EC%B8%B5%EC%A1%B0%EA%B0%81%EA%B3%B5%EC%98%88%EA%B4%8001.jpg/1280px-%EA%B5%AD%EB%A6%BD%EC%A4%91%EC%95%99%EB%B0%95%EB%AC%BC%EA%B4%803%EC%B8%B5%EC%A1%B0%EA%B0%81%EA%B3%B5%EC%98%88%EA%B4%8001.jpg" alt="3 层的佛像展厅" loading="lazy"><figcaption>3 层的佛像展厅</figcaption></figure><figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/%EC%84%BC%ED%8A%B8%EB%9F%B4_%EC%A7%80%ED%95%98%ED%86%B5%EB%A1%9C.jpg/1280px-%EC%84%BC%ED%8A%B8%EB%9F%B4_%EC%A7%80%ED%95%98%ED%86%B5%EB%A1%9C.jpg" alt="高速巴士客运站地下，连着新世界百货和 Goto Mall" loading="lazy"><figcaption>高速巴士客运站地下，连着新世界百货和 Goto Mall</figcaption></figure></div><div class="swi"><span class="dots"></span><span class="cnt">1 / 5</span><span class="tip">左右滑动 →</span></div></div>
+<a class="go" href="../indoor/#museum">→ 博物馆怎么逛：思惟空间、新罗金冠、文创商店</a>
+<a class="go" href="../indoor/#shinsegae">→ 新世界江南店和 Goto Mall 怎么逛</a>
+<ol class="tl">
+<li><time>09:30</time><div><b>蚕室站出发，坐地铁去博物馆</b><span>2 号线坐 2 站到综合运动场，换 9 号线急行坐 5 站到铜雀，再换 4 号线坐 1 站到二村。约 40–45 分钟，具体走法见下面</span></div></li>
+<li><time>10:15</time><div><b>国立中央博物馆</b><span>龙山区西冰库路 137。常设展免费，周日 9:30–17:30。重点看 2 层的“思惟空间”、1 层的新罗金冠和长廊尽头的十层石塔，最后逛文创商店。两小时</span><a href="https://www.google.com/maps/search/?api=1&query=국립중앙박물관">地图</a></div></li>
+<li><time>12:20</time><div><b>坐地铁去高速巴士客运站</b><span>二村站 4 号线坐 1 站到铜雀，换 9 号线急行 1 站。约 20 分钟。打车约 10–15 分钟</span></div></li>
+<li><time>12:50</time><div><b>午饭：무월식탁（Muwol Table）</b><span>瑞草区砂坪大路 205，Famille Station 2 层 FP215，和新世界百货在同一栋综合体里。一人一托盘的韩式定食，生拌牛肉拌饭、辣炒猪肉包菜、酱油虾。人多时在门口机器上取号</span><a href="https://www.google.com/maps/search/?api=1&query=무월식탁+파미에스테이션">地图</a></div></li>
+<li><time>14:00</time><div><b>Goto Mall 地下街</b><span>新盘浦路地下 200。两条长通道，几百家平价女装和饰品店，很多一件 ₩10,000–30,000。多数不能试穿、不能退换，带点现金</span><a href="https://www.google.com/maps/search/?api=1&query=고투몰">地图</a></div></li>
+<li><time>15:30</time><div><b>新世界百货江南店</b><span>瑞草区新盘浦路 176。地下 1 层是甜品和美食街，1 层是奢侈品和彩妆专柜，楼上是女装。逛累了在 House of Shinsegae 的休息区坐一会</span><a href="https://www.google.com/maps/search/?api=1&query=신세계백화점+강남점">地图</a></div></li>
+<li><time>18:30</time><div><b>坐地铁回蚕室</b><span>9 号线急行 4 站到综合运动场，换 2 号线 2 站到蚕室。约 30 分钟。打车约 25 分钟</span></div></li>
+<li><time>19:30</time><div><b>韩式宫廷菜：Bloom in the Palace</b><span>乐天世界 Mall 6 层。全包间的韩式套餐。最晚可订 20:00 入座 <i class="tag ok">已订</i></span></div></li>
+</ol>
+<div class="box"><b>地铁一步步走</b>
+<ul>
+<li><b>去博物馆</b>：蚕室站进 2 号线，认<b>三成 · 江南方向</b>，第 2 站<b>综合运动场（종합운동장）</b>下。换 9 号线，认<b>金浦机场方向</b>，一定要上<b>急行（급행）</b>，第 5 站<b>铜雀（동작）</b>下。换 4 号线，认<b>首尔站方向</b>，下一站<b>二村（이촌）</b>下，2 号口有地下通道直通博物馆。</li>
+<li><b>博物馆去吃饭</b>：二村站 4 号线，认<b>舍堂方向</b>，1 站到铜雀。换 9 号线急行，认<b>中央报勋医院方向</b>，下一站<b>高速巴士客运站（고속터미널）</b>下，出站在地下直接连着。</li>
+<li><b>回蚕室</b>：高速巴士客运站 9 号线急行，认<b>中央报勋医院方向</b>，第 4 站综合运动场下，换 2 号线认<b>蚕室方向</b>坐 2 站。</li>
+<li>不想换乘就打车。去博物馆给司机看 <b>국립중앙박물관</b>，约 25–30 分钟，估 ₩18,000–22,000。</li>
+</ul></div>
+<div class="box"><b>午饭备选</b>
+<ul>
+<li>不想等位：新世界百货里的 House of Shinsegae 美食街，韩牛汉堡排、寿司、火锅都有。或百货 11 层的韩餐厅 화니（Hwani），定食和拌饭。</li>
+<li>想在博物馆吃完再走：馆区里的镜池餐厅（거울못식당），11:00 开，周末要等位。</li>
+</ul></div>
+<p class="note">天气暖和、想在街上逛的话，原来的圣水洞加狎鸥亭路线还留着：<a href="../day3/">手绘路线和 16 家店</a>。</p>
+</section>
+
+<section class="day">
+<span class="d">第 4 天 · 1/4 周一</span>
+<h3>医美、COEX、回程</h3>
+<p class="theme">上午做项目，晚上的飞机</p>
+<div class="ph"><figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Seoul%2C_Gangnam_District%2C_COEX_Mall%2C_Starfield_Library.jpg/1280px-Seoul%2C_Gangnam_District%2C_COEX_Mall%2C_Starfield_Library.jpg" alt="COEX 星空图书馆" loading="lazy"><figcaption>COEX 星空图书馆</figcaption></figure></div>
+
+<a class="go" href="../../seoul-clinic-picks/#jan4">→ 医美详细页：三家诊所的联系方式、价格、预约顺序和可以直接发的话</a>
+<ol class="tl">
+<li><time>10:30</time><div><b>医美：水光针 + 丽珠兰</b><span>首选 Gold J（宣陵站），备选 CNP 皮肤科（良才站，江南大路 248，3 层）。水光针和丽珠兰一起做约 1.5–2 小时</span><a href="../../seoul-clinic-picks/#jan4">三家诊所怎么约、多少钱 →</a></div></li>
+<li><time>13:00</time><div><b>午饭 + COEX 星空图书馆</b><span>江南区永东大路 513，COEX Mall 地下 1 层。离诊所一站地铁，全程室内不吹风</span><a href="https://www.google.com/maps/search/?api=1&query=별마당도서관">地图</a></div></li>
+<li><time>16:00</time><div><b>回蚕室取行李</b><span>顺路在乐天 Mall 买伴手礼</span></div></li>
+<li><time>18:30</time><div><b>到金浦机场</b><span>20:50 起飞，提前两小时多一点到</span></div></li>
+</ol>
+</section>
+
+<div class="box"><b>想换花样的话</b>
+<ul>
+<li>想要一个特别的半天：乐天世界穿校服，就在住处旁边。可以换掉第 3 天下午的逛街，16:00 以后的票便宜，玩到晚饭前。</li>
+<li>想带点纪念品回去：松理团路做一枚银戒指，等戒指的一小时去拍四格照。离住处走路就到。</li>
+<li>第 1 天晚上没上成 Seoul Sky：1/2、1/3 晚上都能补，周日到周四最晚 21:00 入场，周五周六最晚 22:00。</li>
+<li>韩牛想换一家：碧蹄排骨（벽제갈비）方夷店，米其林指南收录的老牌韩牛店，方夷站附近，有包间，店员代烤。</li>
+</ul></div>
+
+<h2 id="indoor">还想加点什么</h2>
+<p class="lead">行程之外的四个室内小项目，都在住处附近或顺路。点开看玩法和价格。</p>
+<div class="icg"><a class="ic" href="../indoor/#lotteworld"><img src="https://images.unsplash.com/photo-1720651665582-aeca3074cea2?auto=format&fit=crop&w=800&q=70" alt="乐天世界穿校服" loading="lazy"><b>乐天世界穿校服</b><span>室内游乐园，就在住处旁边</span><em>约 ₩43,000 + 校服 ₩20,000</em></a><a class="ic" href="../indoor/#perfume"><img src="https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=800&q=70" alt="自己调香水" loading="lazy"><b>自己调香水</b><span>.NOTE 圣水店，瓶上印自己的名字</span><em>约 ₩49,000–59,000 · 1 小时</em></a><a class="ic" href="../indoor/#ring"><img src="https://images.unsplash.com/photo-1655111379423-b85edc4da9ac?auto=format&fit=crop&w=800&q=70" alt="自己做银戒指" loading="lazy"><b>自己做银戒指</b><span>Atelier Hosoo 蚕室店，离住处很近</span><em>₩70,000 起 · 2 小时</em></a><a class="ic" href="../indoor/#photo"><img src="https://images.unsplash.com/photo-1787559805853-22a1f873cabb?auto=format&fit=crop&w=800&q=70" alt="四格自拍" loading="lazy"><b>四格自拍</b><span>无人自拍馆，当场打印照片条</span><em>约 ₩4,000–6,000 · 15 分钟</em></a></div>
+<a class="go" href="../indoor/">→ 打开完整页面：每一项的照片、怎么去、一步步怎么玩</a>
+<p class="note">带“约”的价格来自预订平台。</p>
+
+<h2 id="food">三顿重点饭</h2>
+<div class="ph"><figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Korean_royal_court_cuisine-Sinseollo-Casserole-02.jpg/1280px-Korean_royal_court_cuisine-Sinseollo-Casserole-02.jpg" alt="宫廷菜里的神仙炉" loading="lazy"><figcaption>宫廷菜里的神仙炉</figcaption></figure></div>
+<div class="scroll"><table>
+<tr><th>哪一顿</th><th>店</th><th>在哪</th><th>人均</th><th>状态</th></tr>
+<tr><td>1/1 晚</td><td>MUU 韩牛 Dining 石村湖店<br>韩牛套餐，桌边代烤</td><td>松坡区梧琴路 18 街 12，2 层</td><td class="n">套餐</td><td>已订 19:30</td></tr>
+<tr><td>1/2 晚</td><td>Restaurant Allen<br>米其林二星法餐</td><td>江南区德黑兰路 231，Centerfield 2 层</td><td class="n">₩370,000<br>约 ¥1,850</td><td>已订 18:30</td></tr>
+<tr><td>1/3 晚</td><td>Bloom in the Palace<br>韩式宫廷套餐</td><td>乐天世界 Mall 6 层</td><td class="n">套餐</td><td>已订 19:30</td></tr>
+</table></div>
+<p class="note">Allen 在 1/1 已订满，1/3、1/4 店休，所以米其林放在 1/2。</p>
+
+<h2 id="beauty">医美：丽珠兰怎么排</h2>
+<div class="scroll"><table>
+<tr><th>诊所</th><th>档次</th><th>在哪</th><th>价格</th></tr>
+<tr><td><b>Gold J 골드제이의원</b></td><td>高端：单人间、院长操作、有中文服务</td><td>宣陵站，德黑兰路 408，大峙大厦 8 层</td><td>丽珠兰需咨询；问诊费 ₩55,000</td></tr>
+<tr><td><b>CNP 皮肤科 道谷良才店</b></td><td>中高端：4 位皮肤科专科医生</td><td>良才站，江南大路 248，目元大楼 3 层</td><td>修复注射 ₩300,000 起，另加 10% 税</td></tr>
+</table></div>
+<ul class="plain">
+<li><b>为什么排在 1/4 上午</b>：丽珠兰打完脸上会有一两天的小鼓包。放在最后一天，前面三天拍照不受影响，1/2 晚上的米其林也可以喝酒。</li>
+<li><b>元旦放假</b>：1 月 1 日是韩国公休日，诊所基本都休息；1/4 是周一，正常营业。</li>
+<li><b>做完当天</b>：不喝酒、不蒸汗蒸、不用力揉脸。晚上坐飞机戴口罩。</li>
+<li><b>退税</b>：外国人医美的增值税退税已在 2025 年底取消，报价按不退税算。</li>
+<li><b>要带的</b>：护照。素颜去，带口罩和帽子。</li>
+</ul>
+<a class="go" href="../../seoul-clinic-picks/#jan4">→ 1 月 4 日怎么约：三家诊所的联系方式、价格和预约顺序</a>
+<p class="note">三家诊所的完整对比见 <a href="../../seoul-clinic-picks/">首尔三家皮肤科诊所对比</a>。以上是信息整理，不是医疗建议，做什么、能不能做听医生面诊的意见。</p>
+
+<h2 id="flight">航班</h2>
+<div class="scroll"><table>
+<tr><th></th><th>日期</th><th>时间</th><th>机场</th></tr>
+<tr><td>去程</td><td>1/1 周五</td><td class="n">13:50 – 16:40</td><td>上海浦东 T2 出发</td></tr>
+<tr><td>回程</td><td>1/4 周一</td><td class="n">20:50 – 22:10</td><td>首尔金浦出发</td></tr>
+</table></div>
+<p class="note">回程从金浦机场走，离蚕室比仁川近很多。</p>
+
+<h2 id="pack">带什么</h2>
+<ul class="plain">
+<li><b>保暖</b>：12 月 27 日的预报是白天 -2° 到 -6°，夜里 -11°，1 月 2 日、3 日有雪。长款羽绒服、围巾、手套、帽子、暖宝宝都带上。室内暖气很足，里面穿薄一点、方便脱。</li>
+<li><b>鞋</b>：雪天路滑，带一双防滑、好走的。百货和博物馆里也要走不少路。</li>
+<li><b>支付</b>：大部分地方能刷 Visa、万事达，不少店也能用支付宝和微信；备一点韩元现金坐车和买小吃。</li>
+<li><b>证件</b>：护照随身带，免税店和医院登记都要用。</li>
+<li><b>签证</b>：出发前确认韩国签证在有效期内。</li>
+</ul>
+
+<p class="credits">照片来自 Wikimedia Commons：<a href="https://commons.wikimedia.org/wiki/File:Hyangwonjeong_(Winter,_2013).jpg">景福宫香远亭的冬天</a>（Cultural Heritage Administration，KOGL Type 1）；<a href="https://commons.wikimedia.org/wiki/File:Lotte_World_night_view_2.jpg">石村湖边的夜景</a>（kallerna，CC BY-SA 4.0）；<a href="https://commons.wikimedia.org/wiki/File:KOCIS_Korea_Snowfall_in_Gyeongbokgung_19_(11318862306).jpg">下雪的景福宫</a>（Korea.net，CC BY-SA 2.0）；<a href="https://commons.wikimedia.org/wiki/File:Bukchon-ro_11-gil_street_with_hanok_houses_at_blue_hour_in_Bukchon_Hanok_Village_Seoul.jpg">北村韩屋村的坡道</a>（Basile Morin，CC BY-SA 4.0）；<a href="https://commons.wikimedia.org/wiki/File:Seoul,_Gangnam_District,_COEX_Mall,_Starfield_Library.jpg">COEX 星空图书馆</a>（Dr. Thomas Liptak，CC BY-SA 4.0）；<a href="https://commons.wikimedia.org/wiki/File:Korean_royal_court_cuisine-Sinseollo-Casserole-02.jpg">宫廷菜里的神仙炉</a>（World to Table，CC BY-SA 3.0）。 乐天世界塔、圣水洞、狎鸥亭的照片来自 <a href="https://unsplash.com/">Unsplash</a>，按 Unsplash 许可使用，逐张出处见 <a href="../day3/">第 3 天路线页</a>页脚；塔的几张：<a href="https://unsplash.com/photos/J-aOXYMf7gI">湖面倒影</a>、<a href="https://unsplash.com/photos/zWd1VeXyTJA">傍晚</a>、<a href="https://unsplash.com/photos/4jHnA0x9uMI">塔身</a>、<a href="https://unsplash.com/photos/XU4hHjViOH4">汉江大桥</a>、<a href="https://unsplash.com/photos/kCMTjea9GYo">远景</a>。 Leeum 美术馆照片：旋转楼梯（lumoplank，CC0）、外墙（Korea.net，CC BY-SA 2.0）、夜景（takato marui，CC BY-SA 2.0）、青花白瓷罐和金铜观音像（公有领域），The Hyundai Seoul 内部（kallerna，CC BY-SA 4.0），均来自 Wikimedia Commons。</p>
+<footer>这份行程是 12 月 15 日的版本，订位和预约确定后会更新。</footer>
+<script>
+document.querySelectorAll('.swp').forEach(function(w){var s=w.querySelector('.sw'),f=s.children,d=w.querySelector('.dots'),c=w.querySelector('.cnt');
+for(var i=0;i<f.length;i++)d.appendChild(document.createElement('i'));
+function up(){var m=s.scrollLeft+s.clientWidth/2,b=0,bd=1e9;for(var i=0;i<f.length;i++){var x=Math.abs(f[i].offsetLeft-s.offsetLeft+f[i].offsetWidth/2-m);if(x<bd){bd=x;b=i}}
+for(var j=0;j<d.children.length;j++)d.children[j].className=j===b?'on':'';c.textContent=(b+1)+' / '+f.length}
+var t;s.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(up,60)},{passive:true});up();
+if(f.length<2)w.querySelector('.tip').style.display='none'});
+</script>
+</main>
+</body>
+</html>
