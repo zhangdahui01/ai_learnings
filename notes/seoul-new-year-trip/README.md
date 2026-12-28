@@ -31,3 +31,9 @@
 - New `indoor-plan/` page: the four days with no outdoor sightseeing. Day 2 is Leeum, lunch in Hannam, The Hyundai Seoul, then Restaurant Allen. Day 3 is the National Museum and Shinsegae Gangnam.
 - Jjimjilbang removed from every page.
 - Day 3 on the main page was already switched to the museum and Shinsegae on 2026-12-26; the main page still shows the palace version of day 2.
+
+## 2026-12-28
+
+- New `compare/` page: day-by-day comparison of the snow (indoor) and no-snow (outdoor) versions, linked from the main page and `indoor-plan/`.
+- Outdoor-time figures and taxi times on it are estimates; the forecast quoted is the one fetched on 2026-12-27.
+- Bongeunsa is added as an optional no-snow stop on day 4; its address was not re-verified.

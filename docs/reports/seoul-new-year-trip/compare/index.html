@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>首尔元旦 4 天 · 下雪怎么玩，不下雪怎么玩</title>
+<meta name="description" content="2027 年 1 月 1 日到 4 日首尔行程的两个版本逐日对比：下雪或太冷走室内，不下雪走室外。">
+<style>
+/* VOICE: a friend's hand-made trip card, warm and unhurried, winter evening in Seoul
+   IDEA: four day "tickets" you can read on a phone in the taxi, then the practical bits
+   COLOUR and TYPE: warm paper ground, plum ink, one persimmon accent; system CJK sans
+   LAYOUT: one column, timeline per day, tables scroll sideways */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbf7f2,#17131a);--ink:light-dark(#2b1f2e,#f1e9ee);--sub:light-dark(#7a6a78,#b3a4b1);
+ --line:light-dark(#eadfd6,#322a35);--card:light-dark(#ffffff,#201a24);
+ --acc:light-dark(#d2552b,#ff9a6b);--soft:light-dark(#fdeee4,#2c2027);--ok:light-dark(#2f7d5b,#6fd0a4)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+main{max-width:820px;margin:0 auto;padding:24px max(4vw,16px) 80px}
+a{color:var(--acc)}
+.back{font-size:14px;color:var(--sub)}
+h1{font-size:clamp(30px,7vw,46px);line-height:1.1;margin:14px 0 8px;text-wrap:balance}
+.lead{font-size:17px;color:var(--sub);max-width:60ch}
+h2{font-size:clamp(21px,4.4vw,27px);margin:44px 0 10px;padding-top:20px;border-top:1px solid var(--line)}
+h3{font-size:18px;margin:0 0 2px}
+p{margin:.5em 0}
+.note{font-size:13px;color:var(--sub)}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.nav a{font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--ink);background:var(--card)}
+.day{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 18px 8px;margin:16px 0}
+.day .d{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:var(--acc);border-radius:999px;padding:2px 12px}
+.day .theme{color:var(--sub);font-size:14px;margin:2px 0 10px}
+ol.tl{list-style:none;margin:0;padding:0}
+ol.tl li{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px dashed var(--line)}
+ol.tl time{font-weight:700;font-variant-numeric:tabular-nums;color:var(--acc)}
+ol.tl b{display:block}
+ol.tl span{display:block;font-size:14px;color:var(--sub)}
+ol.tl a{font-size:13px}
+.scroll{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--card);border-radius:12px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{white-space:nowrap;color:var(--sub);font-weight:600}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.box{background:var(--soft);border-radius:14px;padding:14px 16px;margin:14px 0}
+.box ul,ul.plain{margin:6px 0;padding-left:1.2em}
+.box li,ul.plain li{margin:4px 0}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:6px;padding:0 6px;color:var(--sub);white-space:nowrap}
+.tag.ok{color:var(--ok);border-color:var(--ok)}
+
+.pair{display:grid;grid-template-columns:1fr;gap:12px;margin:10px 0 12px}
+@media(min-width:720px){.pair{grid-template-columns:1fr 1fr}}
+.v{border:1px solid var(--line);border-radius:14px;padding:12px 14px 4px;background:var(--bg)}
+.v h4{margin:0 0 2px;font-size:16px}
+.v .k{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 10px;margin-bottom:6px}
+.v.snow .k{background:light-dark(#e3ecf7,#24303f);color:light-dark(#2a4d7a,#a9c8f0)}
+.v.sun .k{background:light-dark(#fde9c8,#3a2c17);color:light-dark(#8a5a0a,#f3c77a)}
+.v ol.tl li{grid-template-columns:3.2em minmax(0,1fr);gap:10px;padding:8px 0}
+.v ol.tl li:first-child{border-top:0}
+.same{font-size:14px;border-top:1px dashed var(--line);padding:10px 0;margin:0}
+.same b{color:var(--acc)}
+.sum td:first-child{white-space:nowrap;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../">← 回到总行程</a>
+<h1>下雪怎么玩，不下雪怎么玩</h1>
+<p class="lead">同一天准备了两套走法。前一晚看天气预报，早上出门前再定。三顿晚饭都已订好，两版都不用改。</p>
+<p class="note">更新日期：2026-12-28</p>
+
+<div class="box"><b>怎么选</b>
+<ul>
+<li><b>下雪，或者白天最高在 -3° 以下：</b>走室内版。</li>
+<li><b>不下雪，白天 0° 上下：</b>走室外版。</li>
+<li>12 月 27 日查到的预报：1/1 晴，-2° / -11°；1/2 有雪，-6° / -11°；1/3 有雪，-4° / -11°。按这个预报，1/2 和 1/3 都走室内版。预报还会变，出发前一晚再看一次。</li>
+</ul></div>
+
+<h2>一眼看完</h2>
+<div class="scroll"><table class="sum">
+<tr><th>哪天</th><th>下雪或太冷</th><th>不下雪</th><th>晚饭（不变）</th></tr>
+<tr><td>1/1 周五</td><td>打车去登塔</td><td>沿石村湖走去登塔</td><td>19:30 MUU 韩牛</td></tr>
+<tr><td>1/2 周六</td><td>Leeum 美术馆，The Hyundai Seoul</td><td>韩服、景福宫、北村、汉南洞</td><td>18:30 Restaurant Allen</td></tr>
+<tr><td>1/3 周日</td><td>国立中央博物馆，新世界江南</td><td>圣水洞，狎鸥亭</td><td>19:30 Bloom in the Palace</td></tr>
+<tr><td>1/4 周一</td><td>医美，COEX</td><td>医美，COEX，奉恩寺</td><td>20:50 起飞</td></tr>
+</table></div>
+
+<h2>逐日对比</h2>
+<section class="day"><span class="d">第 1 天 · 1/1 周五</span><p class="theme">到达、韩牛、登塔。两版只差一段路</p><div class="pair"><div class="v snow"><span class="k">下雪或太冷</span><h4>吃完打车去塔</h4><ol class="tl"><li><time>19:30</time><div><b>韩牛：MUU 韩牛 Dining 石村湖店</b><span>松坡区梧琴路 18 街 12，2 层</span></div></li><li><time>21:10</time><div><b>打车去乐天世界塔</b><span>几分钟，不走湖边</span></div></li><li><time>21:30</time><div><b>Seoul Sky 观景台</b><span>乐天世界塔地下 1 层进，117–123 层。下雪或阴天看不远，可以不上</span></div></li></ol></div><div class="v sun"><span class="k">不下雪</span><h4>沿石村湖走过去</h4><ol class="tl"><li><time>19:30</time><div><b>韩牛：MUU 韩牛 Dining 石村湖店</b><span>松坡区梧琴路 18 街 12，2 层</span></div></li><li><time>21:10</time><div><b>沿石村湖走到乐天世界塔</b><span>10–15 分钟，塔的灯倒映在湖面上</span></div></li><li><time>21:30</time><div><b>Seoul Sky 观景台</b><span>周五最晚 22:00 入场，天晴夜景最好</span></div></li></ol></div></div><p class="same"><b>两版都一样：</b>16:40 到首尔，19:30 韩牛（已订），22:45 回住处。</p></section><section class="day"><span class="d">第 2 天 · 1/2 周六</span><p class="theme">差别最大的一天：美术馆加百货，还是宫殿加韩屋</p><div class="pair"><div class="v snow"><span class="k">下雪或太冷</span><h4>汉南洞美术馆 → 汝矣岛百货</h4><ol class="tl"><li><time>09:15</time><div><b>蚕室站出发</b><span>2 号线到新堂，换 6 号线到汉江镇，约 45 分钟</span></div></li><li><time>10:00</time><div><b>Leeum 美术馆</b><span>龙山区梨泰院路 55 街 60。青瓷、白瓷和当代艺术，看 2 小时</span></div></li><li><time>12:10</time><div><b>午饭：Summer Lane</b><span>梨泰院路 55ga 街 49，离美术馆走 3 分钟。汉南洞的小店分散在坡上，顺路看一两家就走</span></div></li><li><time>13:25</time><div><b>地铁去汝矣岛</b><span>6 号线到孔德，换 5 号线，约 35 分钟</span></div></li><li><time>14:00</time><div><b>The Hyundai Seoul</b><span>永登浦区汝矣大路 108。5 层室内花园，地下 2 层潮牌和快闪店，地下 1 层美食街</span></div></li><li><time>17:30</time><div><b>地铁去驿三</b><span>约 40 分钟，这个时间必须出发</span></div></li></ol><p class="note"><a href="../indoor-plan/#days">完整室内版和地铁路线图</a></p></div><div class="v sun"><span class="k">不下雪</span><h4>景福宫 → 北村 → 汉南洞</h4><ol class="tl"><li><time>09:40</time><div><b>景福宫站，换韩服</b><span>进宫前换好，穿韩服免门票</span></div></li><li><time>10:20</time><div><b>国立古宫博物馆</b><span>钟路区孝子路 12，免费，先暖和 30 分钟</span></div></li><li><time>10:55</time><div><b>景福宫</b><span>钟路区社稷路 161，拍照 1 小时</span></div></li><li><time>12:05</time><div><b>青瓦台外观</b><span>从北门神武门出去就能看到</span></div></li><li><time>12:25</time><div><b>国立现代美术馆首尔馆</b><span>钟路区三清路 30，门票 ₩2,000</span></div></li><li><time>13:10</time><div><b>三清洞午饭，北村韩屋村</b><span>钟路区北村路 11 街一带，上坡的巷子</span></div></li><li><time>15:40</time><div><b>汉南洞</b><span>汉江镇站一带。店少而散，累了可以跳过，直接回去休息再吃晚饭</span></div></li></ol><p class="note"><a href="../day2/">手绘路线和导游词</a> · <a href="../hanbok-makeup/">韩服和化妆 7 家店</a></p></div></div><p class="same"><b>两版都一样：</b>18:30 Restaurant Allen，江南区德黑兰路 231，Centerfield 2 层（已订）。21:30 从驿三站坐 2 号线 5 站回蚕室。</p><p class="note">不下雪版在室外约 4 小时，中间有两个博物馆可以进去取暖。当天最高 -6° 的话，穿韩服会很冷，要在里面加保暖内衣。</p></section><section class="day"><span class="d">第 3 天 · 1/3 周日</span><p class="theme">博物馆加百货，还是逛街一整天</p><div class="pair"><div class="v snow"><span class="k">下雪或太冷</span><h4>国立中央博物馆 → 新世界江南</h4><ol class="tl"><li><time>09:30</time><div><b>蚕室站出发</b><span>2 号线 2 站到综合运动场，换 9 号线急行到铜雀，再换 4 号线 1 站到二村</span></div></li><li><time>10:15</time><div><b>国立中央博物馆</b><span>龙山区西冰库路 137，常设展免费，看 2 小时</span></div></li><li><time>12:50</time><div><b>午饭：무월식탁</b><span>瑞草区砂坪大路 205，Famille Station 2 层 FP215</span></div></li><li><time>14:00</time><div><b>Goto Mall 地下街</b><span>新盘浦路地下 200，平价女装和饰品</span></div></li><li><time>15:30</time><div><b>新世界百货江南店</b><span>瑞草区新盘浦路 176。地下 1 层甜品，1 层奢侈品和彩妆</span></div></li><li><time>18:30</time><div><b>地铁回蚕室</b><span>9 号线急行到综合运动场，换 2 号线，约 30 分钟</span></div></li></ol><p class="note"><a href="../indoor-plan/#days">完整室内版和地铁路线图</a></p></div><div class="v sun"><span class="k">不下雪</span><h4>圣水洞 → 狎鸥亭、岛山公园</h4><ol class="tl"><li><time>09:50</time><div><b>蚕室站出发</b><span>2 号线 5 站直达圣水，约 12 分钟</span></div></li><li><time>10:30</time><div><b>圣水洞：韩式证件照</b><span>시현하다，只拍约 1 小时。还没订，不拍就直接逛街</span></div></li><li><time>12:10</time><div><b>午饭：Schedule 圣水</b><span>圣水站旁 2 层</span></div></li><li><time>13:00</time><div><b>逛延武场街</b><span>Mardi Mercredi、Olive Young N、Tamburins、Dior 圣水，店连着店</span></div></li><li><time>15:05</time><div><b>首尔林站 → 狎鸥亭罗德奥站</b><span>水仁盆唐线 1 站，3 分钟</span></div></li><li><time>15:35</time><div><b>Haus Dosan 和岛山公园小巷</b><span>眼镜、香氛、甜品，Sinoon、Mardi Mercredi 岛山店</span></div></li><li><time>18:40</time><div><b>打车回蚕室</b><span>到乐天世界 Mall，约 20–25 分钟</span></div></li></ol><p class="note"><a href="../day3/">手绘路线和 16 家店</a></p></div></div><p class="same"><b>两版都一样：</b>19:30 Bloom in the Palace，乐天世界 Mall 6 层（已订）。</p><div class="box"><b>折中版：上午博物馆，下午圣水洞</b><p>天气一般、又想在街上逛：10:15 博物馆和 12:50 午饭照旧，14:00 从高速巴士客运站打车去圣水洞，约 25 分钟。在延武场街逛到 18:30，坐 2 号线 5 站回蚕室。圣水洞的店比狎鸥亭更集中，走的路少。</p></div></section><section class="day"><span class="d">第 4 天 · 1/4 周一</span><p class="theme">医美、COEX、去机场。两版基本相同</p><div class="pair"><div class="v snow"><span class="k">下雪或太冷</span><h4>全程室内</h4><ol class="tl"><li><time>10:30</time><div><b>医美：水光针和丽珠兰</b><span>诊所待确认后更新地址</span></div></li><li><time>13:00</time><div><b>午饭和 COEX 星空图书馆</b><span>江南区永东大路 513，COEX Mall 地下 1 层</span></div></li><li><time>16:00</time><div><b>回蚕室取行李</b><span>在乐天世界 Mall 买伴手礼</span></div></li></ol></div><div class="v sun"><span class="k">不下雪</span><h4>多一站奉恩寺</h4><ol class="tl"><li><time>10:30</time><div><b>医美：水光针和丽珠兰</b><span>打完针当天不要暴晒，也不要剧烈运动</span></div></li><li><time>13:00</time><div><b>午饭和 COEX 星空图书馆</b><span>江南区永东大路 513，COEX Mall 地下 1 层</span></div></li><li><time>14:30</time><div><b>奉恩寺</b><span>江南区奉恩寺路 531，COEX 北门过马路就是。免费，逛 30 分钟</span></div></li><li><time>16:00</time><div><b>回蚕室取行李</b><span>在乐天世界 Mall 买伴手礼</span></div></li></ol></div></div><p class="same"><b>两版都一样：</b>18:30 到金浦机场，20:50 起飞。</p></section>
+
+<h2>两版各自的好处</h2>
+<div class="scroll"><table>
+<tr><th></th><th>下雪或太冷</th><th>不下雪</th></tr>
+<tr><td><b>在室外的时间</b></td><td>只有进出地铁站和上下车</td><td>1/2 约 4 小时，1/3 约 5 小时</td></tr>
+<tr><td><b>拍照</b></td><td>美术馆旋转楼梯、百货室内花园、博物馆长廊</td><td>韩服和宫殿、韩屋巷子、圣水洞街景</td></tr>
+<tr><td><b>购物</b></td><td>The Hyundai Seoul、Goto Mall、新世界江南</td><td>圣水洞和岛山公园的独立小店</td></tr>
+<tr><td><b>交通</b></td><td>全程地铁，路线图在室内版里</td><td>地铁加两三段打车</td></tr>
+<tr><td><b>要提前订的</b></td><td>Leeum 门票可在官网提前订，也能现场买</td><td>韩服和化妆、证件照，都还没订</td></tr>
+</table></div>
+<p class="note">打车时间和室外停留时间是估算。各处营业时间在 1 月 1 日前后可能调整，出门前在地图上再看一眼。</p>
+
+<div class="box"><b>相关页面</b>
+<ul>
+<li><a href="../indoor-plan/">室内版 4 天完整行程和地铁路线图</a></li>
+<li><a href="../">原版总行程</a></li>
+<li><a href="../day2/">1/2 室外版：景福宫、北村手绘路线</a></li>
+<li><a href="../day3/">1/3 室外版：圣水洞、狎鸥亭手绘路线</a></li>
+<li><a href="../indoor/">室内去处的详细玩法</a></li>
+</ul></div>
+</main>
+</body>
+</html>
