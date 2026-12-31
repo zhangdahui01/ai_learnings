@@ -38,3 +38,8 @@
 - Outdoor-time figures and taxi times on it are estimates; the forecast quoted is the one fetched on 2026-12-27.
 - Bongeunsa is added as an optional no-snow stop on day 4; its address was not re-verified.
 - The comparison is now also embedded in the main page as section `#compare`, above the detailed days; `compare/` stays as a standalone copy.
+
+## 2026-12-31
+
+- Day 3 lunch changed to Nonhyeon Samgyetang main store (Dosan-daero 167, near Sinsa station) on the main page, `indoor-plan/` and `compare/`; Muwol Table kept as a fallback. Day 3 subway diagram regenerated with a Line 3 leg to Sinsa and back.
+- Walking time from Sinsa station, the Line 3 minute counts and taxi times are estimates; the station exit was not verified.
