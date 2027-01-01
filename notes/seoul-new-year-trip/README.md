@@ -47,3 +47,8 @@
 ## 2027-01-01
 
 - Day 1 dinner time corrected to 20:00 (was 19:30) on the main page, `indoor-plan/` and `compare/`; Seoul Sky moved to 21:50 and marked optional / movable to another night.
+
+## 2027-01-02
+
+- Day 2 (no-snow version) changed to Deoksugung, Goryeo Samgyetang (City Hall), Shinsegae main store, Myeongdong and Lotte main store, with a new hand-drawn route map and a subway diagram on the main page; the comparison section and `compare/` updated to match. The photo carousel for the old palace route was removed from day 2.
+- Not verified: Deoksugung ticket price and guard-ceremony times, walking times, Lotte B1 link to Euljiro 1-ga exit 7 (from a visitor review), New Year sale dates at Shinsegae. `day2/` (Gyeongbokgung route) and `indoor-plan/` are unchanged.
