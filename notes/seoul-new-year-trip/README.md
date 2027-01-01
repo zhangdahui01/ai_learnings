@@ -43,3 +43,7 @@
 
 - Day 3 lunch changed to Nonhyeon Samgyetang main store (Dosan-daero 167, near Sinsa station) on the main page, `indoor-plan/` and `compare/`; Muwol Table kept as a fallback. Day 3 subway diagram regenerated with a Line 3 leg to Sinsa and back.
 - Walking time from Sinsa station, the Line 3 minute counts and taxi times are estimates; the station exit was not verified.
+
+## 2027-01-01
+
+- Day 1 dinner time corrected to 20:00 (was 19:30) on the main page, `indoor-plan/` and `compare/`; Seoul Sky moved to 21:50 and marked optional / movable to another night.
